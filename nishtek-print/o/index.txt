@@ -1,0 +1,23 @@
+1:"$Sreact.fragment"
+2:I[765,["952","static/chunks/952-2cc2cb7d41d7bfe9.js","511","static/chunks/511-14e2846be3dc692e.js","177","static/chunks/app/layout-94ad1e2194bcefd9.js"],"DemoBoot"]
+3:I[2158,[],""]
+4:I[6692,[],""]
+5:I[1900,["203","static/chunks/203-a1eba4e2fd5dbe66.js","974","static/chunks/app/page-b1d6a58706ae798a.js"],"default"]
+6:I[1203,["203","static/chunks/203-a1eba4e2fd5dbe66.js","974","static/chunks/app/page-b1d6a58706ae798a.js"],""]
+7:I[5679,[],"ClientPageRoot"]
+8:I[5180,["489","static/chunks/489-187c6a3511e65edd.js","952","static/chunks/952-2cc2cb7d41d7bfe9.js","203","static/chunks/203-a1eba4e2fd5dbe66.js","511","static/chunks/511-14e2846be3dc692e.js","228","static/chunks/app/o/page-ded3ef453b79a67d.js"],"default"]
+b:I[5271,[],"OutletBoundary"]
+d:I[7974,[],"AsyncMetadataOutlet"]
+f:I[5271,[],"ViewportBoundary"]
+11:I[5271,[],"MetadataBoundary"]
+12:"$Sreact.suspense"
+14:I[4950,[],""]
+:HL["/nishtek-print/_next/static/css/de3edd3e90e1c1fd.css","style"]
+0:{"P":null,"b":"VL8VA3i4rFuaB03bg-Fzm","p":"/nishtek-print","c":["","o",""],"i":false,"f":[[["",{"children":["o",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/nishtek-print/_next/static/css/de3edd3e90e1c1fd.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"min-h-dvh","children":[["$","$L2",null,{}],["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-dvh place-items-center px-4 text-center","children":["$","div",null,{"children":[["$","span",null,{"className":"inline-flex items-center gap-2 font-bold tracking-tight text-lg","children":[["$","$L5",null,{"ref":"$undefined","icon":{"name":"printer","size":24,"node":[["path",{"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2","key":"143wyd"}],["path",{"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6","key":"1itne7"}],["rect",{"x":"6","y":"14","width":"12","height":"8","rx":"1","key":"1ue0tg"}]]},"className":"text-brand size-5","strokeWidth":2.25,"aria-hidden":true}],["$","span",null,{"children":["Nishtek ",["$","span",null,{"className":"text-brand","children":"Print"}]]}]]}],["$","h1",null,{"className":"mt-6 text-xl font-semibold","children":"Page not found"}],["$","p",null,{"className":"mt-1 text-sm text-muted","children":"Check the link or scan the shop's QR code again."}],["$","$L6",null,{"href":"/","className":"mt-5 inline-block text-sm font-medium text-brand-ink hover:underline","children":"Go home"}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}],{"children":["o",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":[["$","$L7",null,{"Component":"$8","searchParams":{},"params":{},"promises":["$@9","$@a"]}],null,["$","$Lb",null,{"children":["$Lc",["$","$Ld",null,{"promise":"$@e"}]]}]]}],{},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lf",null,{"children":"$L10"}],null],["$","$L11",null,{"children":["$","div",null,{"hidden":true,"children":["$","$12",null,{"fallback":null,"children":"$L13"}]}]}]]}],false]],"m":"$undefined","G":["$14",[]],"s":false,"S":true}
+9:{}
+a:"$0:f:0:1:2:children:2:children:1:props:children:0:props:params"
+10:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#fbfaf8"}]]
+c:null
+15:I[3110,[],"IconMark"]
+e:{"metadata":[["$","title","0",{"children":"Nishtek Print — Printing automation for modern shops"}],["$","meta","1",{"name":"description","content":"Customers scan your QR code, upload, pay and collect. Interactive demo of Nishtek Print."}],["$","meta","2",{"name":"application-name","content":"Nishtek Print"}],["$","link","3",{"rel":"icon","href":"/nishtek-print/icon.svg?dfa496c30bf36b73","type":"image/svg+xml","sizes":"any"}],["$","$L15","4",{}]],"error":null,"digest":"$undefined"}
+13:"$e:metadata"
