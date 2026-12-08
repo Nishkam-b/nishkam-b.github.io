@@ -2,7 +2,7 @@
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
 //   name        short name on the card
-//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, spark (the little app icon)
+//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, spark (the little app icon)
 //   color       app icon colour
 //   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
 //   chips       2-3 short tags shown on the card
@@ -128,5 +128,17 @@ window.PROJECTS = [
     description: 'Make GST invoices, quotations and receipts for freelancers, creators and small businesses. 13 templates, UPI QR, payment reminders and one-click PDF download.',
     chips: ['GST Invoices', 'UPI QR', 'PDF Download'],
     date: 'Nov 2026'
+  },
+  {
+    title: 'Prompt Library by Nishtek – Research-backed AI prompts',
+    name: 'Prompt Library',
+    url: 'https://nishtek.in/prompt-library/',
+    image: 'assets/projects/prompt-library.webp',
+    icon: 'prompt',
+    color: '#1f7a4d',
+    categories: ['Productivity', 'Education', 'Creators'],
+    description: '200+ free AI prompts, each rewritten for the tool you use — ChatGPT, Claude and Gemini for text, Nano Banana and Midjourney for images, Veo, Kling and Runway for video. Fill in the blanks, copy, done.',
+    chips: ['ChatGPT · Claude · Gemini', 'Image + Video Prompts', 'No Signup'],
+    date: 'Dec 2026'
   }
 ];
