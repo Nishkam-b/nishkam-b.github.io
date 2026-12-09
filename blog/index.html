@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S7WQTK27LE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-S7WQTK27LE');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nishtek Blog — Simple AI Guides for Business, Creators &amp; Students</title>
+  <meta name="description" content="Easy, step-by-step AI guides by Nishkam Bhatia (Nishtek AI): AI tools, AI search, productivity and growing your business with AI — written for normal people." />
+  <link rel="canonical" href="https://nishtek.in/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nishtek.in/blog/" />
+  <meta property="og:title" content="Nishtek Blog — Simple AI Guides" />
+  <meta property="og:description" content="Easy, step-by-step AI guides for business owners, creators and students." />
+  <meta property="og:image" content="https://nishtek.in/assets/portrait-light.webp" />
+  <meta property="og:site_name" content="Nishtek AI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#faf8f5" />
+  <link rel="alternate" type="application/rss+xml" title="Nishtek Blog" href="https://nishtek.in/blog/feed.xml" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316181d'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'>NB</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script>
+    try { var t = localStorage.getItem('nb_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261209a" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261209a" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Nishtek Blog",
+    "url": "https://nishtek.in/blog/",
+    "description": "Easy, step-by-step AI guides by Nishkam Bhatia.",
+    "author": { "@type": "Person", "name": "Nishkam Bhatia", "url": "https://nishtek.in/about/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#posts">Skip to posts</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="brand">Nishkam Bhatia</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#projects">Tools</a>
+        <a href="/#vault">Vault</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/about/">About</a>
+        <a href="/#work">Work with me</a>
+      </nav>
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch light or dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="blog-hero wrap">
+      <p class="eyebrow">Nishtek Blog</p>
+      <h1>AI guides, in plain words.</h1>
+      <p class="lead">No jargon, no fluff. Step-by-step guides on AI tools, AI search and growing your work with AI — written so anyone can follow along.</p>
+    </section>
+
+    <div class="wrap">
+      <div class="blog-controls">
+        <div class="blog-menu" id="blogMenu" role="group" aria-label="Blog categories"></div>
+        <label class="blog-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Search the blog</span>
+          <input id="blogSearch" type="search" placeholder="Search guides…" autocomplete="off" />
+        </label>
+      </div>
+      <div id="posts" class="post-list" aria-live="polite"></div>
+      <p id="blogEmpty" class="blog-empty" hidden>No guide on that yet. Try another word.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>© <span id="year">2026</span> Nishkam Bhatia</p>
+      <nav aria-label="Social">
+        <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/nishtekai" target="_blank" rel="noopener">Facebook</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/blog/posts.js?v=20261209a"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('nb_theme', next); } catch (e) {}
+    });
+
+    (function () {
+      var posts = window.NISHTEK_POSTS || [];
+      var list = document.getElementById('posts');
+      var menu = document.getElementById('blogMenu');
+      var search = document.getElementById('blogSearch');
+      var empty = document.getElementById('blogEmpty');
+      var active = 'All';
+      var cats = ['All'].concat(posts.map(function (p) { return p.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function fmt(d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+      menu.innerHTML = cats.map(function (c) {
+        return '<button type="button" aria-pressed="' + (c === active) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join('');
+      menu.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        active = b.dataset.cat;
+        menu.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        render();
+      });
+      search.addEventListener('input', render);
+
+      function render() {
+        var q = search.value.trim().toLowerCase();
+        var shown = posts.filter(function (p) {
+          var inCat = active === 'All' || p.category === active;
+          var inQ = !q || (p.title + ' ' + p.excerpt + ' ' + p.category).toLowerCase().indexOf(q) > -1;
+          return inCat && inQ;
+        });
+        list.innerHTML = shown.map(function (p) {
+          return '<a class="post-card" href="/blog/' + esc(p.slug) + '/">' +
+            '<div class="thumb"><img src="' + esc(p.image) + '" alt="" loading="lazy" width="480" height="270" /></div>' +
+            '<div class="body"><span class="tag">' + esc(p.category) + '</span>' +
+            '<h2>' + esc(p.title) + '</h2><p>' + esc(p.excerpt) + '</p>' +
+            '<div class="meta"><span>' + fmt(p.date) + '</span><span>' + esc(p.readTime) + '</span></div></div></a>';
+        }).join('');
+        empty.hidden = shown.length > 0;
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
