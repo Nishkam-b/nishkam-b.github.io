@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Space Grotesk, Inter, Arial, sans-serif">
+  <rect width="900" height="420" rx="24" fill="#FBF4EA"/>
+  <text x="450" y="54" text-anchor="middle" font-size="24" font-weight="800" fill="#16181d">Prompt gaps = your to-do list</text>
+  <g stroke="#16181d" stroke-width="4" stroke-linejoin="round">
+    <rect x="98" y="88" width="720" height="290" rx="16" fill="#16181d"/>
+    <rect x="90" y="80" width="720" height="290" rx="16" fill="#ffffff"/>
+    <path d="M90 130 H810 M90 190 H810 M90 250 H810 M90 310 H810 M560 80 V370 M690 80 V370" fill="none" stroke-width="2.5"/>
+  </g>
+  <g font-weight="800" fill="#5d6470" font-size="15">
+    <text x="112" y="112">WHAT CUSTOMERS ASK AI</text>
+    <text x="625" y="112" text-anchor="middle">COMPETITOR</text>
+    <text x="750" y="112" text-anchor="middle">YOU</text>
+  </g>
+  <g font-size="18" font-weight="700" fill="#16181d">
+    <text x="112" y="167">Best eyeglasses store online India</text>
+    <text x="112" y="227">Affordable blue light glasses</text>
+    <text x="112" y="287">Where to buy glasses for kids</text>
+    <text x="112" y="347">Stylish frames under ₹2,000</text>
+  </g>
+  <!-- checks for competitor -->
+  <g>
+    <g transform="translate(625 160)"><circle r="17" fill="#BFE6D2" stroke="#16181d" stroke-width="3.5"/><path d="M-7 0 l5 6 l10 -11" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(625 220)"><circle r="17" fill="#BFE6D2" stroke="#16181d" stroke-width="3.5"/><path d="M-7 0 l5 6 l10 -11" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(625 280)"><circle r="17" fill="#BFE6D2" stroke="#16181d" stroke-width="3.5"/><path d="M-7 0 l5 6 l10 -11" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(625 340)"><circle r="17" fill="#BFE6D2" stroke="#16181d" stroke-width="3.5"/><path d="M-7 0 l5 6 l10 -11" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g>
+    <g transform="translate(750 160)"><circle r="17" fill="#BFE6D2" stroke="#16181d" stroke-width="3.5"/><path d="M-7 0 l5 6 l10 -11" fill="none" stroke="#16181d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(750 220)"><circle r="17" fill="#f7c9d1" stroke="#16181d" stroke-width="3.5"/><path d="M-6 -6 l12 12 M6 -6 l-12 12" stroke="#16181d" stroke-width="4" stroke-linecap="round"/></g>
+    <g transform="translate(750 280)"><circle r="17" fill="#f7c9d1" stroke="#16181d" stroke-width="3.5"/><path d="M-6 -6 l12 12 M6 -6 l-12 12" stroke="#16181d" stroke-width="4" stroke-linecap="round"/></g>
+    <g transform="translate(750 340)"><circle r="17" fill="#f7c9d1" stroke="#16181d" stroke-width="3.5"/><path d="M-6 -6 l12 12 M6 -6 l-12 12" stroke="#16181d" stroke-width="4" stroke-linecap="round"/></g>
+  </g>
+  <!-- sticky note -->
+  <g transform="rotate(5 800 60)">
+    <rect x="726" y="24" width="150" height="60" rx="6" fill="#FFE6A6" stroke="#16181d" stroke-width="4"/>
+    <text x="801" y="61" text-anchor="middle" font-size="18" font-weight="800" fill="#16181d">3 new pages!</text>
+  </g>
+</svg>

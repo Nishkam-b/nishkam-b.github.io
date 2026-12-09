@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Space Grotesk, Inter, Arial, sans-serif">
+  <rect width="900" height="400" rx="24" fill="#FBF4EA"/>
+  <!-- website as building with door -->
+  <g stroke="#16181d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="478" y="78" width="330" height="270" rx="16" fill="#16181d"/>
+    <rect x="470" y="70" width="330" height="270" rx="16" fill="#ffffff"/>
+    <path d="M470 112 H800" fill="none"/>
+    <circle cx="496" cy="91" r="7" fill="#d6455d"/><circle cx="520" cy="91" r="7" fill="#FFE6A6"/><circle cx="544" cy="91" r="7" fill="#BFE6D2"/>
+    <rect x="498" y="136" width="120" height="16" rx="8" fill="#e7e2da" stroke="none"/>
+    <rect x="498" y="164" width="120" height="10" rx="5" fill="#e7e2da" stroke="none"/>
+    <rect x="498" y="184" width="110" height="10" rx="5" fill="#e7e2da" stroke="none"/>
+    <rect x="498" y="214" width="110" height="96" rx="10" fill="#CFE0FF"/>
+    <!-- open door -->
+    <rect x="660" y="186" width="100" height="154" fill="#16181d"/>
+    <path d="M660 186 L712 200 L712 352 L660 340 Z" fill="#BFE6D2"/>
+    <circle cx="702" cy="276" r="5" fill="#16181d"/>
+  </g>
+  <rect x="640" y="150" width="140" height="30" rx="8" fill="#16181d"/>
+  <text x="710" y="171" text-anchor="middle" font-size="15" font-weight="800" fill="#BFE6D2">OPEN TO AI BOTS</text>
+
+  <!-- robot -->
+  <g stroke="#16181d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="250" y1="98" x2="250" y2="72"/>
+    <circle cx="250" cy="66" r="10" fill="#ff8a4c"/>
+    <rect x="186" y="98" width="128" height="100" rx="24" fill="#FFE6A6"/>
+    <rect x="206" y="122" width="88" height="48" rx="14" fill="#16181d"/>
+    <circle cx="232" cy="146" r="8" fill="#BFE6D2" stroke="none"/>
+    <circle cx="268" cy="146" r="8" fill="#BFE6D2" stroke="none"/>
+    <rect x="196" y="206" width="108" height="96" rx="18" fill="#d6455d"/>
+    <rect x="226" y="228" width="48" height="30" rx="6" fill="#ffffff"/>
+    <path d="M304 226 C340 226 360 210 382 196" fill="none"/>
+    <circle cx="390" cy="192" r="12" fill="#FFE6A6"/>
+    <path d="M196 230 C170 240 160 260 162 280" fill="none"/>
+    <path d="M222 302 V340 M278 302 V340" fill="none"/>
+    <path d="M206 340 h32 M262 340 h32" fill="none"/>
+  </g>
+  <!-- speech -->
+  <g stroke="#16181d" stroke-width="4" stroke-linejoin="round">
+    <rect x="60" y="36" width="150" height="52" rx="14" fill="#ffffff"/>
+    <path d="M160 88 l14 18 l2 -18" fill="#ffffff"/>
+  </g>
+  <text x="135" y="69" text-anchor="middle" font-size="18" font-weight="800" fill="#16181d">Can I read?</text>
+  <!-- path dashes -->
+  <path d="M400 230 C430 260 460 280 470 290" fill="none" stroke="#16181d" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>
+</svg>

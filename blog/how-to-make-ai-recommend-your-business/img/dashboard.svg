@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="Space Grotesk, Inter, Arial, sans-serif">
+  <rect width="900" height="440" rx="24" fill="#FBF4EA"/>
+  <!-- browser window -->
+  <g stroke="#16181d" stroke-width="4" stroke-linejoin="round">
+    <rect x="68" y="48" width="780" height="360" rx="18" fill="#16181d"/>
+    <rect x="60" y="40" width="780" height="360" rx="18" fill="#ffffff"/>
+    <path d="M60 86 H840" fill="none"/>
+    <circle cx="88" cy="63" r="7" fill="#d6455d"/><circle cx="112" cy="63" r="7" fill="#FFE6A6"/><circle cx="136" cy="63" r="7" fill="#BFE6D2"/>
+  </g>
+  <rect x="170" y="55" width="300" height="16" rx="8" fill="#f3efe8"/>
+
+  <!-- gauge card -->
+  <g stroke="#16181d" stroke-width="4">
+    <rect x="88" y="110" width="250" height="262" rx="14" fill="#FFE6A6"/>
+  </g>
+  <text x="213" y="146" text-anchor="middle" font-size="17" font-weight="800" fill="#16181d">AI VISIBILITY</text>
+  <path d="M133 272 A80 80 0 0 1 293 272" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <path d="M133 272 A80 80 0 0 1 266 213" fill="none" stroke="#d6455d" stroke-width="22" stroke-linecap="round"/>
+  <path d="M133 272 A80 80 0 0 1 293 272" fill="none" stroke="#16181d" stroke-width="3" stroke-linecap="round" opacity=".0"/>
+  <text x="213" y="270" text-anchor="middle" font-size="54" font-weight="800" fill="#16181d">72</text>
+  <text x="213" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#5d6470">out of 100</text>
+  <text x="122" y="340" font-size="14" font-weight="700" fill="#5d6470">vs. your competitors</text>
+
+  <!-- stat tiles -->
+  <g stroke="#16181d" stroke-width="4">
+    <rect x="360" y="110" width="140" height="80" rx="12" fill="#CFE0FF"/>
+    <rect x="516" y="110" width="140" height="80" rx="12" fill="#BFE6D2"/>
+    <rect x="672" y="110" width="140" height="80" rx="12" fill="#E2D6FF"/>
+  </g>
+  <g font-weight="800" fill="#16181d">
+    <text x="376" y="140" font-size="13">MENTIONS</text><text x="376" y="176" font-size="30">128</text>
+    <text x="532" y="140" font-size="13">CITATIONS</text><text x="532" y="176" font-size="30">46</text>
+    <text x="688" y="140" font-size="13">SENTIMENT</text><text x="688" y="176" font-size="30">Good</text>
+  </g>
+
+  <!-- chart -->
+  <g stroke="#16181d" stroke-width="4">
+    <rect x="360" y="208" width="452" height="164" rx="12" fill="#ffffff"/>
+  </g>
+  <text x="378" y="236" font-size="13" font-weight="800" fill="#5d6470">MENTIONS BY AI PLATFORM</text>
+  <g stroke="#16181d" stroke-width="3.5">
+    <rect x="392" y="296" width="56" height="58" rx="6" fill="#d6455d"/>
+    <rect x="476" y="262" width="56" height="92" rx="6" fill="#ff8a4c"/>
+    <rect x="560" y="314" width="56" height="40" rx="6" fill="#FFE6A6"/>
+    <rect x="644" y="278" width="56" height="76" rx="6" fill="#CFE0FF"/>
+    <rect x="728" y="322" width="56" height="32" rx="6" fill="#BFE6D2"/>
+  </g>
+  <line x1="378" y1="355" x2="796" y2="355" stroke="#16181d" stroke-width="3"/>
+</svg>

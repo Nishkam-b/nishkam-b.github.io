@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Space Grotesk, Inter, Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#e3d8c6"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#FBF4EA"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- Left: headline -->
+  <g transform="translate(70 0)">
+    <rect x="0" y="128" width="232" height="40" rx="20" fill="#16181d"/>
+    <text x="116" y="154" text-anchor="middle" font-size="16" font-weight="700" fill="#FBF4EA" letter-spacing="2">AI VISIBILITY GUIDE</text>
+    <text x="0" y="250" font-size="66" font-weight="800" fill="#16181d" letter-spacing="-2">Will AI</text>
+    <text x="0" y="325" font-size="66" font-weight="800" fill="#16181d" letter-spacing="-2">recommend</text>
+    <rect x="8" y="352" width="470" height="84" rx="10" fill="#16181d"/>
+    <rect x="0" y="344" width="470" height="84" rx="10" fill="#d6455d"/>
+    <text x="22" y="408" font-size="62" font-weight="800" fill="#ffffff" letter-spacing="-2">your business?</text>
+    <text x="0" y="490" font-size="24" fill="#5d6470">A simple step-by-step playbook · nishtek.in/blog</text>
+  </g>
+
+  <!-- Shop -->
+  <g stroke="#16181d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="688" y="318" width="330" height="250" fill="#16181d"/>
+    <rect x="680" y="310" width="330" height="250" fill="#FFE6A6"/>
+    <!-- awning -->
+    <path d="M660 310 L1030 310 L1010 250 L680 250 Z" fill="#ffffff"/>
+    <path d="M680 250 L660 310 L706 310 L719 250 Z" fill="#d6455d"/>
+    <path d="M758 250 L752 310 L798 310 L797 250 Z" fill="#d6455d"/>
+    <path d="M836 250 L844 310 L890 310 L875 250 Z" fill="#d6455d"/>
+    <path d="M914 250 L936 310 L982 310 L953 250 Z" fill="#d6455d"/>
+    <path d="M660 310 q23 26 46 0 q23 26 46 0 q23 26 46 0 q23 26 46 0 q23 26 46 0 q23 26 46 0 q23 26 46 0 q23 26 46 0" fill="#ffffff"/>
+    <!-- sign -->
+    <rect x="700" y="198" width="168" height="46" rx="10" fill="#16181d"/>
+    <text x="784" y="229" text-anchor="middle" font-size="22" font-weight="800" fill="#FFE6A6" stroke="none" letter-spacing="1">YOUR SHOP</text>
+    <!-- window -->
+    <rect x="710" y="360" width="150" height="120" rx="8" fill="#CFE0FF"/>
+    <path d="M785 360 V480 M710 420 H860" fill="none"/>
+    <!-- door -->
+    <rect x="890" y="370" width="90" height="190" rx="6" fill="#d6455d"/>
+    <circle cx="966" cy="468" r="5" fill="#16181d"/>
+    <!-- plant -->
+    <path d="M676 560 h44 l-6 -40 h-32 z" fill="#ff8a4c"/>
+    <path d="M698 520 c-20 -30 -10 -50 0 -60 c10 10 20 30 0 60 M698 520 c-28 -10 -34 -30 -30 -40 c14 2 28 18 30 40 M698 520 c22 -14 34 -14 38 -6 c-6 12 -22 14 -38 6" fill="#BFE6D2"/>
+  </g>
+  <line x1="630" y1="568" x2="1130" y2="568" stroke="#16181d" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- AI chat card -->
+  <g transform="translate(28 -28)">
+  <g stroke="#16181d" stroke-width="5" stroke-linejoin="round">
+    <rect x="852" y="58" width="300" height="196" rx="20" fill="#16181d"/>
+    <rect x="842" y="48" width="300" height="196" rx="20" fill="#ffffff"/>
+    <path d="M900 244 l-16 34 l44 -34" fill="#ffffff"/>
+  </g>
+  <g>
+    <circle cx="874" cy="80" r="14" fill="#16181d"/>
+    <path d="M874 70 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="#FFE6A6"/>
+    <rect x="898" y="72" width="140" height="16" rx="8" fill="#e7e2da"/>
+    <rect x="862" y="108" width="260" height="34" rx="10" fill="#f3efe8"/>
+    <circle cx="880" cy="125" r="6" fill="#bdb5a8"/><rect x="894" y="119" width="140" height="12" rx="6" fill="#d8d1c6"/>
+    <rect x="862" y="150" width="260" height="38" rx="10" fill="#BFE6D2" stroke="#16181d" stroke-width="4"/>
+    <circle cx="884" cy="169" r="11" fill="#16181d"/>
+    <path d="M878 169 l4 5 l8 -9" fill="none" stroke="#BFE6D2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="904" y="177" font-size="21" font-weight="800" fill="#16181d">Your Shop</text>
+    <rect x="862" y="196" width="260" height="34" rx="10" fill="#f3efe8"/>
+    <circle cx="880" cy="213" r="6" fill="#bdb5a8"/><rect x="894" y="207" width="110" height="12" rx="6" fill="#d8d1c6"/>
+  </g>
+
+  </g>
+  <!-- sparkles -->
+  <g fill="#ff8a4c" stroke="#16181d" stroke-width="4" stroke-linejoin="round">
+    <path d="M1080 330 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8 l20 -8 z"/>
+    <path d="M780 120 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z" fill="#FFE6A6"/>
+  </g>
+</svg>

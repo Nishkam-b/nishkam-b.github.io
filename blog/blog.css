@@ -135,3 +135,19 @@ figure.vid figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; 
   .steps > li { padding-left: 50px; }
   .cta-card .btn { width: 100%; }
 }
+
+/* Illustrations */
+.hero-img { margin: 26px 0 30px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+.hero-img img { width: 100%; height: auto; }
+figure.ill { margin: 1.6em 0 0; }
+figure.ill img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); }
+figure.ill figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: center; }
+.cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cards2 .box { font-size: 16px; line-height: 1.6; }
+.checklist { list-style: none; padding-left: 0 !important; }
+.checklist li { position: relative; padding-left: 34px; }
+.checklist li::before {
+  content: ""; position: absolute; left: 0; top: .3em; width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid var(--accent); background: var(--surface);
+}
+@media (max-width: 600px) { .cards2 { grid-template-columns: 1fr; } }
