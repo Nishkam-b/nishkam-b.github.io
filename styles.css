@@ -540,3 +540,12 @@ textarea { font: 13px/1.6 var(--mono); background: var(--code-bg); color: var(--
   .pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .hh-photo { max-width: 280px; }
 }
+
+/* Brand: nishtek.in wordmark */
+.brand { font-size: 21px; letter-spacing: -0.035em; }
+.brand-tld { color: var(--muted); }
+.brand-mark { background: #111; color: var(--lime); }
+:root[data-theme="dark"] .brand-mark { background: var(--lime); color: #111; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark { background: var(--lime); color: #111; }
+}
