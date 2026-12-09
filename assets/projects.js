@@ -2,7 +2,7 @@
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
 //   name        short name on the card
-//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, spark (the little app icon)
+//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, spark (the little app icon)
 //   color       app icon colour
 //   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
 //   chips       2-3 short tags shown on the card
@@ -151,6 +151,18 @@ window.PROJECTS = [
     categories: ['Creators', 'Design'],
     description: 'Drop in your Reel and on-device AI picks its best frames, then turns them into scroll-stopping covers. 20 layouts, text that dodges faces, 1080 × 1920 PNG or JPG. Your video never leaves your device.',
     chips: ['Reel Covers', '20 Layouts', 'No Upload'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'Deal Breaker by Nishtek – Brand deal rate calculator for creators',
+    name: 'Deal Breaker',
+    url: 'https://nishtek.in/deal-breaker/',
+    image: 'assets/projects/deal-breaker.png',
+    icon: 'deal',
+    color: '#ff7a59',
+    categories: ['Creators', 'Productivity'],
+    description: 'Know what to charge brands. A fair ₹ price for any Instagram or YouTube deal in 2 minutes, replies that follow the brand’s offer, 12 media kit templates and creator guides on GST, contracts and negotiation.',
+    chips: ['Rate Calculator', 'Media Kits', 'No Signup'],
     date: 'Dec 2026'
   }
 ];
