@@ -2,7 +2,7 @@
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
 //   name        short name on the card
-//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, spark (the little app icon)
+//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, spark (the little app icon)
 //   color       app icon colour
 //   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
 //   chips       2-3 short tags shown on the card
@@ -139,6 +139,18 @@ window.PROJECTS = [
     categories: ['Productivity', 'Education', 'Creators'],
     description: '200+ free AI prompts, each rewritten for the tool you use — ChatGPT, Claude and Gemini for text, Nano Banana and Midjourney for images, Veo, Kling and Runway for video. Fill in the blanks, copy, done.',
     chips: ['ChatGPT · Claude · Gemini', 'Image + Video Prompts', 'No Signup'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'Cover It. – Free Instagram Reel cover maker',
+    name: 'Cover It.',
+    url: 'https://nishtek.in/clipit/',
+    image: 'assets/projects/cover-it.webp',
+    icon: 'cover',
+    color: '#5b3df5',
+    categories: ['Creators', 'Design'],
+    description: 'Drop in your Reel and on-device AI picks its best frames, then turns them into scroll-stopping covers. 20 layouts, text that dodges faces, 1080 × 1920 PNG or JPG. Your video never leaves your device.',
+    chips: ['Reel Covers', '20 Layouts', 'No Upload'],
     date: 'Dec 2026'
   }
 ];
