@@ -149,8 +149,8 @@ window.PROJECTS = [
     icon: 'cover',
     color: '#5b3df5',
     categories: ['Creators', 'Design'],
-    description: 'Drop in your Reel and on-device AI picks its best frames, then turns them into scroll-stopping covers. 20 layouts, text that dodges faces, 1080 × 1920 PNG or JPG. Your video never leaves your device.',
-    chips: ['Reel Covers', '20 Layouts', 'No Upload'],
+    description: 'Drop in your Reel and on-device AI picks its best frames, then turns them into scroll-stopping covers. 12 ready-made templates, a background remover and photo effects, text that dodges faces, 1080 × 1920 PNG or JPG. Your video never leaves your device.',
+    chips: ['Reel Covers', '12 Templates', 'BG Remover'],
     date: 'Dec 2026'
   },
   {
