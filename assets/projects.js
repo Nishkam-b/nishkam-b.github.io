@@ -144,7 +144,7 @@ window.PROJECTS = [
   {
     title: 'Cover It. – Free Instagram Reel cover maker',
     name: 'Cover It.',
-    url: 'https://nishtek.in/clipit/',
+    url: 'https://nishtek.in/coverit/',
     image: 'assets/projects/cover-it.webp',
     icon: 'cover',
     color: '#5b3df5',
