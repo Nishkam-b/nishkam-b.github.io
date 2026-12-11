@@ -29,6 +29,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --text:#F4F0FF; --muted:#C2B8DA; --surface:#211C2E; --surface-2:#1B1726; --bg:#14111C; --line:#0A0810; --soft:#342C48; --sh-c:#8B5CF6; --gets:#6EE7B7; --owes:#FDBA74; color-scheme:dark}}
 :root[data-theme=dark]{--text:#F4F0FF; --muted:#C2B8DA; --surface:#211C2E; --surface-2:#1B1726; --bg:#14111C; --line:#0A0810; --soft:#342C48; --sh-c:#8B5CF6; --gets:#6EE7B7; --owes:#FDBA74; color-scheme:dark}
+[hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
@@ -75,7 +76,7 @@ button{cursor:pointer}
 .head .acts{margin-left:auto;display:flex;gap:8px}
 
 /* trip hero */
-.trip{padding:18px 0 8px}
+.trip{padding-top:18px;padding-bottom:8px}
 .sample{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--butter);color:#14111A;border:var(--b);border-radius:18px;padding:10px 14px;margin-bottom:14px;font-weight:700;font-size:15px}
 .sample .btn{margin-left:auto}
 .tname{width:100%;border:0;border-bottom:2px dashed transparent;background:none;font-family:var(--f-head);font-weight:800;font-size:clamp(30px,7vw,48px);letter-spacing:-.025em;line-height:1.05;padding:2px 0}
