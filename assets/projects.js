@@ -2,7 +2,7 @@
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
 //   name        short name on the card
-//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, spark (the little app icon)
+//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, split, spark (the little app icon)
 //   color       app icon colour
 //   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
 //   chips       2-3 short tags shown on the card
@@ -140,7 +140,8 @@ window.PROJECTS = [
     description: '200+ free AI prompts, each rewritten for the tool you use — ChatGPT, Claude and Gemini for text, Nano Banana and Midjourney for images, Veo, Kling and Runway for video. Fill in the blanks, copy, done.',
     chips: ['ChatGPT · Claude · Gemini', 'Image + Video Prompts', 'No Signup'],
     date: 'Dec 2026'
-  },
+  }
+,
   {
     title: 'Cover It. – Free Instagram Reel cover maker',
     name: 'Cover It.',
@@ -163,6 +164,18 @@ window.PROJECTS = [
     categories: ['Creators', 'Productivity'],
     description: 'Know what to charge brands. A fair ₹ price for any Instagram or YouTube deal in 2 minutes, replies that follow the brand’s offer, 12 media kit templates and creator guides on GST, contracts and negotiation.',
     chips: ['Rate Calculator', 'Media Kits', 'No Signup'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'Hisaab by Nishtek – Free trip and party bill splitter',
+    name: 'Hisaab',
+    url: 'https://nishtek.in/hisaab/',
+    image: 'assets/projects/hisaab.webp',
+    icon: 'split',
+    color: '#10b981',
+    categories: ['Utilities', 'Productivity'],
+    description: 'Split any trip or party in ₹. Add who paid what, see who owes whom in the fewest payments, pay by UPI and send WhatsApp reminders. The whole hisaab shares as one link, plus a settle-up image for the group chat.',
+    chips: ['Bill Splitter', 'UPI + WhatsApp', 'No Signup'],
     date: 'Dec 2026'
   }
 ];
