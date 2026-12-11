@@ -101,6 +101,7 @@ main[data-tab=exp] #pExp,main[data-tab=set] #pSet,main[data-tab=ppl] #pPpl{displ
 .pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .pane-head h2{margin:0}
 @media (min-width:900px){
+  .trip{padding-bottom:24px}
   .tabs{display:none}
   .panes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
   .pane{display:block!important}
@@ -782,7 +783,7 @@ let curLink = '';
 $('#shareBtn').addEventListener('click', async () => {
   curLink = await linkFor(trip);
   $('#shLink').value = curLink;
-  $('#shLen').textContent = trip.e.length + ' kharche packed into ' + curLink.length + ' characters.' + (BASE !== location.origin + location.pathname ? ' (Preview: links point to nishtek.in/hisaab.)' : '');
+  $('#shLen').textContent = trip.e.length + (trip.e.length === 1 ? ' kharcha' : ' kharche') + ' packed into ' + curLink.length + ' characters.' + (BASE !== location.origin + location.pathname ? ' (Preview: links point to nishtek.in/hisaab.)' : '');
   $('#waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(summary(curLink));
   $('#nativeShare').hidden = !navigator.share;
   $('#pasteErr').textContent = '';
