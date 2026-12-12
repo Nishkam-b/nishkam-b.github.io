@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stick It. · Free WhatsApp sticker maker by Nishtek</title>
+<meta name="description" content="Free WhatsApp sticker maker. Upload a selfie, the background is removed on your device, add a white outline and captions, and download 512×512 WebP and PNG stickers. No app, no sign-up, your photo never leaves your phone.">
+<link rel="canonical" href="https://nishtek.in/stickit/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nishtek.in/stickit/">
+<meta property="og:title" content="Stick It. · Turn any selfie into WhatsApp stickers">
+<meta property="og:description" content="One photo, a whole sticker pack. Background removed on your phone, captions, WhatsApp-ready files. Free, no app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23F9A8D4' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M19 18h20l7 7v11a10 10 0 0 1-10 10H19z' fill='%23fff' stroke='%23111' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 30h.1M34 30h.1M25 36c3 3 7 3 10 0' stroke='%23111' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/latin-800.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Stick It.","url":"https://nishtek.in/stickit/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free WhatsApp sticker maker. Removes the background on your device and exports 512×512 transparent WebP and PNG stickers.","creator":{"@type":"Person","name":"Nishkam Bhatia","url":"https://www.instagram.com/nishkambhatia/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The background is removed by an AI model that runs inside your browser. Your photo never leaves your device."}},
+{"@type":"Question","name":"How do I add the stickers to WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Save the sticker as PNG, open any WhatsApp chat, go to Stickers, tap Create, pick the saved image and send it. Then long-press the sticker and tap Add to Favourites."}},
+{"@type":"Question","name":"What size are WhatsApp stickers?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp stickers are 512×512 pixels with a transparent background, and a WebP sticker must be under 100 KB. Stick It. makes every sticker to this spec."}},
+{"@type":"Question","name":"Is Stick It. free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, with no sign-up, no watermark and no app to install."}}
+]}]}
+</script>
+<style>
+:root{
+  --off:#F7F2EA; --peach:#FFB98A; --lime:#D4F27A; --pink:#F9A8D4; --lilac:#C4B5FD; --mint:#A7F3D0; --butter:#FDE68A; --coral:#FF7A59; --sky:#BFDBFE;
+  --text:#14111A; --muted:#55506A; --surface:#FFFFFF; --surface-2:#FBF8F3; --bg:var(--off); --line:#14111A; --soft:#E6DFD3;
+  --sh-c:#14111A; --sh:4px 4px 0 var(--sh-c); --sh-sm:2px 2px 0 var(--sh-c);
+  --chat:#EFE7DD; --chat-dot:#E2D7C9;
+  --b:2px solid var(--line); --pill:999px;
+  --f-head:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --text:#F4F0FF; --muted:#C2B8DA; --surface:#211C2E; --surface-2:#1B1726; --bg:#14111C; --line:#0A0810; --soft:#342C48; --sh-c:#8B5CF6; --chat:#0B141A; --chat-dot:#16232B; color-scheme:dark}}
+:root[data-theme=dark]{--text:#F4F0FF; --muted:#C2B8DA; --surface:#211C2E; --surface-2:#1B1726; --bg:#14111C; --line:#0A0810; --soft:#342C48; --sh-c:#8B5CF6; --chat:#0B141A; --chat-dot:#16232B; color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.55;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+h1,h2,h3{font-family:var(--f-head);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 28px}}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:var(--pill);border:var(--b);background:var(--surface);color:var(--text);font-family:var(--f-head);font-weight:800;font-size:17px;text-decoration:none;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sh-c)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh-c)}
+.filebtn{position:relative;overflow:hidden;cursor:pointer}
+.filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:100px}
+.filebtn:focus-within{outline:3px solid var(--coral);outline-offset:3px}
+.btn.pink{background:var(--pink);color:#14111A}
+.btn.lime{background:var(--lime);color:#14111A}
+.btn.dark{background:#14111A;color:#fff}
+.btn.small{min-height:40px;padding:6px 14px;font-size:15px;box-shadow:var(--sh-sm)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:var(--pill);border:var(--b);background:var(--surface);font-weight:700;font-size:15px;box-shadow:var(--sh-sm)}
+.chip[aria-pressed=true]{background:var(--lime);color:#14111A}
+.chip[disabled]{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:var(--surface);border:var(--b);border-radius:24px;box-shadow:var(--sh);padding:18px}
+/* header */
+.head{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--soft)}
+.head-in{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.coin{width:40px;height:40px;border-radius:50%;background:var(--pink);border:var(--b);display:grid;place-items:center;box-shadow:var(--sh-sm);color:#14111A;flex:none}
+.coin svg{width:22px;height:22px}
+.logo-t{display:flex;flex-direction:column;line-height:1.05}
+.logo-t b{font-family:var(--f-head);font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo-t small{font-size:12px;font-weight:700;color:var(--muted)}
+.nav{display:none;gap:4px;margin-left:auto}
+.nav a{padding:8px 12px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.nav a:hover{background:var(--surface)}
+.head .cta{margin-left:auto}
+@media (min-width:900px){.nav{display:flex}.head .cta{margin-left:8px}}
+/* hero */
+.hero{display:grid;gap:26px;padding:28px 0 12px;align-items:center}
+@media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr;padding:52px 0 24px}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:var(--b);background:var(--butter);color:#14111A;font-weight:700;font-size:14px;box-shadow:var(--sh-sm);margin-bottom:16px}
+.hero h1{font-size:clamp(36px,7.4vw,60px)}
+.hero h1 mark{background:var(--pink);color:#14111A;padding:0 .14em;border-radius:12px;border:var(--b);box-shadow:var(--sh-sm);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .lead{margin-top:16px;font-size:18px;color:var(--muted);max-width:34em}
+.pick{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.trust{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:700;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px}
+.drop{position:relative}
+.drop.over .chatbox{outline:4px dashed var(--coral);outline-offset:6px}
+.chatbox{border:var(--b);border-radius:28px;box-shadow:var(--sh);overflow:hidden;background:var(--chat);background-image:radial-gradient(var(--chat-dot) 1.6px,transparent 1.7px);background-size:18px 18px}
+.chatbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#075E54;color:#fff;font-weight:700}
+.chatbar i{width:32px;height:32px;border-radius:50%;background:var(--butter);display:block;border:2px solid #fff;flex:none}
+.chatbar small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.chatbody{padding:16px;display:grid;gap:10px}
+.bubble{max-width:78%;padding:8px 12px;border-radius:14px;background:#fff;color:#111;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.bubble.me{justify-self:end;background:#D9FDD3}
+.sticker-msg{justify-self:end;width:min(48%,200px)}
+.sticker-msg canvas,.sticker-msg svg{width:100%;height:auto;display:block}
+.dropnote{margin-top:12px;text-align:center;font-size:14px;font-weight:700;color:var(--muted)}
+/* status */
+.status{margin-top:18px;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--butter);color:#14111A;border:var(--b);border-radius:18px;font-weight:700;box-shadow:var(--sh-sm)}
+.status.err{background:#FECACA}
+.status.ok{background:var(--mint)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #14111A;border-right-color:transparent;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:8px;border-radius:99px;background:rgba(20,17,26,.15);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:#14111A;transition:width .2s}
+/* sections */
+section.blk{padding:44px 0 8px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sec-h h2{font-size:clamp(28px,5vw,40px)}
+.sec-h p{color:var(--muted);font-weight:600;max-width:40em;margin-top:6px}
+/* pack */
+.pack{border:var(--b);border-radius:28px;box-shadow:var(--sh);background:var(--chat);background-image:radial-gradient(var(--chat-dot) 1.6px,transparent 1.7px);background-size:18px 18px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.pack{grid-template-columns:repeat(3,minmax(0,1fr));padding:20px;gap:16px}}
+@media (min-width:980px){.pack{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{position:relative;border:0;background:transparent;padding:0;border-radius:20px;aspect-ratio:1}
+.st canvas{width:100%;height:100%;display:block;transition:transform .15s}
+.st:hover canvas{transform:scale(1.03)}
+.st .ed{position:absolute;right:6px;bottom:6px;width:36px;height:36px;border-radius:50%;background:var(--surface);border:var(--b);display:grid;place-items:center;box-shadow:var(--sh-sm)}
+.st .ed svg{width:16px;height:16px}
+.addst{aspect-ratio:1;border:2px dashed var(--muted);border-radius:20px;background:color-mix(in srgb,var(--surface) 55%,transparent);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:17px;color:var(--text);gap:4px;align-content:center}
+.addst svg{width:30px;height:30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.note{margin-top:12px;font-size:14px;color:var(--muted);font-weight:600}
+/* fix cutout */
+.fix{display:grid;gap:16px}
+@media (min-width:860px){.fix{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}}
+.ed-wrap{border:var(--b);border-radius:22px;overflow:hidden;box-shadow:var(--sh);background-color:#fff;background-image:linear-gradient(45deg,#e9e4dc 25%,transparent 25%),linear-gradient(-45deg,#e9e4dc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9e4dc 75%),linear-gradient(-45deg,transparent 75%,#e9e4dc 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;display:grid;place-items:center}
+#edc{display:block;max-width:100%;max-height:70vh;touch-action:none;cursor:crosshair}
+.tools{display:grid;gap:14px}
+.tools label,.field>span{font-weight:700;font-size:14px;color:var(--muted)}
+.range{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;accent-color:var(--coral);height:32px}
+/* steps & features */
+.three{display:grid;gap:16px}
+@media (min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stepc{position:relative;padding-top:26px}
+.stepc .n{position:absolute;top:-18px;left:18px;width:44px;height:44px;border-radius:50%;border:var(--b);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:20px;box-shadow:var(--sh-sm);color:#14111A}
+.stepc h3{font-size:22px;margin-bottom:6px}
+.feat{display:grid;gap:14px}
+@media (min-width:640px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fc{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start}
+.fc .ic{width:48px;height:48px;border-radius:14px;border:var(--b);display:grid;place-items:center;color:#14111A;box-shadow:var(--sh-sm)}
+.fc .ic svg{width:24px;height:24px}
+.fc h3{font-size:19px;margin-bottom:4px}
+.fc p{color:var(--muted);font-size:15px}
+/* guide */
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;border:var(--b);background:var(--lime);color:#14111A;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;box-shadow:var(--sh-sm)}
+.steps b{font-family:var(--f-head)}
+.callout{margin-top:16px;padding:14px 16px;border:var(--b);border-radius:18px;background:var(--sky);color:#14111A;font-weight:600;font-size:15px}
+/* specs */
+.specs{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:860px){.specs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.spec{background:var(--surface);border:var(--b);border-radius:20px;padding:16px;box-shadow:var(--sh-sm)}
+.spec b{display:block;font-family:var(--f-head);font-size:clamp(24px,4vw,32px);line-height:1.05}
+.spec span{font-size:14px;color:var(--muted);font-weight:600}
+/* faq */
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface);border:var(--b);border-radius:18px;padding:14px 18px;box-shadow:var(--sh-sm)}
+.faq summary{font-family:var(--f-head);font-weight:800;cursor:pointer;font-size:18px}
+.faq p{margin-top:8px;color:var(--muted)}
+/* more tools */
+.tl{display:grid;gap:14px}
+@media (min-width:640px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.tl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tc{display:block;text-decoration:none;border:var(--b);border-radius:20px;padding:16px;box-shadow:var(--sh-sm);color:#14111A;transition:transform .12s}
+.tc:hover{transform:translate(-2px,-2px)}
+.tc b{font-family:var(--f-head);font-size:20px;display:block}
+.tc span{font-size:14px;font-weight:600}
+/* sheet */
+dialog.sheet{border:var(--b);border-radius:26px 26px 0 0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:92dvh;background:var(--surface);color:var(--text);box-shadow:var(--sh)}
+@media (min-width:640px){dialog.sheet{border-radius:26px;margin:auto}}
+dialog.sheet::backdrop{background:rgba(20,17,26,.45)}
+.sh-in{padding:16px 16px 20px;display:grid;gap:14px;overflow:auto;max-height:92dvh}
+.sh-top{display:flex;align-items:center;gap:10px}
+.sh-top h3{font-size:22px}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:50%;border:var(--b);background:var(--surface);display:grid;place-items:center;box-shadow:var(--sh-sm);padding:0;margin-left:auto}
+.iconbtn svg{width:20px;height:20px}
+.sh-prev{width:200px;height:200px;margin:0 auto;border-radius:20px;background:var(--chat);background-image:radial-gradient(var(--chat-dot) 1.6px,transparent 1.7px);background-size:18px 18px;border:var(--b);flex:none}
+.sh-prev canvas{width:100%;height:100%;display:block}
+.field{display:grid;gap:8px}
+.txt{width:100%;min-height:48px;border:var(--b);border-radius:14px;padding:10px 14px;font-size:17px;background:var(--surface-2)}
+.presets{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.presets .chip{flex:none;min-height:36px;font-size:14px;box-shadow:none}
+.sw{width:32px;height:32px;border-radius:50%;border:var(--b);padding:0;box-shadow:var(--sh-sm)}
+.sw[aria-pressed=true]{outline:3px solid var(--coral);outline-offset:2px}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* footer */
+.foot{margin-top:56px;background:#14111A;color:#fff;padding:36px 0 44px}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;justify-content:space-between}
+.foot .soc{display:flex;flex-wrap:wrap;gap:16px;font-weight:700}
+.foot .soc a{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.foot .soc svg{width:20px;height:20px}
+.foot .more{color:#B9B2CC;font-weight:600}
+.foot .more a{color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:#14111A;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;box-shadow:var(--sh-sm);max-width:calc(100% - 32px);text-align:center}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Stick It. by Nishtek, back to top"><span class="coin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v7a5 5 0 0 1-5 5H5z"/><path d="M15 4v2.5A1.5 1.5 0 0 0 16.5 8H19"/><path d="M9 11h.01M13 11h.01M9 14.5c1.2 1.1 2.8 1.1 4 0"/></svg></span><span class="logo-t"><b>Stick It.</b><small>by Nishtek</small></span></a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#whatsapp">Add to WhatsApp</a>
+      <a href="#faq">FAQ</a>
+      <a href="#tools">More tools</a>
+    </nav>
+    <a class="btn small pink cta" href="#top" id="ctaTop">Make stickers</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <div>
+        <span class="badge">Free · No app · No sign-up</span>
+        <h1 id="h1">Turn any selfie into a <mark>WhatsApp sticker pack</mark></h1>
+        <p class="lead">Upload one photo. The background is removed right on your phone, a white sticker outline goes around you, and you get a pack of captioned stickers sized exactly the way WhatsApp wants them.</p>
+        <div class="pick">
+          <span class="btn pink filebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Choose a photo<input id="file" type="file" accept="image/*" aria-label="Choose a photo"></span>
+          <span class="btn filebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a selfie<input id="cam" type="file" accept="image/*" capture="user" aria-label="Take a selfie"></span>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your photo stays on your device</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>512×512 WebP and PNG</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No watermark</span>
+        </div>
+        <div id="status" class="status" role="status" hidden><span class="spin" aria-hidden="true"></span><div style="flex:1"><span id="statusT"></span><div class="bar" id="bar" hidden><i></i></div></div></div>
+      </div>
+      <div class="drop" id="drop">
+        <div class="chatbox" aria-label="Preview of a sticker in a WhatsApp chat">
+          <div class="chatbar"><i aria-hidden="true"></i><div>College gang<small>Rahul, Priya, you</small></div></div>
+          <div class="chatbody">
+            <div class="bubble">Are we still on for tonight?</div>
+            <div class="sticker-msg" id="heroSt"><svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-5 100 100)"><rect x="30" y="22" width="140" height="150" rx="38" fill="#fff" stroke="#14111A" stroke-width="5"/><circle cx="100" cy="84" r="40" fill="#FFB98A" stroke="#14111A" stroke-width="5"/><path d="M58 172c6-30 22-44 42-44s36 14 42 44" fill="#C4B5FD" stroke="#14111A" stroke-width="5"/><circle cx="86" cy="80" r="5" fill="#14111A"/><circle cx="114" cy="80" r="5" fill="#14111A"/><path d="M84 98c10 9 22 9 32 0" stroke="#14111A" stroke-width="5" fill="none" stroke-linecap="round"/></g><text x="100" y="184" text-anchor="middle" font-family="Baloo 2,Arial Black,sans-serif" font-weight="800" font-size="34" fill="#fff" stroke="#14111A" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Let's go!</text></svg></div>
+            <div class="bubble me">Your sticker shows up here 👆</div>
+          </div>
+        </div>
+        <p class="dropnote">On a computer you can also drop or paste a photo here.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="packSec" hidden aria-labelledby="packH">
+      <div class="sec-h"><div><h2 id="packH">Your sticker pack</h2><p>Tap any sticker to change its caption, style, shape or tilt.</p></div></div>
+      <div class="pack" id="pack"></div>
+      <div class="actions">
+        <button class="btn lime" id="dlAll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download all (ZIP)</button>
+        <button class="btn" id="shareAll" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Save to Photos / Share</button>
+        <span class="btn filebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Use another photo<input id="file2" type="file" accept="image/*" aria-label="Use another photo"></span>
+      </div>
+      <p class="note" id="packNote">The ZIP has every sticker as WebP (WhatsApp's format, under 100 KB) and PNG, plus a 96×96 tray icon and a how-to file.</p>
+    </section>
+
+    <section class="blk" id="fixSec" hidden aria-labelledby="fixH">
+      <div class="sec-h"><div><h2 id="fixH">Touch up the cutout</h2><p>Something extra left behind, or a bit cut off? Paint over it with your finger.</p></div></div>
+      <div class="fix">
+        <div class="ed-wrap"><canvas id="edc" aria-label="Cutout editor. Drag to erase or restore parts of the photo."></canvas></div>
+        <div class="card tools">
+          <div class="field"><span>Brush</span>
+            <div class="chips" role="group" aria-label="Brush mode">
+              <button class="chip" type="button" data-mode="erase" aria-pressed="true">Erase</button>
+              <button class="chip" type="button" data-mode="restore" aria-pressed="false">Restore</button>
+            </div>
+          </div>
+          <div class="field"><label for="bsize">Brush size</label><div class="range"><input id="bsize" type="range" min="6" max="90" value="28"><output id="bsizeO" for="bsize">28</output></div></div>
+          <div class="row2">
+            <button class="btn small" id="undo" type="button">Undo</button>
+            <button class="btn small" id="resetMask" type="button">Back to AI cutout</button>
+            <button class="btn small" id="clearMask" type="button">Start from blank</button>
+          </div>
+          <p class="muted" style="font-size:14px">A pet, food or an object? Tap "Start from blank", then paint over it with Restore. Faded parts won't be in the sticker.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="how" aria-labelledby="howH">
+      <div class="sec-h"><div><h2 id="howH">How it works</h2><p>Three steps, about a minute, all on your phone.</p></div></div>
+      <div class="three">
+        <div class="card stepc"><span class="n" style="background:var(--pink)">1</span><h3>Pick a photo</h3><p class="muted">Choose a selfie from your gallery or take a new one. Faces and people work best.</p></div>
+        <div class="card stepc"><span class="n" style="background:var(--butter)">2</span><h3>Get your pack</h3><p class="muted">The background is cut out and six stickers appear with outlines and captions. Edit any of them, or add more.</p></div>
+        <div class="card stepc"><span class="n" style="background:var(--mint)">3</span><h3>Add to WhatsApp</h3><p class="muted">Save the stickers, then add them with WhatsApp's own Create sticker button. Steps are below.</p></div>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="featH">
+      <div class="sec-h"><div><h2 id="featH">Why people use Stick It.</h2></div></div>
+      <div class="feat">
+        <div class="card fc"><span class="ic" style="background:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Private by design</h3><p>The AI that removes the background runs in your browser. Nothing is uploaded.</p></div></div>
+        <div class="card fc"><span class="ic" style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></span><div><h3>WhatsApp-ready files</h3><p>512×512, transparent, WebP under 100 KB with the white outline WhatsApp recommends.</p></div></div>
+        <div class="card fc"><span class="ic" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></span><div><h3>Captions in four styles</h3><p>Meme, clean, yellow or a colourful speech bubble, on top or at the bottom.</p></div></div>
+        <div class="card fc"><span class="ic" style="background:var(--butter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></span><div><h3>Cutout, round or square</h3><p>Use the cutout, or turn any photo into a round or rounded-square sticker.</p></div></div>
+        <div class="card fc"><span class="ic" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></span><div><h3>Touch-up brush</h3><p>Erase leftovers or paint back a missed bit. Works for pets and objects too.</p></div></div>
+        <div class="card fc"><span class="ic" style="background:var(--lilac)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><h3>One ZIP for the pack</h3><p>Download every sticker at once, with a tray icon for sticker pack apps.</p></div></div>
+      </div>
+    </section>
+
+    <section class="blk" id="whatsapp" aria-labelledby="waH">
+      <div class="sec-h"><div><h2 id="waH">How to add your stickers to WhatsApp</h2><p>No website can drop stickers straight into WhatsApp's tray, so here is the quickest way, using WhatsApp's own sticker maker.</p></div></div>
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Phone type">
+          <button class="chip" role="tab" type="button" data-tab="and" aria-pressed="true" aria-selected="true">Android</button>
+          <button class="chip" role="tab" type="button" data-tab="ios" aria-pressed="false" aria-selected="false">iPhone</button>
+        </div>
+        <ol class="steps" data-panel="and">
+          <li><div><b>Save a sticker.</b> Tap it and choose "Save PNG". It goes to your Downloads, which shows in the Gallery.</div></li>
+          <li><div><b>Open any WhatsApp chat.</b> Tap the emoji button in the message box, then the Stickers tab.</div></li>
+          <li><div><b>Tap Create and pick your saved sticker.</b> The background is already gone, so just tap Send.</div></li>
+          <li><div><b>Long-press the sticker you sent and tap "Add to Favourites".</b> Now it is always in your sticker tray.</div></li>
+        </ol>
+        <ol class="steps" data-panel="ios" hidden>
+          <li><div><b>Save to Photos.</b> Tap a sticker, choose "Save to Photos / Share", then "Save Image".</div></li>
+          <li><div><b>Open any WhatsApp chat.</b> Tap the sticker icon next to the message box.</div></li>
+          <li><div><b>Tap Create (or "Use a photo") and pick your sticker.</b> Then tap Send.</div></li>
+          <li><div><b>Long-press the sticker and tap "Add to Favourites".</b> You won't have to look for it again.</div></li>
+        </ol>
+        <p class="callout">Don't see Create? Update WhatsApp. Want the whole pack in one go? Import the WebP files from the ZIP into any "personal sticker pack" app. A pack holds 3 to 30 stickers.</p>
+      </div>
+    </section>
+
+    <section class="blk" aria-labelledby="specH">
+      <div class="sec-h"><div><h2 id="specH">WhatsApp sticker specs, handled</h2><p>Every sticker Stick It. makes already follows WhatsApp's rules.</p></div></div>
+      <div class="specs">
+        <div class="spec" style="background:var(--pink);color:#14111A"><b>512×512</b><span style="color:#3a3446">pixels, exact</span></div>
+        <div class="spec"><b>Transparent</b><span>background</span></div>
+        <div class="spec" style="background:var(--lime);color:#14111A"><b>&lt;100 KB</b><span style="color:#3a3446">per WebP sticker</span></div>
+        <div class="spec"><b>96×96</b><span>tray icon included</span></div>
+        <div class="spec" style="background:var(--butter);color:#14111A"><b>3 to 30</b><span style="color:#3a3446">stickers per pack</span></div>
+      </div>
+    </section>
+
+    <section class="blk" id="faq" aria-labelledby="faqH">
+      <div class="sec-h"><div><h2 id="faqH">Questions</h2></div></div>
+      <div class="faq">
+        <details><summary>Is my photo uploaded anywhere?</summary><p>No. The background is removed by an AI model that runs inside your browser. Your photo never leaves your device, and nothing is saved after you close the page.</p></details>
+        <details><summary>Why did the first photo take a few seconds?</summary><p>The first time, your browser downloads the AI model (about 15 MB). After that it is cached, so the next photo is much faster.</p></details>
+        <details><summary>Does it work for pets or objects?</summary><p>The AI is trained on people, so it cuts out faces and bodies best. For a pet or an object, use "Start from blank" in the touch-up section and paint over it, or pick the round or square shape.</p></details>
+        <details><summary>Why can't it add the stickers to WhatsApp for me?</summary><p>WhatsApp only lets apps installed on your phone add sticker packs. A website can't, so Stick It. gives you the files and you add them with WhatsApp's own Create sticker button in a few taps.</p></details>
+        <details><summary>Why is there no WebP in my ZIP on iPhone?</summary><p>Safari can't make WebP images yet, so on iPhone you get PNG files. WhatsApp's Create sticker button works the same with PNG.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. No sign-up, no watermark, no limits. It's one of the free tools Nishkam builds at Nishtek.</p></details>
+      </div>
+    </section>
+
+    <section class="blk" id="tools" aria-labelledby="toolsH">
+      <div class="sec-h"><div><h2 id="toolsH">More free tools from Nishtek</h2></div></div>
+      <div class="tl">
+        <a class="tc" style="background:var(--peach)" href="https://nishtek.in/coverit/"><b>Cover It.</b><span>Instagram Reel cover maker</span></a>
+        <a class="tc" style="background:var(--mint)" href="https://nishtek.in/hisaab/"><b>Hisaab</b><span>Trip and party bill splitter</span></a>
+        <a class="tc" style="background:var(--lilac)" href="https://nishtek.in/profile-studio/"><b>Profile Studio</b><span>Profile picture maker</span></a>
+        <a class="tc" style="background:var(--butter)" href="https://nishtek.in/"><b>All tools</b><span>See everything at nishtek.in</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="#top"><span class="coin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v7a5 5 0 0 1-5 5H5z"/><path d="M15 4v2.5A1.5 1.5 0 0 0 16.5 8H19"/><path d="M9 11h.01M13 11h.01M9 14.5c1.2 1.1 2.8 1.1 4 0"/></svg></span><span class="logo-t"><b>Stick It.</b><small style="color:#B9B2CC">by Nishtek</small></span></a>
+    <div class="soc">
+      <a href="https://www.instagram.com/nishkambhatia/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>Vibecoded by @nishkambhatia</a>
+      <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>YouTube</a>
+    </div>
+    <p class="more">More free tools at <a href="https://nishtek.in/">nishtek.in</a></p>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shT">
+  <div class="sh-in">
+    <div class="sh-top"><h3 id="shT">Edit sticker</h3><button class="iconbtn" type="button" id="shClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sh-prev"><canvas id="shc" width="512" height="512"></canvas></div>
+    <div class="field"><span>Caption</span>
+      <input class="txt" id="cap" maxlength="40" placeholder="Type anything, or leave it empty" autocomplete="off">
+      <div class="presets" id="presets"></div>
+    </div>
+    <div class="field"><span>Caption position</span><div class="chips" data-k="pos"><button class="chip" type="button" data-v="bottom">Bottom</button><button class="chip" type="button" data-v="top">Top</button></div></div>
+    <div class="field"><span>Text style</span><div class="chips" data-k="style"><button class="chip" type="button" data-v="meme">Meme</button><button class="chip" type="button" data-v="clean">Clean</button><button class="chip" type="button" data-v="yellow">Yellow</button><button class="chip" type="button" data-v="bubble">Bubble</button></div></div>
+    <div class="field" id="bubRow"><span>Bubble colour</span><div class="row2" data-k="bubble"></div></div>
+    <div class="field"><span>Shape</span><div class="chips" data-k="shape"><button class="chip" type="button" data-v="cut">Cutout</button><button class="chip" type="button" data-v="circle">Round</button><button class="chip" type="button" data-v="square">Square</button></div></div>
+    <div class="field"><span>Outline</span><div class="chips" data-k="outline"><button class="chip" type="button" data-v="#fff">White</button><button class="chip" type="button" data-v="#111">Black</button><button class="chip" type="button" data-v="none">None</button></div></div>
+    <div class="field"><label for="tilt">Tilt</label><div class="range"><input id="tilt" type="range" min="-12" max="12" value="0"><button class="chip" type="button" id="flip" aria-pressed="false">Mirror</button></div></div>
+    <div class="row2">
+      <button class="btn small lime" type="button" id="dlPng">Save PNG</button>
+      <button class="btn small" type="button" id="dlWebp">Save WebP</button>
+      <button class="btn small" type="button" id="shareOne" hidden>Save to Photos / Share</button>
+    </div>
+    <div class="row2">
+      <button class="btn small" type="button" id="dup">Duplicate</button>
+      <button class="btn small" type="button" id="del">Delete</button>
+      <button class="btn small pink" type="button" id="done" style="margin-left:auto">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* sticker engine: pure canvas, no network */
+window.StickEngine = (function () {
+// Chipku sticker engine: pure Canvas 2D, no DOM. Runs in the browser and in Node tests.
+// mk(w, h) must return a canvas with getContext('2d').
+
+const S = 512;          // WhatsApp sticker size
+const MARGIN = 14;      // empty space kept around the art
+const MAX_WEBP = 100 * 1024;
+
+// ---------- mask clean-up ----------
+// conf: Float32Array 0..1 (person confidence), returns Uint8ClampedArray alpha 0..255
+function refineMask(conf, w, h) {
+  const n = w * h;
+  const a = new Uint8ClampedArray(n);
+  for (let i = 0; i < n; i++) {
+    let t = (conf[i] - 0.3) / 0.4;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    a[i] = Math.round(t * t * (3 - 2 * t) * 255);
+  }
+  // keep the big connected parts only (drops stray blobs in the background)
+  const lab = new Int32Array(n).fill(-1);
+  const areas = [];
+  const stack = new Int32Array(n);
+  for (let s = 0; s < n; s++) {
+    if (a[s] < 128 || lab[s] !== -1) continue;
+    const id = areas.length;
+    let sp = 0, area = 0;
+    stack[sp++] = s; lab[s] = id;
+    while (sp) {
+      const p = stack[--sp]; area++;
+      const x = p % w, y = (p / w) | 0;
+      if (x > 0 && a[p - 1] >= 128 && lab[p - 1] === -1) { lab[p - 1] = id; stack[sp++] = p - 1; }
+      if (x < w - 1 && a[p + 1] >= 128 && lab[p + 1] === -1) { lab[p + 1] = id; stack[sp++] = p + 1; }
+      if (y > 0 && a[p - w] >= 128 && lab[p - w] === -1) { lab[p - w] = id; stack[sp++] = p - w; }
+      if (y < h - 1 && a[p + w] >= 128 && lab[p + w] === -1) { lab[p + w] = id; stack[sp++] = p + w; }
+    }
+    areas.push(area);
+  }
+  if (!areas.length) return a;
+  const big = Math.max(...areas);
+  const keep = areas.map(v => v >= big * 0.08);
+  // soft pixels (<128) belong to the nearest kept part: check a small window
+  for (let i = 0; i < n; i++) {
+    if (a[i] === 0) continue;
+    if (lab[i] >= 0) { if (!keep[lab[i]]) a[i] = 0; continue; }
+    const x = i % w, y = (i / w) | 0;
+    let ok = false;
+    for (let dy = -3; dy <= 3 && !ok; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const xx = x + dx, yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+      const l = lab[yy * w + xx];
+      if (l >= 0 && keep[l]) { ok = true; break; }
+    }
+    if (!ok) a[i] = 0;
+  }
+  return a;
+}
+
+// bounding box of alpha > thr in an ImageData-like {data,width,height}
+function alphaBox(img, thr = 24) {
+  const { data, width: w, height: h } = img;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4;
+    for (let x = 0; x < w; x++) {
+      if (data[row + x * 4 + 3] > thr) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x;
+        if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 < 0) return null;
+  return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
+// ---------- source art for each shape ----------
+// photo: canvas of the photo; cut: canvas of photo with transparent background; box: subject box or null
+function shapeSource(mk, shape, photo, cut, box) {
+  if (shape === 'cut' && box) {
+    const c = mk(box.w, box.h);
+    c.getContext('2d').drawImage(cut, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+    return c;
+  }
+  const W = photo.width, H = photo.height;
+  let cx = W / 2, cy = H / 2, side = Math.min(W, H);
+  if (box) {
+    cx = box.x + box.w / 2;
+    cy = box.y + box.h * 0.45;
+    side = Math.min(Math.max(box.w, box.h) * 1.08, W, H);
+  }
+  let sx = Math.round(Math.min(Math.max(cx - side / 2, 0), W - side));
+  let sy = Math.round(Math.min(Math.max(cy - side / 2, 0), H - side));
+  side = Math.round(side);
+  const c = mk(side, side);
+  const x = c.getContext('2d');
+  x.beginPath();
+  if (shape === 'circle') x.arc(side / 2, side / 2, side / 2, 0, Math.PI * 2);
+  else roundRect(x, 0, 0, side, side, side * 0.2);
+  x.closePath();
+  x.clip();
+  x.drawImage(photo, sx, sy, side, side, 0, 0, side, side);
+  return c;
+}
+
+function roundRect(x, l, t, w, h, r) {
+  x.moveTo(l + r, t);
+  x.arcTo(l + w, t, l + w, t + h, r);
+  x.arcTo(l + w, t + h, l, t + h, r);
+  x.arcTo(l, t + h, l, t, r);
+  x.arcTo(l, t, l + w, t, r);
+}
+
+// ---------- caption layout ----------
+function splitLines(x, text, maxW) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  if (x.measureText(text.trim()).width <= maxW || words.length === 1) return [text.trim()];
+  // best two-line split: the one with the shortest longer line
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    const m = Math.max(x.measureText(a).width, x.measureText(b).width);
+    if (!best || m < best.m) best = { m, l: [a, b] };
+  }
+  return best.l;
+}
+
+const FONT = '"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';
+
+function fitCaption(x, text, maxW, maxFs = 96) {
+  for (let fs = maxFs; fs >= 34; fs -= 2) {
+    x.font = `800 ${fs}px ${FONT}`;
+    const lines = splitLines(x, text, maxW);
+    const pad = fs * 0.34; // room for the strokes
+    const wid = Math.max(...lines.map(l => x.measureText(l).width)) + pad * 2;
+    if (lines.length <= 2 && wid <= maxW) {
+      return { fs, lines, lh: fs * 0.98 };
+    }
+  }
+  x.font = `800 34px ${FONT}`;
+  return { fs: 34, lines: splitLines(x, text, maxW).slice(0, 2), lh: 34 * 0.98 };
+}
+
+// ---------- render one sticker ----------
+// opts: {shape:'cut'|'circle'|'square', caption, pos:'top'|'bottom', style:'meme'|'clean'|'yellow'|'bubble',
+//        outline:'#fff'|'#111'|'none', tilt (deg), flip (bool), bubble (hex)}
+function renderSticker(mk, src, opts) {
+  const out = mk(S, S);
+  const o = out.getContext('2d');
+  const O = opts.outline === 'none' ? 0 : 13;       // outline width
+  const cap = (opts.caption || '').trim();
+  const top = opts.pos === 'top';
+
+  // caption metrics first, so the art can make room
+  let cm = null, capH = 0;
+  if (cap) {
+    cm = fitCaption(o, cap, S - 2 * MARGIN - (opts.style === 'bubble' ? 60 : 0), opts.style === 'bubble' ? 74 : 96);
+    capH = cm.lines.length * cm.lh + cm.fs * 0.5;
+  }
+  const overlap = cap ? capH * (top ? 0.1 : 0.4) : 0;
+  const reg = {
+    x: MARGIN + O,
+    y: MARGIN + O + (top ? capH - overlap : 0),
+    w: S - 2 * (MARGIN + O),
+    h: S - 2 * (MARGIN + O) - (cap ? capH - overlap : 0) - 8, // 8px for the drop shadow
+  };
+
+  // art layer
+  const L = mk(S, S);
+  const l = L.getContext('2d');
+  const tilt = ((opts.tilt || 0) * Math.PI) / 180;
+  const c = Math.abs(Math.cos(tilt)), s = Math.abs(Math.sin(tilt));
+  const bw = src.width * c + src.height * s, bh = src.width * s + src.height * c;
+  const k = Math.min(reg.w / bw, reg.h / bh);
+  const cx = reg.x + reg.w / 2;
+  // stand the subject on the caption / bottom edge instead of floating in the middle
+  const cy = top ? reg.y + reg.h - (bh * k) / 2 : reg.y + reg.h - (bh * k) / 2;
+  l.save();
+  l.translate(cx, cy);
+  l.rotate(tilt);
+  if (opts.flip) l.scale(-1, 1);
+  l.imageSmoothingQuality = 'high';
+  l.drawImage(src, (-src.width * k) / 2, (-src.height * k) / 2, src.width * k, src.height * k);
+  l.restore();
+
+  // outline = dilated silhouette
+  if (O) {
+    const sil = mk(S, S);
+    const si = sil.getContext('2d');
+    si.drawImage(L, 0, 0);
+    si.globalCompositeOperation = 'source-in';
+    si.fillStyle = opts.outline;
+    si.fillRect(0, 0, S, S);
+    const ring = mk(S, S);
+    const r = ring.getContext('2d');
+    for (const [rad, steps] of [[O, 36], [O * 0.66, 24], [O * 0.33, 12]]) {
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        r.drawImage(sil, Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+    }
+    r.drawImage(sil, 0, 0);
+    o.save();
+    o.shadowColor = 'rgba(0,0,0,0.28)';
+    o.shadowBlur = 10;
+    o.shadowOffsetY = 4;
+    o.drawImage(ring, 0, 0);
+    o.restore();
+  }
+  o.drawImage(L, 0, 0);
+
+  // caption
+  if (cm) {
+    const { fs, lines, lh } = cm;
+    o.font = `800 ${fs}px ${FONT}`;
+    o.textAlign = 'center';
+    o.textBaseline = 'middle';
+    o.lineJoin = 'round';
+    o.miterLimit = 2;
+    const blockH = lines.length * lh;
+    const st = opts.style || 'meme';
+    const padY = st === 'bubble' ? fs * 0.16 + 14 : fs * 0.22;
+    const y0 = top ? MARGIN + padY + lh / 2 : S - MARGIN - padY - blockH + lh / 2;
+    if (st === 'bubble') {
+      const tw = Math.max(...lines.map(t => o.measureText(t).width));
+      const pw = Math.min(tw + fs * 0.9, S - 2 * MARGIN - 8), ph = blockH + fs * 0.32;
+      const px = (S - pw) / 2, py = y0 - lh / 2 - fs * 0.16;
+      o.save();
+      o.beginPath(); roundRect(o, px, py, pw, ph, Math.min(ph / 2, 40)); o.closePath();
+      o.lineWidth = 16; o.strokeStyle = '#ffffff'; o.stroke();
+      o.fillStyle = '#14111A'; o.translate(5, 5); o.fill(); o.translate(-5, -5);
+      o.fillStyle = opts.bubble || '#D4F27A'; o.fill();
+      o.lineWidth = 5; o.strokeStyle = '#14111A'; o.stroke();
+      o.restore();
+      o.fillStyle = '#14111A';
+      lines.forEach((t, i) => o.fillText(t, S / 2, y0 + i * lh + fs * 0.05));
+    } else {
+      const fill = st === 'clean' ? '#14111A' : st === 'yellow' ? '#FFD23F' : '#FFFFFF';
+      lines.forEach((t, i) => {
+        const y = y0 + i * lh + fs * 0.05;
+        o.lineWidth = fs * 0.38; o.strokeStyle = '#FFFFFF'; o.strokeText(t, S / 2, y);
+        if (st !== 'clean') { o.lineWidth = fs * 0.15; o.strokeStyle = '#14111A'; o.strokeText(t, S / 2, y); }
+        o.fillStyle = fill; o.fillText(t, S / 2, y);
+      });
+    }
+  }
+  return out;
+}
+
+// ---------- small ZIP writer (stored, no compression) ----------
+const CRC = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+
+// files: [{name, data: Uint8Array}] -> Uint8Array
+function makeZip(files) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let off = 0;
+  const d = new Date();
+  const dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), name, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + sz;
+  }
+  const cSize = central.reduce((s, p) => s + p.length, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, cSize, true); e.setUint32(16, off, true);
+  const all = [...parts, ...central, new Uint8Array(e.buffer)];
+  const out = new Uint8Array(all.reduce((s, p) => s + p.length, 0));
+  let p = 0; for (const a of all) { out.set(a, p); p += a.length; }
+  return out;
+}
+
+return { S, MARGIN, MAX_WEBP, FONT, refineMask, alphaBox, shapeSource, renderSticker, makeZip };
+})();
+</script>
+<script>
+{
+const E = window.StickEngine;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const MAXSIDE = 1024;
+const PRESETS = ['LOL', 'OK', 'Thank you', 'Good morning', 'Good night', 'On my way', "Let's go!", 'What?!', 'So true', 'Love this', 'Nope', 'Yes!', 'Miss you', 'Party time', 'Congrats!', 'Sorry', 'Bye!', 'Mood'];
+const BUBBLES = ['#D4F27A', '#FDE68A', '#F9A8D4', '#A7F3D0', '#BFDBFE', '#C4B5FD', '#FFB98A'];
+const DEFAULT_PACK = [
+  { caption: '', pos: 'bottom', style: 'meme', outline: '#fff', tilt: -3 },
+  { caption: 'LOL', pos: 'bottom', style: 'meme', outline: '#fff', tilt: 0 },
+  { caption: 'What?!', pos: 'top', style: 'bubble', bubble: '#D4F27A', outline: '#fff', tilt: 4 },
+  { caption: 'Thank you', pos: 'bottom', style: 'yellow', outline: '#fff', tilt: 0, flip: true },
+  { caption: 'On my way', pos: 'bottom', style: 'clean', outline: '#fff', tilt: -5 },
+  { caption: 'Good morning', pos: 'bottom', style: 'bubble', bubble: '#F9A8D4', outline: '#fff', tilt: 3 },
+];
+
+let seg = null, segLoading = null, segError = '';
+let photo = null, mask = null, cut = null, aiAlpha = null, box = null, hasPerson = false;
+let stickers = [], srcCache = {}, rendered = [];
+let editing = -1, webpOK = null, dlCap = null;
+
+/* ---------- helpers ---------- */
+let toastT;
+function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, ms || 3600); }
+function status(msg, kind, pct) {
+  const s = $('#status');
+  if (!msg) { s.hidden = true; return; }
+  s.hidden = false; s.className = 'status' + (kind ? ' ' + kind : '');
+  s.querySelector('.spin').hidden = !!kind;
+  $('#statusT').textContent = msg;
+  const bar = $('#bar');
+  if (pct == null) bar.hidden = true; else { bar.hidden = false; bar.firstElementChild.style.width = Math.round(pct * 100) + '%'; }
+}
+const toBlob = (c, type, q) => new Promise(r => { try { c.toBlob(b => r(b), type, q); } catch (e) { r(null); } });
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* downloads: a normal link on a website; inside claude.ai the page's own save capability */
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => {}); } catch (e) {}
+async function saveFile(blob, name) {
+  if (dlCap) {
+    try { await dlCap.save({ filename: name, data: blob }); return true; }
+    catch (e) { if (e && e.code === 'declined') return false; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return true;
+}
+function canShareFiles() {
+  try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(8)], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; }
+}
+const SHARE = canShareFiles();
+$('#shareAll').hidden = !SHARE; $('#shareOne').hidden = !SHARE;
+
+/* ---------- AI background removal (MediaPipe selfie segmenter, on device) ---------- */
+async function fetchBytes(url, onProgress) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' HTTP ' + r.status);
+  const total = +r.headers.get('content-length') || 0;
+  if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got / total); }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+async function loadModelBytes() {
+  try { return await fetchBytes('models/selfie_segmenter.tflite'); }
+  catch (e) {
+    // some hosts can't serve .tflite: a script copy of the same model
+    const b64 = (await import('./models/selfie_model.js')).default;
+    const bin = atob(b64), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+}
+function loadSeg(onProgress) {
+  if (seg) return Promise.resolve(seg);
+  if (segLoading) return segLoading;
+  segLoading = (async () => {
+    try { await WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])); }
+    catch (e) { throw new Error('this page blocks WebAssembly, which the AI needs'); }
+    const V = await import('./mp/vision_bundle.js');
+    // fetch the 14 MB engine ourselves so we can show progress, then hand MediaPipe a local copy
+    const wasm = await fetchBytes('mp/wasm/vision_wasm_internal.wasm', p => onProgress && onProgress(p * 0.95));
+    const wasmUrl = URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }));
+    const loaderUrl = new URL('mp/wasm/vision_wasm_internal.js', location.href).href;
+    const model = await loadModelBytes();
+    onProgress && onProgress(1);
+    const fileset = { wasmLoaderPath: loaderUrl, wasmBinaryPath: wasmUrl };
+    let lastErr;
+    for (const delegate of ['CPU']) {
+      try {
+        seg = await V.ImageSegmenter.createFromOptions(fileset, {
+          baseOptions: { modelAssetBuffer: model, delegate },
+          runningMode: 'IMAGE', outputConfidenceMasks: true, outputCategoryMask: false,
+        });
+        return seg;
+      } catch (e) { lastErr = e; console.warn('segmenter ' + delegate + ' failed', e); }
+    }
+    throw lastErr;
+  })();
+  segLoading.catch(e => { segLoading = null; segError = (e && e.message) || String(e); });
+  return segLoading;
+}
+// start fetching the AI as soon as someone reaches for the photo buttons
+['pointerdown', 'focusin'].forEach(ev => $('.pick').addEventListener(ev, () => loadSeg().catch(() => {}), { once: true }));
+
+function runSeg(img) {
+  return new Promise((res, rej) => {
+    try {
+      seg.segment(img, r => {
+        try {
+          const m = r.confidenceMasks && r.confidenceMasks[0];
+          if (!m) throw new Error('no mask');
+          const conf = new Float32Array(m.getAsFloat32Array());
+          res({ conf, w: m.width, h: m.height });
+        } catch (e) { rej(e); }
+      });
+    } catch (e) { rej(e); }
+  });
+}
+function scaleMask(conf, w, h, W, H) {
+  if (w === W && h === H) return conf;
+  const out = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    const sy = Math.min(h - 1, (y * h / H) | 0);
+    for (let x = 0; x < W; x++) out[y * W + x] = conf[sy * w + Math.min(w - 1, (x * w / W) | 0)];
+  }
+  return out;
+}
+
+/* ---------- load a photo ---------- */
+async function readImage(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch (e) {
+    try { bmp = await createImageBitmap(file); }
+    catch (e2) { bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+  }
+  const w0 = bmp.width || bmp.naturalWidth, h0 = bmp.height || bmp.naturalHeight;
+  const k = Math.min(1, MAXSIDE / Math.max(w0, h0));
+  const c = mk(w0 * k, h0 * k);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+
+let busy = false;
+async function handleFile(file) {
+  if (!file || busy) return;
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || '')) { status('That file is not a photo. Pick a JPG, PNG or WebP.', 'err'); return; }
+  busy = true;
+  try {
+    status('Opening your photo…');
+    try { photo = await readImage(file); }
+    catch (e) { status("This photo couldn't be opened. HEIC photos may not open in this browser: try a JPG or a screenshot of it.", 'err'); return; }
+    const W = photo.width, H = photo.height;
+    mask = mk(W, H); cut = mk(W, H);
+    aiAlpha = null; let found = false;
+    try {
+      status(seg ? 'Removing the background…' : 'Loading the AI (about 15 MB, only the first time)…', null, seg ? null : 0);
+      await loadSeg(p => status('Loading the AI (about 15 MB, only the first time)…', null, p));
+      status('Removing the background…');
+      await new Promise(r => setTimeout(r, 30));
+      const { conf, w, h } = await runSeg(photo);
+      aiAlpha = E.refineMask(scaleMask(conf, w, h, W, H), W, H);
+      let on = 0; for (let i = 0; i < aiAlpha.length; i++) if (aiAlpha[i] > 128) on++;
+      found = on > aiAlpha.length * 0.03;
+    } catch (e) {
+      console.error(e);
+      segError = segError || (e && e.message) || String(e);
+      aiAlpha = null;
+    }
+    hasPerson = found;
+    setMaskFromAlpha(found ? aiAlpha : null);
+    undoStack = [];
+    await buildPack();
+    $('#packSec').hidden = false; $('#fixSec').hidden = false;
+    if (found) status('Done! Your stickers are ready below.', 'ok');
+    else if (aiAlpha) status('No person found in this photo, so you got round and square stickers. Use "Touch up the cutout" to cut out a pet or object by hand.', 'ok');
+    else status("Background removal couldn't start in this browser (" + segError.slice(0, 120) + '). You still got round and square stickers, and you can cut yourself out by hand below.', 'err');
+    $('#packSec').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  } finally { busy = false; }
+}
+
+function setMaskFromAlpha(a) {
+  const W = photo.width, H = photo.height, x = mask.getContext('2d');
+  x.clearRect(0, 0, W, H);
+  if (a) {
+    const d = x.createImageData(W, H);
+    for (let i = 0, j = 0; i < a.length; i++, j += 4) { d.data[j] = d.data[j + 1] = d.data[j + 2] = 255; d.data[j + 3] = a[i]; }
+    x.putImageData(d, 0, 0);
+  }
+  rebuildCut(); updateBox(); drawEditor();
+}
+function rebuildCut() {
+  const x = cut.getContext('2d');
+  x.globalCompositeOperation = 'source-over';
+  x.clearRect(0, 0, cut.width, cut.height);
+  x.drawImage(photo, 0, 0);
+  x.globalCompositeOperation = 'destination-in';
+  x.drawImage(mask, 0, 0);
+  x.globalCompositeOperation = 'source-over';
+}
+function updateBox() {
+  box = E.alphaBox(mask.getContext('2d').getImageData(0, 0, mask.width, mask.height), 40);
+  if (box && box.w * box.h < photo.width * photo.height * 0.004) box = null;
+  srcCache = {};
+}
+
+/* ---------- pack ---------- */
+function buildPack() {
+  stickers = DEFAULT_PACK.map((s, i) => ({ ...s, shape: box ? 'cut' : (i % 2 ? 'square' : 'circle') }));
+  return renderAll();
+}
+function srcFor(shape) {
+  const sh = shape === 'cut' && !box ? 'circle' : shape;
+  return srcCache[sh] || (srcCache[sh] = E.shapeSource(mk, sh, photo, cut, box));
+}
+const renderOne = s => E.renderSticker(mk, srcFor(s.shape), s);
+let fontsDone = false;
+async function fontsReady() {
+  if (fontsDone) return;
+  try { await Promise.race([document.fonts.load('800 60px "Baloo 2"', 'LOL'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  fontsDone = true;
+}
+async function renderAll() {
+  await fontsReady();
+  rendered = stickers.map(renderOne);
+  const pack = $('#pack');
+  pack.textContent = '';
+  rendered.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'st'; b.type = 'button';
+    b.setAttribute('aria-label', 'Sticker ' + (i + 1) + (stickers[i].caption ? ': ' + stickers[i].caption : '') + '. Edit');
+    const v = mk(512, 512); v.getContext('2d').drawImage(c, 0, 0);
+    b.appendChild(v);
+    const ed = document.createElement('span'); ed.className = 'ed'; ed.setAttribute('aria-hidden', 'true');
+    ed.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+    b.appendChild(ed);
+    b.addEventListener('click', () => openSheet(i));
+    pack.appendChild(b);
+  });
+  if (stickers.length < 30) {
+    const a = document.createElement('button');
+    a.type = 'button'; a.className = 'addst';
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add a sticker';
+    a.addEventListener('click', () => {
+      const used = new Set(stickers.map(s => s.caption));
+      const cap = PRESETS.find(p => !used.has(p)) || '';
+      const n = stickers.length;
+      stickers.push({ caption: cap, pos: 'bottom', style: ['meme', 'bubble', 'yellow', 'clean'][n % 4], bubble: BUBBLES[n % BUBBLES.length], outline: '#fff', tilt: 0, shape: box ? 'cut' : 'circle' });
+      renderAll().then(() => openSheet(stickers.length - 1));
+    });
+    pack.appendChild(a);
+  }
+  const h = $('#heroSt'); h.textContent = '';
+  const hc = mk(512, 512); hc.getContext('2d').drawImage(rendered[1] || rendered[0], 0, 0); h.appendChild(hc);
+}
+
+/* ---------- export ---------- */
+async function webpBlob(c) {
+  for (const q of [0.92, 0.85, 0.78, 0.7, 0.6, 0.5, 0.4]) {
+    const b = await toBlob(c, 'image/webp', q);
+    if (!b || b.type !== 'image/webp') { webpOK = false; return null; }
+    webpOK = true;
+    if (b.size < E.MAX_WEBP) return b;
+  }
+  return toBlob(c, 'image/webp', 0.3);
+}
+const pngBlob = c => toBlob(c, 'image/png');
+const fname = (i, ext) => 'stickit-' + String(i + 1).padStart(2, '0') + '.' + ext;
+const GUIDE_TXT = `Stick It. by Nishtek - how to add your stickers to WhatsApp
+
+Android
+1. Copy a sticker from the png folder to your phone's Gallery or Downloads.
+2. Open any WhatsApp chat > emoji button > Stickers > Create.
+3. Pick the sticker and tap Send.
+4. Long-press the sticker you sent and tap "Add to Favourites".
+
+iPhone
+1. Save the PNG to Photos.
+2. Open a WhatsApp chat > sticker icon > Create (or "Use a photo") > pick the sticker > Send.
+3. Long-press it and tap "Add to Favourites".
+
+The webp folder has every sticker at 512x512 with a transparent background, each under 100 KB.
+You can import those into any "personal sticker pack" app (3 to 30 stickers per pack).
+tray-icon-96.png is the pack icon for those apps.
+
+More free tools: https://nishtek.in
+`;
+$('#dlAll').addEventListener('click', async () => {
+  const btn = $('#dlAll'); btn.disabled = true;
+  try {
+    const files = [];
+    for (const [i, c] of rendered.entries()) {
+      const w = await webpBlob(c);
+      if (w) files.push({ name: 'webp/' + fname(i, 'webp'), data: new Uint8Array(await w.arrayBuffer()) });
+      files.push({ name: 'png/' + fname(i, 'png'), data: new Uint8Array(await (await pngBlob(c)).arrayBuffer()) });
+    }
+    const t = mk(96, 96); const tx = t.getContext('2d'); tx.imageSmoothingQuality = 'high'; tx.drawImage(rendered[1] || rendered[0], 0, 0, 96, 96);
+    files.push({ name: 'tray-icon-96.png', data: new Uint8Array(await (await pngBlob(t)).arrayBuffer()) });
+    files.push({ name: 'HOW-TO-ADD-TO-WHATSAPP.txt', data: new TextEncoder().encode(GUIDE_TXT) });
+    const zip = E.makeZip(files);
+    const ok = await saveFile(new Blob([zip], { type: 'application/zip' }), 'stickit-stickers.zip');
+    if (ok) toast(webpOK === false ? "ZIP saved. This browser can't make WebP, so it has PNGs." : 'ZIP saved, with WebP and PNG inside.');
+  } catch (e) { console.error(e); toast("The download didn't work. Try saving stickers one by one."); }
+  btn.disabled = false;
+});
+$('#shareAll').addEventListener('click', async () => {
+  try {
+    const files = [];
+    for (const [i, c] of rendered.entries()) files.push(new File([await pngBlob(c)], fname(i, 'png'), { type: 'image/png' }));
+    await navigator.share({ files, title: 'My stickers' });
+  } catch (e) { if (e && e.name !== 'AbortError') toast("Sharing didn't work. Try Download all."); }
+});
+
+/* ---------- sticker editor sheet ---------- */
+const sheet = $('#sheet');
+$('#presets').innerHTML = PRESETS.map(p => '<button class="chip" type="button">' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</button>').join('');
+$('#presets').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $('#cap').value = b.textContent; setOpt('caption', b.textContent); });
+$('[data-k=bubble]').innerHTML = BUBBLES.map(c => '<button class="sw" type="button" data-v="' + c + '" style="background:' + c + '" aria-label="Colour ' + c + '"></button>').join('');
+$$('.sheet [data-k]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || b.disabled) return; setOpt(g.dataset.k, b.dataset.v); }));
+$('#cap').addEventListener('input', e => setOpt('caption', e.target.value));
+$('#tilt').addEventListener('input', e => setOpt('tilt', +e.target.value));
+$('#flip').addEventListener('click', () => setOpt('flip', !stickers[editing].flip));
+$('#shClose').addEventListener('click', () => sheet.close());
+$('#done').addEventListener('click', () => sheet.close());
+sheet.addEventListener('close', () => { editing = -1; renderAll(); });
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+$('#dup').addEventListener('click', () => { if (stickers.length >= 30) { toast('A pack can hold 30 stickers at most'); return; } stickers.splice(editing + 1, 0, { ...stickers[editing] }); editing++; syncSheet(); toast('Duplicated'); });
+$('#del').addEventListener('click', () => { if (stickers.length <= 1) { toast('Keep at least one sticker'); return; } stickers.splice(editing, 1); sheet.close(); });
+$('#dlPng').addEventListener('click', async () => { const c = renderOne(stickers[editing]); if (await saveFile(await pngBlob(c), fname(editing, 'png'))) toast('PNG saved'); });
+$('#dlWebp').addEventListener('click', async () => {
+  const c = renderOne(stickers[editing]); const b = await webpBlob(c);
+  if (!b) { toast("This browser can't make WebP. Save PNG instead, it works the same in WhatsApp."); return; }
+  if (await saveFile(b, fname(editing, 'webp'))) toast('WebP saved (' + Math.round(b.size / 1024) + ' KB)');
+});
+$('#shareOne').addEventListener('click', async () => {
+  try { const c = renderOne(stickers[editing]); await navigator.share({ files: [new File([await pngBlob(c)], fname(editing, 'png'), { type: 'image/png' })] }); }
+  catch (e) { if (e && e.name !== 'AbortError') toast("Sharing didn't work. Try Save PNG."); }
+});
+function openSheet(i) {
+  editing = i; syncSheet();
+  if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', '');
+}
+function syncSheet() {
+  const s = stickers[editing];
+  $('#cap').value = s.caption || '';
+  $('#tilt').value = s.tilt || 0;
+  $('#flip').setAttribute('aria-pressed', String(!!s.flip));
+  $$('.sheet [data-k]').forEach(g => g.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(String(s[g.dataset.k] == null ? '' : s[g.dataset.k]) === b.dataset.v))));
+  $('#bubRow').hidden = s.style !== 'bubble';
+  $('[data-k=shape] [data-v=cut]').disabled = !box;
+  drawSheet();
+}
+let sheetRaf = 0;
+function drawSheet() {
+  cancelAnimationFrame(sheetRaf);
+  sheetRaf = requestAnimationFrame(() => { const x = $('#shc').getContext('2d'); x.clearRect(0, 0, 512, 512); x.drawImage(renderOne(stickers[editing]), 0, 0); });
+}
+function setOpt(k, v) {
+  if (editing < 0) return;
+  const s = stickers[editing];
+  s[k] = v;
+  if (k === 'style' && v === 'bubble' && !s.bubble) s.bubble = BUBBLES[0];
+  syncSheet();
+}
+
+/* ---------- cutout touch-up ---------- */
+const edc = $('#edc');
+let mode = 'erase', bsize = 28, drawing = false, last = null, undoStack = [], edRaf = 0;
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+$('#bsize').addEventListener('input', e => { bsize = +e.target.value; $('#bsizeO').textContent = bsize; });
+function drawEditor() {
+  cancelAnimationFrame(edRaf);
+  edRaf = requestAnimationFrame(() => {
+    if (!photo) return;
+    if (edc.width !== photo.width || edc.height !== photo.height) { edc.width = photo.width; edc.height = photo.height; }
+    const x = edc.getContext('2d');
+    x.clearRect(0, 0, edc.width, edc.height);
+    x.globalAlpha = 0.28; x.drawImage(photo, 0, 0); x.globalAlpha = 1;
+    x.drawImage(cut, 0, 0);
+  });
+}
+function pt(e) { const r = edc.getBoundingClientRect(); return { x: (e.clientX - r.left) * edc.width / r.width, y: (e.clientY - r.top) * edc.height / r.height, k: edc.width / r.width }; }
+function stroke(a, b) {
+  const x = mask.getContext('2d');
+  x.save();
+  x.globalCompositeOperation = mode === 'erase' ? 'destination-out' : 'source-over';
+  x.strokeStyle = '#fff';
+  x.lineCap = x.lineJoin = 'round';
+  x.lineWidth = bsize * a.k;
+  x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x + 0.01, b.y); x.stroke();
+  x.restore();
+  rebuildCut(); drawEditor();
+}
+function pushUndo() { undoStack.push(mask.getContext('2d').getImageData(0, 0, mask.width, mask.height)); if (undoStack.length > 15) undoStack.shift(); }
+edc.addEventListener('pointerdown', e => {
+  if (!photo) return;
+  e.preventDefault();
+  drawing = true; try { edc.setPointerCapture(e.pointerId); } catch (_) {}
+  pushUndo();
+  last = pt(e); stroke(last, last);
+});
+edc.addEventListener('pointermove', e => { if (!drawing) return; const p = pt(e); stroke(last, p); last = p; });
+const endStroke = () => { if (!drawing) return; drawing = false; afterMaskEdit(); };
+edc.addEventListener('pointerup', endStroke); edc.addEventListener('pointercancel', endStroke);
+function afterMaskEdit() {
+  const hadBox = !!box;
+  updateBox();
+  if (!hadBox && box) stickers.forEach(s => s.shape = 'cut');
+  if (hadBox && !box) stickers.forEach(s => { if (s.shape === 'cut') s.shape = 'circle'; });
+  renderAll();
+}
+$('#undo').addEventListener('click', () => { const d = undoStack.pop(); if (!d) { toast('Nothing to undo'); return; } mask.getContext('2d').putImageData(d, 0, 0); rebuildCut(); drawEditor(); afterMaskEdit(); });
+$('#resetMask').addEventListener('click', () => { if (!aiAlpha) { toast('No AI cutout for this photo'); return; } pushUndo(); setMaskFromAlpha(aiAlpha); afterMaskEdit(); });
+$('#clearMask').addEventListener('click', () => { pushUndo(); setMaskFromAlpha(null); mode = 'restore'; $$('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mode === 'restore'))); afterMaskEdit(); });
+
+/* ---------- guide tabs ---------- */
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-tab]').forEach(x => { const on = x === b; x.setAttribute('aria-pressed', String(on)); x.setAttribute('aria-selected', String(on)); });
+  $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
+}));
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) $('[data-tab=ios]').click();
+
+/* ---------- inputs ---------- */
+['#file', '#cam', '#file2'].forEach(id => $(id).addEventListener('change', e => { handleFile(e.target.files[0]); e.target.value = ''; }));
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => handleFile(e.dataTransfer.files[0]));
+window.addEventListener('paste', e => { const f = [...((e.clipboardData && e.clipboardData.files) || [])].find(f => f.type.startsWith('image/')); if (f) handleFile(f); });
+$('#ctaTop').addEventListener('click', e => { e.preventDefault(); $('#file').click(); });
+
+window.__stickit = { handleFile, get stickers() { return stickers; }, get rendered() { return rendered; }, webpBlob, pngBlob, get hasPerson() { return hasPerson; }, get segError() { return segError; } };
+}
+</script>
+</body>
+</html>
