@@ -177,5 +177,17 @@ window.PROJECTS = [
     description: 'Split any trip or party in ₹. Add who paid what, see who owes whom in the fewest payments, pay by UPI and send WhatsApp reminders. The whole hisaab shares as one link, plus a settle-up image for the group chat.',
     chips: ['Bill Splitter', 'UPI + WhatsApp', 'No Signup'],
     date: 'Dec 2026'
+  },
+  {
+    title: 'Likhawat by Nishtek – Free handwriting to font maker',
+    name: 'Likhawat',
+    url: 'https://nishtek.in/likhawat/',
+    image: 'assets/projects/likhawat.webp',
+    icon: 'pen',
+    color: '#7c3aed',
+    categories: ['Design', 'Creators'],
+    description: 'Turn your handwriting into a real font. Print one sheet, write each letter, click a photo and download your own .ttf with a live preview. Fix any letter or draw it on screen. Your photo never leaves your device.',
+    chips: ['Handwriting Font', '.ttf Download', 'No Signup'],
+    date: 'Dec 2026'
   }
 ];
