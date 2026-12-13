@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Stick It. · Free WhatsApp sticker maker by Nishtek</title>
 <meta name="description" content="Free WhatsApp sticker maker. Upload a selfie, the background is removed on your device, add a white outline and captions, and download 512×512 WebP and PNG stickers. No app, no sign-up, your photo never leaves your phone.">
 <link rel="canonical" href="https://nishtek.in/stickit/">
@@ -787,6 +786,9 @@ function loadSeg(onProgress) {
   if (seg) return Promise.resolve(seg);
   if (segLoading) return segLoading;
   segLoading = (async () => {
+    let glOK = false;
+    try { const t = document.createElement('canvas'); glOK = !!t.getContext('webgl2'); } catch (e) {}
+    if (!glOK) throw new Error('graphics acceleration (WebGL 2) is off in this browser, and the AI needs it');
     try { await WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0])); }
     catch (e) { throw new Error('this page blocks WebAssembly, which the AI needs'); }
     const V = await import('./mp/vision_bundle.js');
