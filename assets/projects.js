@@ -189,5 +189,17 @@ window.PROJECTS = [
     description: 'Turn your handwriting into a real font. Print one sheet, write each letter, click a photo and download your own .ttf with a live preview. Fix any letter or draw it on screen. Your photo never leaves your device.',
     chips: ['Handwriting Font', '.ttf Download', 'No Signup'],
     date: 'Dec 2026'
+  },
+  {
+    title: 'PrintMitra by Nishtek – Free ID card print sheet for xerox shops',
+    name: 'PrintMitra',
+    url: 'https://nishtek.in/printmitra/',
+    image: 'assets/projects/printmitra.webp',
+    icon: 'print',
+    color: '#2563eb',
+    categories: ['Utilities', 'Productivity'],
+    description: 'Aadhaar, PAN or voter ID front and back on one A4 page at true card size. Add two photos and it crops and straightens the card. Customers can send photos to the shop PC by scanning a QR. Nothing is uploaded.',
+    chips: ['ID Card Print', 'Phone to PC QR', 'No Signup'],
+    date: 'Dec 2026'
   }
 ];

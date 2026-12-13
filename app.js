@@ -218,6 +218,7 @@
     deal: '<path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1l8.4 8.4-9.6 9.6z"/><path d="M9.5 8.5h4M9.5 10.5h4M11 8.5c1.6 0 1.6 3.5 0 3.5H9.8l3.2 3"/>',
     split: '<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M11 7.5c3 0 3 6 0 6H9l5 4"/>',
     pen: '<path d="M3 16c2.5-6 4.5-9 6.5-9s1 7 3 7 3-4 4-6"/><path d="M3 20h18"/>',
+    print: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
     spark: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>',
   };
   const CAT_ICONS = {

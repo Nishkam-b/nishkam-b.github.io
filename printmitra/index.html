@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintMitra · ID card print sheet by Nishtek</title>
+<meta name="claude:search" content="PrintMitra is a free ID card print tool for printer and photocopy shops. You add a photo of the front and back of a card, it crops and straightens the card, and lays both sides out at true card size on an A4 sheet to print or save as PDF. A shop can show a QR code so a customer sends card photos from their phone straight to the shop computer. It looks like a bright pastel, thick-outlined web app.">
+<meta name="description" content="Free ID card print sheet for xerox and printer shops. Photo of front and back in, true-size A4 print out. Customers can send photos to the shop PC by scanning a QR. Nothing is uploaded to any server.">
+<meta property="og:title" content="PrintMitra · Dono side, ek page, true size">
+<meta property="og:description" content="Aadhaar, PAN, voter ID front and back on one A4 sheet at real card size. Free, no sign-up, nothing uploaded.">
+<link rel="canonical" href="https://nishtek.in/printmitra/">
+<meta property="og:url" content="https://nishtek.in/printmitra/">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='7' fill='%23BFDBFE' stroke='%23111' stroke-width='4'/%3E%3Ccircle cx='22' cy='31' r='6' fill='none' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M34 27h14M34 36h10' stroke='%23111' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5/latin-700.css">
+<style>
+:root{
+  --off:#F7F2EA; --peach:#FFB98A; --lime:#D4F27A; --pink:#F9A8D4; --lilac:#C4B5FD; --mint:#A7F3D0; --butter:#FDE68A; --coral:#FF7A59; --sky:#BFDBFE;
+  --text:#14111A; --muted:#55506A; --surface:#FFFFFF; --surface-2:#FBF8F3; --bg:var(--off); --line:#14111A; --soft:#E6DFD3;
+  --sh-c:#14111A; --sh:4px 4px 0 var(--sh-c); --sh-sm:2px 2px 0 var(--sh-c); --bad:#C2410C; --good:#0F7A4A;
+  --b:2px solid var(--line); --pill:999px;
+  --f-head:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--text:#F4F0FF;--muted:#C2B8DA;--surface:#211C2E;--surface-2:#1B1726;--bg:#14111C;--line:#0A0810;--soft:#342C48;--sh-c:#8B5CF6;--bad:#FDBA74;--good:#6EE7B7;color-scheme:dark}}
+:root[data-theme=dark]{--text:#F4F0FF;--muted:#C2B8DA;--surface:#211C2E;--surface-2:#1B1726;--bg:#14111C;--line:#0A0810;--soft:#342C48;--sh-c:#8B5CF6;--bad:#FDBA74;--good:#6EE7B7;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-weight:500;font-size:16px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+h1,h2,h3{font-family:var(--f-head);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (min-width:768px){.wrap{padding:0 28px}}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:var(--pill);border:var(--b);background:var(--surface);color:var(--text);font-family:var(--f-head);font-weight:700;font-size:16px;text-decoration:none;box-shadow:var(--sh);transition:transform .12s,box-shadow .12s;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--sh-c)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh-c)}
+.btn.dark{background:#14111A;color:#fff}
+:root[data-theme=dark] .btn.dark{background:#F4F0FF;color:#14111A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.dark{background:#F4F0FF;color:#14111A}}
+.btn.lime{background:var(--lime);color:#14111A}
+.btn.sky{background:var(--sky);color:#14111A}
+.btn.mint{background:var(--mint);color:#14111A}
+.btn.sm{min-height:40px;padding:6px 13px;font-size:14px;box-shadow:var(--sh-sm)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:var(--pill);border:var(--b);background:var(--surface);font-weight:700;font-size:15px;box-shadow:var(--sh-sm)}
+.chip[aria-pressed=true]{background:var(--lime);color:#14111A}
+.chip[disabled]{opacity:.35;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:var(--surface);border:var(--b);border-radius:24px;box-shadow:var(--sh);padding:18px}
+.in{width:100%;min-height:44px;border:var(--b);border-radius:14px;background:var(--surface);padding:8px 12px;font-size:16px}
+label.l,.l{display:block;font-weight:800;font-size:14px;margin:16px 0 8px}
+.tog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;min-height:40px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:#14111A;flex:none}
+
+/* header */
+.head{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--soft)}
+.head-in{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-ic{width:40px;height:40px;border-radius:12px;border:var(--b);background:var(--sky);color:#14111A;display:grid;place-items:center;box-shadow:var(--sh-sm);flex:none}
+.logo-ic svg{width:24px;height:24px}
+.logo-t{display:grid;line-height:1.05}
+.logo-t b{font-family:var(--f-head);font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo-t small{font-size:12px;font-weight:700;color:var(--muted)}
+.head .acts{margin-left:auto;display:flex;gap:8px}
+
+/* hero */
+.hero{padding:22px 0 6px}
+.hero h1{font-size:clamp(30px,6.4vw,50px);line-height:1.04;max-width:20ch}
+.hero h1 span{background:var(--sky);color:#14111A;padding:0 .18em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{margin-top:10px;max-width:60ch;color:var(--muted);font-weight:600}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.trust span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:5px 12px;border-radius:var(--pill);border:2px solid var(--line);background:var(--surface)}
+.trust span:nth-child(1){background:var(--mint);color:#14111A}
+.trust span:nth-child(2){background:var(--butter);color:#14111A}
+.trust span:nth-child(3){background:var(--lilac);color:#14111A}
+.trust svg{width:15px;height:15px}
+
+/* layout */
+.grid{display:grid;gap:22px;padding:18px 0 130px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.right{position:sticky;top:84px}}
+.col{display:grid;gap:18px}
+.sec-h{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.sec-h h2{font-size:22px}
+.step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:var(--b);background:var(--butter);color:#14111A;font-family:var(--f-head);font-weight:800;font-size:15px;margin-right:6px;flex:none}
+
+/* slots */
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media (max-width:520px){.slots{grid-template-columns:minmax(0,1fr)}}
+.slot{border:var(--b);border-radius:20px;background:var(--surface-2);padding:10px;display:grid;gap:8px;position:relative}
+.slot.drag{background:var(--sky)}
+.slot-h{display:flex;align-items:center;gap:8px;font-weight:800}
+.slot-h b{font-family:var(--f-head);font-size:18px}
+.slot-h .badge{margin-left:auto;font-size:12px;font-weight:800;padding:3px 10px;border-radius:var(--pill);border:2px solid var(--line);background:var(--surface)}
+.badge.ok{background:var(--mint);color:#14111A}
+.badge.warn{background:var(--peach);color:#14111A}
+.view{aspect-ratio:85.6/54;border-radius:12px;border:2px dashed var(--soft);display:grid;place-items:center;overflow:hidden;background:var(--surface);position:relative}
+.view.has{border:2px solid var(--line)}
+.view img{width:100%;height:100%;object-fit:contain;display:block}
+.view .ph{display:grid;justify-items:center;gap:6px;text-align:center;padding:10px;color:var(--muted);font-weight:700;font-size:14px}
+.view .ph svg{width:34px;height:34px}
+.view .busy{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;background:color-mix(in srgb,var(--surface) 82%,transparent);font-weight:800;font-size:14px;text-align:center;padding:10px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--soft);border-top-color:var(--line);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.slot-a{display:flex;flex-wrap:wrap;gap:6px}
+.slot-a .btn{flex:1 1 auto}
+.filein{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.newc{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* shop */
+.shop{background:var(--sky);color:#14111A}
+.shop .muted{color:#3B3650}
+.shop-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+@media (max-width:520px){.shop-b{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.qr{width:180px;height:180px;border:var(--b);border-radius:16px;background:#fff;padding:8px;display:grid;place-items:center;transition:opacity .2s}
+.qr svg{width:100%;height:100%;display:block}
+.qr.dim{opacity:.25}
+.st{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid #14111A;background:#ccc;flex:none}
+.dot.on{background:#34D399}.dot.wait{background:var(--butter)}.dot.bad{background:var(--coral)}
+.link-t{font-size:12px;font-weight:700;overflow-wrap:anywhere;margin-top:6px;color:#3B3650}
+.shop-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.shop-a .btn{background:#fff;color:#14111A}
+.how{margin:10px 0 0;padding-left:20px;font-weight:600;font-size:15px;text-align:left;justify-self:stretch}
+.how li{margin:2px 0}
+
+/* settings */
+.opts{display:grid;gap:2px}
+.cust{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cust .in{width:7.5em}
+.cust span{font-weight:700}
+.seg{display:flex;gap:4px;padding:4px;border:var(--b);border-radius:var(--pill);background:var(--surface-2);flex-wrap:wrap}
+.seg button{flex:1;min-height:40px;border:0;border-radius:var(--pill);background:none;font-weight:700;font-size:15px;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--lime);color:#14111A;box-shadow:inset 0 0 0 2px #14111A}
+.seg button[disabled]{opacity:.35}
+
+/* sheet preview */
+.sheetbox{display:grid;gap:14px}
+.pages{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pg{position:relative;width:min(100%,400px);aspect-ratio:210/297;background:#fff;border:var(--b);border-radius:6px;box-shadow:var(--sh);overflow:hidden;flex:none}
+.pages.two .pg{width:min(calc(50% - 7px),300px)}
+.pg .it{position:absolute;overflow:hidden;background:#f1f1f1}
+.pg .it img{width:100%;height:100%;display:block;object-fit:fill}
+.pg .it.cut{outline:1px dashed #9a9a9a}
+.pg .it.ph{background:repeating-linear-gradient(-45deg,#f4f4f4 0 6px,#eaeaea 6px 12px);display:grid;place-items:center;color:#8a8a8a;font-weight:800;font-size:clamp(8px,2vw,12px)}
+.pg .lab{position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:800;color:#888}
+.acts2{display:flex;flex-wrap:wrap;gap:10px}
+.acts2 .btn{flex:1 1 auto}
+.tip{font-size:14px;font-weight:600;color:var(--muted);border-left:4px solid var(--butter);padding:4px 0 4px 10px}
+.tip b{color:var(--text)}
+
+/* bottom bar (phones) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.bar .wrap{display:flex;gap:10px;justify-content:center}
+.bar .btn{flex:1;max-width:260px}
+@media (min-width:980px){.bar{display:none}.grid{padding-bottom:40px}}
+
+/* corner editor */
+dialog.sheet{width:100%;max-width:760px;margin:auto auto 0;padding:0;border:var(--b);border-bottom:0;border-radius:26px 26px 0 0;background:var(--bg);color:var(--text);max-height:96dvh;box-shadow:0 -4px 0 var(--sh-c)}
+dialog.sheet[open]{display:flex;flex-direction:column}
+dialog.sheet::backdrop{background:rgba(20,17,26,.55)}
+@media (min-width:700px){dialog.sheet{margin:auto;border-bottom:var(--b);border-radius:26px;box-shadow:var(--sh)}}
+.sh-h{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:2px solid var(--soft)}
+.sh-h h2{font-size:21px;flex:1}
+.sh-b{padding:12px 16px;overflow:auto;flex:1}
+.sh-f{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--soft);flex-wrap:wrap}
+.sh-f .btn{flex:1 1 auto}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:50%;border:var(--b);background:var(--surface);display:grid;place-items:center;box-shadow:var(--sh-sm);padding:0}
+.iconbtn svg{width:20px;height:20px}
+.stage{position:relative;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;max-width:100%}
+.stage canvas{display:block;width:100%;height:100%;border-radius:8px}
+.stage svg.poly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hd{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:0;background:none;touch-action:none;cursor:grab;padding:0}
+.hd::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid #14111A;background:rgba(212,242,122,.35);box-shadow:0 0 0 2px #fff}
+.hd::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#14111A}
+.hd:focus-visible::before{border-color:var(--coral)}
+.loupe{position:absolute;top:8px;left:8px;width:120px;height:120px;border-radius:50%;border:3px solid #14111A;box-shadow:var(--sh-sm);pointer-events:none;background:#fff}
+.loupe.r{left:auto;right:8px}
+.ed-hint{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:60;background:#14111A;color:#fff;border-radius:var(--pill);padding:10px 18px;font-weight:700;font-size:15px;box-shadow:var(--sh-sm);transition:.2s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (min-width:980px){.toast{bottom:28px}}
+
+/* phone send view */
+.send{max-width:560px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:16px}
+.send h1{font-size:clamp(28px,8vw,40px)}
+.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.capb{display:grid;gap:8px;border:var(--b);border-radius:20px;background:var(--surface);padding:10px;box-shadow:var(--sh-sm);text-align:center;font-weight:800;cursor:pointer;position:relative}
+.capb .view{aspect-ratio:85.6/54}
+.capb b{font-family:var(--f-head);font-size:18px}
+.capb.has{background:var(--mint);color:#14111A}
+.sendst{border:var(--b);border-radius:18px;padding:12px 14px;font-weight:700;background:var(--surface)}
+.sendst.ok{background:var(--mint);color:#14111A}
+.sendst.bad{background:var(--peach);color:#14111A}
+.sendst.wait{background:var(--butter);color:#14111A}
+.prog{height:10px;border-radius:var(--pill);border:2px solid var(--line);background:var(--surface-2);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}
+
+/* footer */
+.foot{background:#14111A;color:#EDE9F7;padding:36px 0 120px}
+.foot .wrap{display:grid;gap:14px}
+.foot p{color:#B9B2CC;font-size:15px;max-width:60ch}
+.foot .ig{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:8px 14px;border-radius:var(--pill);border:2px solid #3A3350;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.foot .ig svg{width:18px;height:18px}
+.foot .more a{color:#fff;font-weight:700}
+@media (min-width:980px){.foot{padding-bottom:40px}}
+
+/* print */
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea>div{display:none}
+  body:not(.print-qr) #prSheet,body.print-qr #prQr{display:block}
+  .pp{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always;background:#fff}
+  .pp:last-child{break-after:auto;page-break-after:auto}
+  .pp img{position:absolute;display:block}
+  .pp .cutl{position:absolute;border:.2mm dashed #888}
+  .qrp{display:grid;justify-items:center;align-content:center;gap:8mm;text-align:center;color:#000;font-family:var(--f-head);height:100%;padding:20mm}
+  .qrp h2{font-size:30pt;line-height:1.1}
+  .qrp p{font-size:15pt;font-family:var(--f-body);font-weight:700}
+  .qrp .q{width:120mm;height:120mm}
+  .qrp .q svg{width:100%;height:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="11.5" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 10h5M13.5 14h3.5M6 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M6.5 9.5 12 4l5.5 5.5M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 11.5l2 2M10 8.5l2 2M13 5.5l2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ========== Shop / main view ========== -->
+<div id="appView">
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="./" aria-label="PrintMitra by Nishtek"><span class="logo-ic" aria-hidden="true"><svg><use href="#i-card"/></svg></span><span class="logo-t"><b>PrintMitra</b><small>by Nishtek</small></span></a>
+    <div class="acts"><button class="btn sm" id="clearBtn" type="button" title="Clear both photos for the next customer">Naya customer</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Aadhaar, PAN, voter ID: <span>dono side, ek page</span></h1>
+    <p>Card ki front aur back photo daalo. PrintMitra card ko crop aur seedha karke A4 pe asli card size (85.6 x 54 mm) mein laga deta hai. Print karo ya PDF save karo.</p>
+    <div class="trust">
+      <span><svg><use href="#i-lock"/></svg>Photo kahin upload nahi hoti</span>
+      <span><svg><use href="#i-ruler"/></svg>True size print</span>
+      <span><svg><use href="#i-qr"/></svg>Customer QR se bheje</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="hPhotos">
+        <div class="sec-h"><h2 id="hPhotos"><span class="step">1</span>Card ki photo</h2></div>
+        <p class="muted small" style="margin-top:6px">Upload karo, yahan drop karo, ya WhatsApp Web se copy karke Ctrl+V. Photo mein card ke chaaron kone dikhne chahiye.</p>
+        <div class="slots">
+          <div class="slot" data-side="front">
+            <div class="slot-h"><b>Front</b><span class="badge" hidden></span></div>
+            <div class="view"></div>
+            <div class="slot-a"></div>
+            <input class="filein" type="file" accept="image/*" aria-label="Front photo">
+          </div>
+          <div class="slot" data-side="back">
+            <div class="slot-h"><b>Back</b><span class="badge" hidden></span></div>
+            <div class="view"></div>
+            <div class="slot-a"></div>
+            <input class="filein" type="file" accept="image/*" aria-label="Back photo">
+          </div>
+        </div>
+      </section>
+
+      <section class="card shop" aria-labelledby="hShop">
+        <div class="sec-h"><h2 id="hShop">Customer ke phone se photo</h2></div>
+        <div id="shopOff">
+          <p class="muted" style="margin-top:6px;font-weight:600">Shop PC pe QR dikhao. Customer scan karke photo kheenche, photo seedha is screen pe aa jaayegi. Na WhatsApp, na email, na cable.</p>
+          <div class="shop-a"><button class="btn" id="shopOn" type="button"><svg><use href="#i-qr"/></svg>QR dikhao</button></div>
+        </div>
+        <div id="shopOnBox" hidden>
+          <div class="shop-b">
+            <div class="qr dim" id="qrBox" aria-label="QR code for customers"></div>
+            <div>
+              <div class="st"><span class="dot wait" id="stDot"></span><span id="stText">QR taiyaar ho raha hai…</span></div>
+              <ol class="how">
+                <li>Customer phone camera se QR scan kare</li>
+                <li>Card ki front aur back photo kheenche</li>
+                <li>Send dabaaye, photo yahan aa jaayegi</li>
+              </ol>
+              <p class="link-t" id="linkT"></p>
+            </div>
+          </div>
+          <div class="shop-a">
+            <button class="btn sm" id="qrPrint" type="button"><svg><use href="#i-print"/></svg>QR print karo (counter pe lagao)</button>
+            <button class="btn sm" id="qrNew" type="button">Naya QR</button>
+            <button class="btn sm" id="shopOffBtn" type="button">Band karo</button>
+          </div>
+          <p class="small muted" style="margin-top:10px;font-weight:600">Ye tab khula rakho. Photo phone se seedha is PC pe aati hai, beech mein koi server photo nahi rakhta. Kuch phone networks pe direct link nahi banta; tab customer se WhatsApp pe maango aur yahan upload karo.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col right">
+      <section class="card" aria-labelledby="hSet">
+        <h2 id="hSet"><span class="step">2</span>Print setting</h2>
+        <div class="opts">
+          <span class="l" id="lType">Card</span>
+          <div class="chips" id="presets" role="group" aria-labelledby="lType"></div>
+          <div class="cust" id="custBox" hidden>
+            <label class="sr" for="cw">Width in mm</label><input class="in" id="cw" type="number" inputmode="decimal" min="20" max="190" step="0.1"><span>x</span>
+            <label class="sr" for="ch">Height in mm</label><input class="in" id="ch" type="number" inputmode="decimal" min="20" max="190" step="0.1"><span>mm</span>
+          </div>
+          <span class="l" id="lLook">Photo ka look</span>
+          <div class="seg" id="looks" role="group" aria-labelledby="lLook">
+            <button type="button" data-v="enh">Saaf (auto)</button><button type="button" data-v="bw">Black &amp; white</button><button type="button" data-v="orig">Original</button>
+          </div>
+          <span class="l" id="lArr">Layout</span>
+          <div class="seg" id="arrs" role="group" aria-labelledby="lArr">
+            <button type="button" data-v="stack">Upar neeche</button><button type="button" data-v="side">Aaju baaju</button><button type="button" data-v="duplex">Duplex (2 page)</button>
+          </div>
+          <span class="l" id="lCopies">Kitni copy ek page pe</span>
+          <div class="chips" id="copies" role="group" aria-labelledby="lCopies"></div>
+          <label class="tog" style="margin-top:12px"><input type="checkbox" id="cut"> Cutting line dikhao</label>
+        </div>
+      </section>
+
+      <section class="card sheetbox" aria-labelledby="hSheet">
+        <div class="sec-h"><h2 id="hSheet"><span class="step">3</span>A4 sheet</h2><span class="muted small" id="sheetInfo"></span></div>
+        <div class="pages" id="pages"></div>
+        <div class="acts2">
+          <button class="btn dark" id="printBtn" type="button"><svg><use href="#i-print"/></svg>Print</button>
+          <button class="btn lime" id="pdfBtn" type="button"><svg><use href="#i-dl"/></svg>PDF</button>
+          <button class="btn" id="pngBtn" type="button"><svg><use href="#i-dl"/></svg>Image</button>
+        </div>
+        <p class="tip" id="printTip">Print box mein <b>Scale 100%</b> ya <b>Actual size</b> chuno, "Fit to page" nahi. Tabhi card asli size ka aayega.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="logo-ic" aria-hidden="true"><svg><use href="#i-card"/></svg></span><span class="logo-t"><b>PrintMitra</b><small style="color:#B9B2CC">by Nishtek</small></span></a>
+    <p>Free ID card print sheet for xerox and printer shops. Card ki photo sirf isi browser mein process hoti hai. Kahin upload nahi hoti, save nahi hoti, aur page band karte hi chali jaati hai.</p>
+    <a class="ig" href="https://www.instagram.com/nishkambhatia/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg> Vibecoded by @nishkambhatia</a>
+    <p class="more">More free tools at <a href="https://nishtek.in/" target="_blank" rel="noopener">nishtek.in</a></p>
+  </div>
+</footer>
+
+<div class="bar"><div class="wrap">
+  <button class="btn dark" id="printBtn2" type="button"><svg><use href="#i-print"/></svg>Print</button>
+  <button class="btn lime" id="pdfBtn2" type="button"><svg><use href="#i-dl"/></svg>PDF</button>
+</div></div>
+
+<dialog class="sheet" id="edDlg" aria-labelledby="edTitle">
+  <div class="sh-h"><h2 id="edTitle">Card ke kone set karo</h2><button class="iconbtn" type="button" id="edClose" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="sh-b">
+    <p class="ed-hint">Chaaron gol nishaan card ke chaaron kono pe kheencho.</p>
+    <div class="stage" id="stage"><canvas id="edCv"></canvas><svg class="poly" id="edPoly" preserveAspectRatio="none"><polygon fill="rgba(191,219,254,.28)" stroke="#2F5BFF" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><canvas class="loupe" id="loupe" width="240" height="240" hidden></canvas></div>
+  </div>
+  <div class="sh-f">
+    <button class="btn sm" id="edAuto" type="button">Auto dhundo</button>
+    <button class="btn sm" id="edFull" type="button">Pura photo</button>
+    <button class="btn dark" id="edDone" type="button">Done</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="msgDlg" aria-labelledby="msgTitle">
+  <div class="sh-h"><h2 id="msgTitle"></h2><button class="iconbtn" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="sh-b"><p id="msgBody" style="font-weight:600"></p></div>
+  <div class="sh-f"><button class="btn dark" type="button" data-close>Theek hai</button></div>
+</dialog>
+</div>
+
+<!-- ========== Customer phone view ========== -->
+<div id="sendView" hidden>
+  <header class="head"><div class="wrap head-in"><span class="logo"><span class="logo-ic" aria-hidden="true"><svg><use href="#i-card"/></svg></span><span class="logo-t"><b>PrintMitra</b><small>by Nishtek</small></span></span></div></header>
+  <main class="send">
+    <div>
+      <h1>Card ki photo shop ko bhejo</h1>
+      <p class="muted" style="margin-top:8px;font-weight:600">Photo seedha shop ke computer pe jaayegi. Kisi server pe save nahi hoti.</p>
+    </div>
+    <div class="cap">
+      <label class="capb" data-side="front"><b>Front</b><span class="view"><span class="ph"><svg><use href="#i-cam"/></svg>Photo lo</span></span><input class="filein" type="file" accept="image/*" capture="environment" aria-label="Front photo"></label>
+      <label class="capb" data-side="back"><b>Back</b><span class="view"><span class="ph"><svg><use href="#i-cam"/></svg>Photo lo</span></span><input class="filein" type="file" accept="image/*" capture="environment" aria-label="Back photo"></label>
+    </div>
+    <p class="tip">Card ko plain table pe rakho, upar se seedha photo lo, chaaron kone dikhne chahiye. Flash ki chamak card pe na aaye.</p>
+    <button class="btn dark" id="sendBtn" type="button" disabled><svg><use href="#i-send"/></svg>Shop ko bhejo</button>
+    <div class="sendst wait" id="sendSt" role="status"><span id="sendTx">Shop se jud rahe hain…</span><div class="prog" id="sendProg" hidden><i></i></div></div>
+    <div id="sendFail" hidden>
+      <button class="btn" id="shareFiles" type="button">Photo WhatsApp se bhejo</button>
+    </div>
+    <button class="btn" id="sendAgain" type="button" hidden>Ek aur card bhejo</button>
+  </main>
+</div>
+
+<div id="printArea" aria-hidden="true"><div id="prSheet"></div><div id="prQr"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+const LIB = {
+  peer: CDN + 'peerjs@1.5.4/dist/peerjs.min.js',
+  qr: CDN + 'qrcode-generator@1.4.4/qrcode.js',
+  pdf: CDN + 'jspdf@2.5.2/dist/jspdf.umd.min.js',
+  cv: CDN + '@techstark/opencv-js@4.10.0-release.1/dist/opencv.js'
+};
+// Direct phone-to-PC link: STUN only, no TURN relay, so photos never pass through a server.
+const PEER_OPTS = Object.assign({ debug: 0, config: { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }] } }, window.PM_PEER || {});
+const PXMM = 14;            // output pixels per mm (about 355 dpi)
+const PAGE_W = 210, PAGE_H = 297, MX = 10, MY = 12, GAP_IN = 5, GAP_OUT = 10;
+const PRESETS = [
+  { id: 'aadhaar', n: 'Aadhaar', w: 85.6, h: 54 },
+  { id: 'pan', n: 'PAN', w: 85.6, h: 54 },
+  { id: 'voter', n: 'Voter ID', w: 85.6, h: 54 },
+  { id: 'dl', n: 'Driving licence', w: 85.6, h: 54 },
+  { id: 'custom', n: 'Custom size' }
+];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pm-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pm-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const loaded = {};
+function loadScript(u) {
+  return loaded[u] || (loaded[u] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = u; s.async = true; s.crossOrigin = 'anonymous';
+    s.onload = res; s.onerror = () => { delete loaded[u]; s.remove(); rej(new Error('Could not load ' + u)); };
+    document.head.append(s);
+  }));
+}
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function say(title, body) { $('#msgTitle').textContent = title; $('#msgBody').textContent = body; $('#msgDlg').showModal(); }
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+/* ---------- image helpers ---------- */
+function blobToCanvas(blob, max) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(blob), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Not an image')); };
+    img.src = url;
+  });
+}
+const canvasToBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+function solve(A, b) { // Gaussian elimination, n x n
+  const n = b.length;
+  for (let i = 0; i < n; i++) {
+    let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+    [A[i], A[p]] = [A[p], A[i]]; [b[i], b[p]] = [b[p], b[i]];
+    for (let r = i + 1; r < n; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; b[r] -= f * b[i]; }
+  }
+  const x = new Array(n);
+  for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let c = i + 1; c < n; c++) s -= A[i][c] * x[c]; x[i] = s / A[i][i]; }
+  return x;
+}
+function homography(from, to) { // maps from[i] -> to[i]
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = from[i], [X, Y] = to[i];
+    A.push([x, y, 1, 0, 0, 0, -X * x, -X * y]); b.push(X);
+    A.push([0, 0, 0, x, y, 1, -Y * x, -Y * y]); b.push(Y);
+  }
+  return [...solve(A, b), 1];
+}
+function warp(src, quad, W, H) {
+  const sw = src.width, sh = src.height;
+  const sd = src.getContext('2d').getImageData(0, 0, sw, sh).data;
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const octx = out.getContext('2d'), od = octx.createImageData(W, H), o = od.data;
+  const h = homography([[0, 0], [W, 0], [W, H], [0, H]], quad);
+  for (let v = 0; v < H; v++) {
+    const vy = v + .5;
+    for (let u = 0; u < W; u++) {
+      const ux = u + .5, d = h[6] * ux + h[7] * vy + 1;
+      let x = (h[0] * ux + h[1] * vy + h[2]) / d - .5, y = (h[3] * ux + h[4] * vy + h[5]) / d - .5;
+      if (x < 0) x = 0; else if (x > sw - 1.001) x = sw - 1.001;
+      if (y < 0) y = 0; else if (y > sh - 1.001) y = sh - 1.001;
+      const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0;
+      const i00 = (y0 * sw + x0) * 4, i10 = i00 + 4, i01 = i00 + sw * 4, i11 = i01 + 4, oi = (v * W + u) * 4;
+      for (let c = 0; c < 3; c++) {
+        const a = sd[i00 + c] + (sd[i10 + c] - sd[i00 + c]) * fx, bb = sd[i01 + c] + (sd[i11 + c] - sd[i01 + c]) * fx;
+        o[oi + c] = a + (bb - a) * fy;
+      }
+      o[oi + 3] = 255;
+    }
+  }
+  octx.putImageData(od, 0, 0);
+  return out;
+}
+function pct(hist, total, p) { let acc = 0; const lim = total * p; for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= lim) return i; } return 255; }
+function applyLook(raw, look, rounded) {
+  const W = raw.width, H = raw.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d'); ctx.drawImage(raw, 0, 0);
+  if (look !== 'orig') {
+    const id = ctx.getImageData(0, 0, W, H), d = id.data, n = W * H;
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < d.length; i += 4) hist[(d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8]++;
+    if (look === 'enh') {
+      // white balance from the brightest tenth of the card
+      const t = pct(hist, n, .9); let r = 0, g = 0, b = 0, k = 0;
+      for (let i = 0; i < d.length; i += 4) { const L = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8; if (L >= t) { r += d[i]; g += d[i + 1]; b += d[i + 2]; k++; } }
+      const m = k ? [r / k, g / k, b / k] : [255, 255, 255], avg = (m[0] + m[1] + m[2]) / 3;
+      const gain = m.map(x => Math.min(1.35, Math.max(.8, avg / Math.max(1, x))));
+      const lo = pct(hist, n, .01), hi = Math.max(lo + 40, pct(hist, n, .985));
+      const lut = new Uint8ClampedArray(256 * 3);
+      for (let ch = 0; ch < 3; ch++) for (let v = 0; v < 256; v++) lut[ch * 256 + v] = ((v * gain[ch] - lo) / (hi - lo)) * 255;
+      for (let i = 0; i < d.length; i += 4) {
+        let R = lut[d[i]], G = lut[256 + d[i + 1]], B = lut[512 + d[i + 2]];
+        const L = (R * 77 + G * 150 + B * 29) >> 8; // gentle saturation lift
+        d[i] = L + (R - L) * 1.12; d[i + 1] = L + (G - L) * 1.12; d[i + 2] = L + (B - L) * 1.12;
+      }
+    } else { // black & white
+      const lo = pct(hist, n, .02), hi = Math.max(lo + 40, pct(hist, n, .97));
+      for (let i = 0; i < d.length; i += 4) {
+        const L = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+        let v = (L - lo) / (hi - lo); v = v < 0 ? 0 : v > 1 ? 1 : v; v = Math.pow(v, 1.15) * 255;
+        d[i] = d[i + 1] = d[i + 2] = v;
+      }
+    }
+    sharpen(d, W, H, look === 'bw' ? .7 : .5);
+    ctx.putImageData(id, 0, 0);
+  }
+  if (rounded) { // real ID-1 cards have 3.18 mm corners
+    const r = 3.18 * PXMM;
+    ctx.globalCompositeOperation = 'destination-in'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(0, 0, W, H, r); else { ctx.moveTo(r, 0); ctx.arcTo(W, 0, W, H, r); ctx.arcTo(W, H, 0, H, r); ctx.arcTo(0, H, 0, 0, r); ctx.arcTo(0, 0, W, 0, r); ctx.closePath(); } ctx.fill();
+    ctx.globalCompositeOperation = 'destination-over'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  return c;
+}
+function sharpen(d, W, H, amt) {
+  const src = new Uint8ClampedArray(d), row = W * 4;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const i = y * row + x * 4;
+    for (let c = 0; c < 3; c++) {
+      const v = src[i + c], blur = (src[i - 4 + c] + src[i + 4 + c] + src[i - row + c] + src[i + row + c]) / 4;
+      d[i + c] = v + (v - blur) * amt * 2;
+    }
+  }
+}
+
+/* ---------- corners ---------- */
+function orderQuad(pts) {
+  const cx = pts.reduce((s, p) => s + p[0], 0) / 4, cy = pts.reduce((s, p) => s + p[1], 0) / 4;
+  const q = pts.slice().sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  let s = 0; q.forEach((p, i) => { if (p[0] + p[1] < q[s][0] + q[s][1]) s = i; });
+  return q.slice(s).concat(q.slice(0, s)); // TL, TR, BR, BL (clockwise on screen)
+}
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function orientQuad(q, landscape) {
+  const top = dist(q[0], q[1]) + dist(q[3], q[2]), side = dist(q[1], q[2]) + dist(q[0], q[3]);
+  return (top >= side) === landscape ? q : [q[3], q[0], q[1], q[2]];
+}
+function polyArea(q) { let a = 0; for (let i = 0; i < q.length; i++) { const [x1, y1] = q[i], [x2, y2] = q[(i + 1) % q.length]; a += x1 * y2 - x2 * y1; } return Math.abs(a) / 2; }
+function insetCorners(c) { const mx = c.width * .06, my = c.height * .06; return [[mx, my], [c.width - mx, my], [c.width - mx, c.height - my], [mx, c.height - my]]; }
+
+let cvP = null;
+// OpenCV's module object is "thenable", so it must never be returned from an async function (that hangs). Wrap it.
+function getCV() {
+  if (!cvP) cvP = (async () => {
+    await loadScript(LIB.cv);
+    const t0 = Date.now();
+    while (true) {
+      const c = window.cv;
+      if (c && c.Mat && c.imread) { try { new c.Mat().delete(); return { cv: c }; } catch (e) {} }
+      if (Date.now() - t0 > 60000) throw new Error('OpenCV timeout');
+      await new Promise(r => setTimeout(r, 120));
+    }
+  })().catch(e => { cvP = null; throw e; });
+  return cvP;
+}
+async function detectCorners(srcCanvas, ratio) {
+  const { cv } = await getCV();
+  const k = Math.min(1, 900 / Math.max(srcCanvas.width, srcCanvas.height));
+  const sm = document.createElement('canvas'); sm.width = Math.round(srcCanvas.width * k); sm.height = Math.round(srcCanvas.height * k);
+  sm.getContext('2d').drawImage(srcCanvas, 0, 0, sm.width, sm.height);
+  const A = sm.width * sm.height, mats = [];
+  const keep = m => (mats.push(m), m);
+  try {
+    const src = keep(cv.imread(sm)), gray = keep(new cv.Mat()), blur = keep(new cv.Mat());
+    cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+    cv.GaussianBlur(gray, blur, new cv.Size(5, 5), 0);
+    const rgb = keep(new cv.Mat()), hsv = keep(new cv.Mat()), ch = keep(new cv.MatVector());
+    cv.cvtColor(src, rgb, cv.COLOR_RGBA2RGB); cv.cvtColor(rgb, hsv, cv.COLOR_RGB2HSV); cv.split(hsv, ch);
+    const sat = keep(new cv.Mat()); cv.GaussianBlur(ch.get(1), sat, new cv.Size(5, 5), 0);
+    const kern = keep(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(5, 5)));
+    const maps = [];
+    for (const [img, a, b] of [[blur, 20, 60], [blur, 40, 120], [blur, 80, 200], [sat, 20, 60]]) {
+      const e = keep(new cv.Mat()); cv.Canny(img, e, a, b); cv.morphologyEx(e, e, cv.MORPH_CLOSE, kern); cv.dilate(e, e, kern); maps.push(e);
+    }
+    for (const inv of [false, true]) {
+      const t = keep(new cv.Mat()); cv.threshold(blur, t, 0, 255, (inv ? cv.THRESH_BINARY_INV : cv.THRESH_BINARY) + cv.THRESH_OTSU);
+      cv.morphologyEx(t, t, cv.MORPH_OPEN, kern); maps.push(t);
+    }
+    let best = null;
+    for (const m of maps) {
+      const cs = keep(new cv.MatVector()), hi = keep(new cv.Mat());
+      cv.findContours(m, cs, hi, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE);
+      for (let i = 0; i < cs.size(); i++) {
+        const c = cs.get(i);
+        if (cv.contourArea(c) < A * .02 && cv.arcLength(c, true) < (sm.width + sm.height) * .5) { c.delete(); continue; }
+        const hull = new cv.Mat(); cv.convexHull(c, hull, false, true);
+        const ha = cv.contourArea(hull);
+        if (ha < A * .07 || ha > A * .985) { hull.delete(); c.delete(); continue; }
+        let pts = null, fit = 1;
+        const peri = cv.arcLength(hull, true);
+        for (const eps of [.015, .025, .04, .06]) {
+          const ap = new cv.Mat(); cv.approxPolyDP(hull, ap, eps * peri, true);
+          if (ap.rows === 4) { pts = []; for (let j = 0; j < 4; j++) pts.push([ap.data32S[j * 2], ap.data32S[j * 2 + 1]]); }
+          ap.delete(); if (pts) break;
+        }
+        if (!pts) { const rr = cv.minAreaRect(hull); pts = cv.RotatedRect.points(rr).map(p => [p.x, p.y]); fit = .8; }
+        hull.delete(); c.delete();
+        const q = orderQuad(pts), qa = polyArea(q);
+        if (qa < A * .07 || qa > A * .985) continue;
+        const solid = Math.min(1, ha / qa); if (solid < .85) continue;
+        const wq = (dist(q[0], q[1]) + dist(q[3], q[2])) / 2, hq = (dist(q[1], q[2]) + dist(q[0], q[3])) / 2;
+        const r = Math.max(wq, hq) / Math.max(1, Math.min(wq, hq));
+        const asp = Math.exp(-Math.pow((r - ratio) / .45, 2));
+        // corners should be near 90 degrees for a card seen from above
+        let ang = 1; for (let j = 0; j < 4; j++) { const a = q[(j + 3) % 4], b = q[j], cc = q[(j + 1) % 4]; const v1 = [a[0] - b[0], a[1] - b[1]], v2 = [cc[0] - b[0], cc[1] - b[1]]; const cos = Math.abs((v1[0] * v2[0] + v1[1] * v2[1]) / (Math.hypot(...v1) * Math.hypot(...v2) + 1e-6)); ang *= 1 - Math.min(.9, cos * cos * 1.5); }
+        const score = (qa / A) * (.35 + .65 * asp) * ang * fit * solid;
+        if (!best || score > best.score) best = { score, q };
+      }
+    }
+    if (!best || best.score < .025) return null;
+    return best.q.map(([x, y]) => [x / k, y / k]);
+  } finally { mats.forEach(m => { try { m.delete(); } catch (e) {} }); }
+}
+
+/* ---------- state ---------- */
+const S = {
+  preset: store.get('preset', 'aadhaar'), cw: store.get('cw', 85.6), chh: store.get('ch', 54),
+  look: store.get('look', 'enh'), arr: store.get('arr', 'stack'), copies: store.get('copies', 1), cut: store.get('cut', true),
+  front: null, back: null
+};
+function cardSize() {
+  const p = PRESETS.find(x => x.id === S.preset) || PRESETS[0];
+  if (p.id !== 'custom') return { w: p.w, h: p.h, id1: true };
+  const w = Math.min(190, Math.max(20, +S.cw || 85.6)), h = Math.min(190, Math.max(20, +S.chh || 54));
+  return { w, h, id1: Math.abs(w - 85.6) < .2 && Math.abs(h - 54) < .2 };
+}
+
+/* ---------- layout ---------- */
+function unitBox(arr, w, h, both) {
+  if (!both || arr === 'duplex') return { uw: w, uh: h };
+  if (arr === 'side') return { uw: 2 * w + GAP_IN, uh: h };
+  return { uw: w, uh: 2 * h + GAP_IN };
+}
+function effArr(w, h, both) {
+  let arr = S.arr;
+  if (both && arr === 'side' && 2 * w + GAP_IN > PAGE_W - 2 * MX) arr = 'stack';
+  if (both && arr === 'stack' && 2 * h + GAP_IN > PAGE_H - 2 * MY) arr = 'side';
+  return arr;
+}
+function capacity(arr, w, h, both) {
+  const { uw, uh } = unitBox(arr, w, h, both);
+  const cols = Math.floor((PAGE_W - 2 * MX + GAP_OUT) / (uw + GAP_OUT)), rows = Math.floor((PAGE_H - 2 * MY + GAP_OUT) / (uh + GAP_OUT));
+  return { cols: Math.max(1, cols), rows: Math.max(1, rows), cap: Math.max(1, Math.min(8, cols * rows)) };
+}
+function layout() {
+  const { w, h } = cardSize();
+  const sides = ['front', 'back'].filter(s => S[s]);
+  const both = sides.length !== 1; // with no photos, preview both as placeholders
+  const arr = effArr(w, h, both);
+  const { cols, cap } = capacity(arr, w, h, both);
+  const n = Math.min(S.copies, cap);
+  const { uw, uh } = unitBox(arr, w, h, both);
+  const useCols = Math.min(cols, n), x0 = (PAGE_W - (useCols * uw + (useCols - 1) * GAP_OUT)) / 2;
+  const slots = [];
+  for (let i = 0; i < n; i++) { const c = i % useCols, r = Math.floor(i / useCols); slots.push([x0 + c * (uw + GAP_OUT), MY + r * (uh + GAP_OUT)]); }
+  const R = v => Math.round(v * 100) / 100;
+  const it = (side, x, y) => ({ side, x: R(x), y: R(y), w, h });
+  let pages;
+  if (!both) pages = [{ items: slots.map(([x, y]) => it(sides[0], x, y)) }];
+  else if (arr === 'duplex') pages = [{ items: slots.map(([x, y]) => it('front', x, y)) }, { items: slots.map(([x, y]) => it('back', PAGE_W - x - w, y)) }];
+  else if (arr === 'side') pages = [{ items: slots.flatMap(([x, y]) => [it('front', x, y), it('back', x + w + GAP_IN, y)]) }];
+  else pages = [{ items: slots.flatMap(([x, y]) => [it('front', x, y), it('back', x, y + h + GAP_IN)]) }];
+  return { pages, arr, cap, n, w, h, both };
+}
+
+/* ---------- processing ---------- */
+async function processSide(side) {
+  const s = S[side]; if (!s) return;
+  const { w, h, id1 } = cardSize();
+  let q = orientQuad(orderQuad(s.corners), w >= h);
+  if (s.flip) q = [q[2], q[3], q[0], q[1]];
+  const W = Math.round(w * PXMM), H = Math.round(h * PXMM);
+  const key = q.flat().map(v => v.toFixed(1)).join(',') + '|' + W + 'x' + H;
+  if (s.rawKey !== key) { s.raw = warp(s.src, q, W, H); s.rawKey = key; }
+  s.out = applyLook(s.raw, S.look, id1);
+  s.url = s.out.toDataURL('image/jpeg', .92);
+}
+async function setPhoto(side, blob, from) {
+  let src;
+  try { src = await blobToCanvas(blob, 3000); } catch (e) { toast('Ye file photo nahi lagti'); return; }
+  const s = S[side] = { src, corners: insetCorners(src), flip: false, auto: false, busy: 'Card dhoondh rahe hain…', from };
+  renderSlot(side);
+  if (!cvP) setTimeout(() => { if (S[side] === s && s.busy) { s.busy = 'Auto-crop load ho raha hai (pehli baar thoda time lagta hai)…'; renderSlot(side); } }, 900);
+  let c = null;
+  try { const { w, h } = cardSize(); c = await detectCorners(src, Math.max(w, h) / Math.min(w, h)); } catch (e) { console.warn(e); }
+  if (S[side] !== s) return; // replaced meanwhile
+  if (c) { s.corners = c; s.auto = true; }
+  await processSide(side);
+  s.busy = null; renderSlot(side); renderSheet();
+  if (!c) toast('Card ke kone khud set karo (Kone button)');
+}
+
+/* ---------- slots UI ---------- */
+const svgI = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+function renderSlot(side) {
+  const el = $(`.slot[data-side=${side}]`), s = S[side];
+  const view = el.querySelector('.view'), acts = el.querySelector('.slot-a'), badge = el.querySelector('.badge');
+  view.classList.toggle('has', !!(s && s.url));
+  if (!s) {
+    view.innerHTML = `<div class="ph">${svgI('i-card')}<span>${side === 'front' ? 'Front' : 'Back'} ki photo daalo</span></div>`;
+    acts.innerHTML = `<button class="btn sm sky" type="button" data-act="pick">${svgI('i-up')}Photo daalo</button>`;
+    badge.hidden = true; return;
+  }
+  view.innerHTML = (s.url ? `<img alt="${side} side, cropped">` : '') + (s.busy ? `<div class="busy"><div class="spin"></div><span></span></div>` : '');
+  if (s.url) view.querySelector('img').src = s.url;
+  if (s.busy) view.querySelector('.busy span').textContent = s.busy;
+  acts.innerHTML = `<button class="btn sm" type="button" data-act="edit">${svgI('i-crop')}Kone</button><button class="btn sm" type="button" data-act="flip" title="Ulta hai? 180 degree ghumao">${svgI('i-rot')}Ghumao</button><button class="btn sm" type="button" data-act="pick">Badlo</button><button class="btn sm" type="button" data-act="del" aria-label="Remove ${side} photo">${svgI('i-x')}</button>`;
+  acts.querySelectorAll('button').forEach(b => b.disabled = !!s.busy);
+  badge.hidden = !!s.busy;
+  badge.className = 'badge ' + (s.auto ? 'ok' : 'warn');
+  badge.textContent = s.auto ? 'Auto crop' : 'Kone check karo';
+}
+function wireSlots() {
+  $$('.slot').forEach(el => {
+    const side = el.dataset.side, input = el.querySelector('.filein');
+    el.addEventListener('click', async e => {
+      const b = e.target.closest('button[data-act]'); if (!b) { if (!S[side] && e.target.closest('.view')) input.click(); return; }
+      const act = b.dataset.act, s = S[side];
+      if (act === 'pick') input.click();
+      else if (act === 'del') { S[side] = null; renderSlot(side); renderSheet(); }
+      else if (act === 'flip' && s) { s.flip = !s.flip; await processSide(side); renderSlot(side); renderSheet(); }
+      else if (act === 'edit' && s) openEditor(side);
+    });
+    input.addEventListener('change', () => { const f = input.files[0]; input.value = ''; if (f) setPhoto(side, f, 'file'); });
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
+    el.addEventListener('dragleave', () => el.classList.remove('drag'));
+    el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('drag'); const f = [...(e.dataTransfer.files || [])].find(f => f.type.startsWith('image/')); if (f) setPhoto(side, f, 'file'); });
+    renderSlot(side);
+  });
+  document.addEventListener('paste', e => {
+    if (!$('#appView') || $('#appView').hidden || e.target.closest('input')) return;
+    const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (!f) return;
+    const side = !S.front ? 'front' : !S.back ? 'back' : 'front';
+    setPhoto(side, f, 'paste'); toast(side === 'front' ? 'Front mein lagayi' : 'Back mein lagayi');
+  });
+  $('#clearBtn').addEventListener('click', () => { S.front = S.back = null; renderSlot('front'); renderSlot('back'); renderSheet(); toast('Photos hata di. Agla customer.'); });
+}
+
+/* ---------- settings UI ---------- */
+function renderSettings() {
+  $('#presets').innerHTML = PRESETS.map(p => `<button class="chip" type="button" data-v="${p.id}" aria-pressed="${S.preset === p.id}">${p.n}</button>`).join('');
+  $('#custBox').hidden = S.preset !== 'custom';
+  $('#cw').value = S.cw; $('#ch').value = S.chh;
+  $$('#looks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.look));
+  $$('#arrs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.arr));
+  $('#cut').checked = S.cut;
+  renderCopies();
+}
+function renderCopies() {
+  const L = layout();
+  if (S.copies > L.cap) S.copies = L.cap;
+  $('#copies').innerHTML = Array.from({ length: 8 }, (_, i) => i + 1).map(n => `<button class="chip" type="button" data-v="${n}" aria-pressed="${S.copies === n}" ${n > L.cap ? 'disabled' : ''}>${n}</button>`).join('');
+}
+async function reprocessAll() { for (const s of ['front', 'back']) if (S[s] && !S[s].busy) await processSide(s); renderSlot('front'); renderSlot('back'); renderSheet(); }
+function wireSettings() {
+  $('#presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.preset = b.dataset.v; store.set('preset', S.preset); renderSettings(); reprocessAll(); });
+  const cust = () => { S.cw = +$('#cw').value || 85.6; S.chh = +$('#ch').value || 54; store.set('cw', S.cw); store.set('ch', S.chh); renderCopies(); reprocessAll(); };
+  $('#cw').addEventListener('change', cust); $('#ch').addEventListener('change', cust);
+  $('#looks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.look = b.dataset.v; store.set('look', S.look); renderSettings(); reprocessAll(); });
+  $('#arrs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.arr = b.dataset.v; store.set('arr', S.arr); renderSettings(); renderSheet(); });
+  $('#copies').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.copies = +b.dataset.v; store.set('copies', S.copies); renderCopies(); renderSheet(); });
+  $('#cut').addEventListener('change', e => { S.cut = e.target.checked; store.set('cut', S.cut); renderSheet(); });
+  renderSettings();
+}
+
+/* ---------- sheet preview + print DOM ---------- */
+function renderSheet() {
+  renderCopies();
+  const L = layout(), box = $('#pages');
+  box.classList.toggle('two', L.pages.length > 1);
+  box.innerHTML = L.pages.map((p, pi) => `<div class="pg" aria-label="A4 page ${pi + 1}">${p.items.map(it => {
+    const s = S[it.side], st = `left:${it.x / PAGE_W * 100}%;top:${it.y / PAGE_H * 100}%;width:${it.w / PAGE_W * 100}%;height:${it.h / PAGE_H * 100}%`;
+    return s && s.url ? `<div class="it${S.cut ? ' cut' : ''}" style="${st}"><img alt="" data-side="${it.side}"></div>` : `<div class="it ph" style="${st}">${it.side === 'front' ? 'Front' : 'Back'}</div>`;
+  }).join('')}${L.pages.length > 1 ? `<span class="lab">Page ${pi + 1}${pi ? ' (peeche)' : ''}</span>` : ''}</div>`).join('');
+  box.querySelectorAll('img[data-side]').forEach(i => i.src = S[i.dataset.side].url);
+  const ready = !!(S.front || S.back) && !S.front?.busy && !S.back?.busy;
+  ['#printBtn', '#pdfBtn', '#pngBtn', '#printBtn2', '#pdfBtn2'].forEach(id => $(id).disabled = !ready);
+  const arrNote = L.both && L.arr !== S.arr ? ' · is size pe aaju baaju fit nahi, upar neeche lagaya' : '';
+  $('#sheetInfo').textContent = `${L.w} x ${L.h} mm · ${L.n} cop${L.n > 1 ? 'ies' : 'y'}${arrNote}`;
+  $('#printTip').innerHTML = L.arr === 'duplex' && L.both
+    ? 'Page 1 pe front, page 2 pe back. <b>Dono taraf print</b> (long edge flip) karo aur <b>Scale 100%</b> rakho.'
+    : 'Print box mein <b>Scale 100%</b> ya <b>Actual size</b> chuno, "Fit to page" nahi. Tabhi card asli size ka aayega.';
+  buildPrintSheet(L);
+}
+function buildPrintSheet(L) {
+  $('#prSheet').innerHTML = L.pages.map(p => `<div class="pp">${p.items.map(it => {
+    const s = S[it.side]; if (!s || !s.url) return '';
+    const st = `left:${it.x}mm;top:${it.y}mm;width:${it.w}mm;height:${it.h}mm`;
+    return `<img alt="" data-side="${it.side}" style="${st}">${S.cut ? `<div class="cutl" style="left:${it.x - .3}mm;top:${it.y - .3}mm;width:${it.w + .6}mm;height:${it.h + .6}mm"></div>` : ''}`;
+  }).join('')}</div>`).join('');
+  $('#prSheet').querySelectorAll('img[data-side]').forEach(i => i.src = S[i.dataset.side].url);
+}
+function doPrint() {
+  document.body.classList.remove('print-qr');
+  if (framed) { say('Preview mein print nahi khulta', 'Is preview window mein browser ka print box band hai. PDF download karke print karo, ya live site pe Print dabao.'); return; }
+  window.print();
+}
+async function saveFile(name, blob) {
+  try { // claude.ai preview frame offers downloads through its own API
+    if (window.claude && window.claude.use) { const d = await window.claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } }
+  } catch (e) { console.warn(e); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
+async function makePdf() {
+  const btns = [$('#pdfBtn'), $('#pdfBtn2')]; btns.forEach(b => b.disabled = true);
+  try {
+    await loadScript(LIB.pdf);
+    const { jsPDF } = window.jspdf, L = layout();
+    const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+    L.pages.forEach((p, i) => {
+      if (i) doc.addPage('a4', 'portrait');
+      p.items.forEach(it => {
+        const s = S[it.side]; if (!s) return;
+        doc.addImage(s.url, 'JPEG', it.x, it.y, it.w, it.h, 'pm-' + it.side, 'NONE');
+        if (S.cut) { doc.setDrawColor(140); doc.setLineWidth(.2); doc.setLineDashPattern([1.5, 1.2], 0); doc.rect(it.x - .3, it.y - .3, it.w + .6, it.h + .6); }
+      });
+    });
+    await saveFile(`printmitra-${stamp()}.pdf`, doc.output('blob'));
+  } catch (e) { console.error(e); say('PDF nahi bana', 'Internet check karke dobara try karo.'); }
+  finally { btns.forEach(b => b.disabled = false); renderSheet(); }
+}
+async function makePng() {
+  const L = layout(), dpmm = 300 / 25.4;
+  for (let i = 0; i < L.pages.length; i++) {
+    const c = document.createElement('canvas'); c.width = Math.round(PAGE_W * dpmm); c.height = Math.round(PAGE_H * dpmm);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    for (const it of L.pages[i].items) {
+      const s = S[it.side]; if (!s) continue;
+      ctx.drawImage(s.out, it.x * dpmm, it.y * dpmm, it.w * dpmm, it.h * dpmm);
+      if (S.cut) { ctx.strokeStyle = '#8c8c8c'; ctx.lineWidth = .2 * dpmm; ctx.setLineDash([1.5 * dpmm, 1.2 * dpmm]); ctx.strokeRect((it.x - .3) * dpmm, (it.y - .3) * dpmm, (it.w + .6) * dpmm, (it.h + .6) * dpmm); }
+    }
+    await saveFile(`printmitra-${stamp()}${L.pages.length > 1 ? '-page' + (i + 1) : ''}.png`, await canvasToBlob(c, 'image/png'));
+  }
+}
+
+/* ---------- corner editor ---------- */
+const ED = { side: null, pts: null, drag: -1, scale: 1 };
+function openEditor(side) {
+  const s = S[side]; if (!s) return;
+  ED.side = side; ED.pts = orderQuad(s.corners).map(p => p.slice());
+  $('#edDlg').showModal(); layoutEditor();
+}
+function layoutEditor() {
+  const s = S[ED.side], cv = $('#edCv'), stage = $('#stage');
+  const maxW = Math.min(stage.parentElement.clientWidth || 600, 720), maxH = Math.max(220, window.innerHeight * .58);
+  const k = Math.min(maxW / s.src.width, maxH / s.src.height);
+  const dw = Math.round(s.src.width * k), dh = Math.round(s.src.height * k);
+  stage.style.width = dw + 'px'; stage.style.height = dh + 'px';
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(dw * dpr); cv.height = Math.round(dh * dpr);
+  cv.getContext('2d').drawImage(s.src, 0, 0, cv.width, cv.height);
+  ED.scale = k; $('#edPoly').setAttribute('viewBox', `0 0 ${s.src.width} ${s.src.height}`);
+  stage.querySelectorAll('.hd').forEach(h => h.remove());
+  ED.pts.forEach((p, i) => { const h = document.createElement('button'); h.type = 'button'; h.className = 'hd'; h.dataset.i = i; h.setAttribute('aria-label', ['Top left', 'Top right', 'Bottom right', 'Bottom left'][i] + ' corner'); stage.append(h); });
+  drawEditor();
+}
+function drawEditor() {
+  const stage = $('#stage');
+  stage.querySelectorAll('.hd').forEach(h => { const p = ED.pts[h.dataset.i]; h.style.left = p[0] * ED.scale + 'px'; h.style.top = p[1] * ED.scale + 'px'; });
+  $('#edPoly polygon').setAttribute('points', ED.pts.map(p => p.join(',')).join(' '));
+}
+function drawLoupe(p) {
+  const s = S[ED.side], lp = $('#loupe'), ctx = lp.getContext('2d'), z = 3, R = 120;
+  const sz = R / z / ED.scale * 2; // source px shown across
+  lp.hidden = false; lp.classList.toggle('r', p[0] * ED.scale < 140 && p[1] * ED.scale < 140);
+  ctx.save(); ctx.clearRect(0, 0, 240, 240); ctx.beginPath(); ctx.arc(120, 120, 120, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 240, 240);
+  ctx.drawImage(s.src, p[0] - sz / 2, p[1] - sz / 2, sz, sz, 0, 0, 240, 240);
+  ctx.strokeStyle = '#2F5BFF'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(120, 90); ctx.lineTo(120, 150); ctx.moveTo(90, 120); ctx.lineTo(150, 120); ctx.stroke(); ctx.restore();
+}
+function wireEditor() {
+  const stage = $('#stage'), dlg = $('#edDlg');
+  stage.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.hd'); if (!h) return;
+    e.preventDefault(); ED.drag = +h.dataset.i; h.setPointerCapture(e.pointerId); drawLoupe(ED.pts[ED.drag]);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (ED.drag < 0) return;
+    const r = stage.getBoundingClientRect(), s = S[ED.side];
+    const x = Math.min(s.src.width, Math.max(0, (e.clientX - r.left) / ED.scale)), y = Math.min(s.src.height, Math.max(0, (e.clientY - r.top) / ED.scale));
+    ED.pts[ED.drag] = [x, y]; drawEditor(); drawLoupe([x, y]);
+  });
+  const end = () => { ED.drag = -1; $('#loupe').hidden = true; };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  stage.addEventListener('keydown', e => { // arrow keys nudge the focused corner
+    const h = e.target.closest('.hd'); if (!h) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return;
+    e.preventDefault(); const st = (e.shiftKey ? 10 : 2) / ED.scale, p = ED.pts[h.dataset.i]; p[0] += d[0] * st; p[1] += d[1] * st; drawEditor();
+  });
+  $('#edAuto').addEventListener('click', async () => {
+    const b = $('#edAuto'); b.disabled = true; b.textContent = 'Dhoondh rahe…';
+    try { const { w, h } = cardSize(); const c = await detectCorners(S[ED.side].src, Math.max(w, h) / Math.min(w, h)); if (c) { ED.pts = orderQuad(c); drawEditor(); } else toast('Card nahi mila, kone khud kheencho'); }
+    catch (e) { toast('Auto-crop load nahi hua'); }
+    b.disabled = false; b.textContent = 'Auto dhundo';
+  });
+  $('#edFull').addEventListener('click', () => { const s = S[ED.side]; ED.pts = [[0, 0], [s.src.width, 0], [s.src.width, s.src.height], [0, s.src.height]]; drawEditor(); });
+  $('#edDone').addEventListener('click', async () => {
+    const s = S[ED.side]; if (polyArea(ED.pts) < 100) { toast('Kone thoda door rakho'); return; }
+    s.corners = ED.pts.map(p => p.slice()); s.auto = true; dlg.close();
+    await processSide(ED.side); renderSlot(ED.side); renderSheet();
+  });
+  $('#edClose').addEventListener('click', () => dlg.close());
+  window.addEventListener('resize', () => { if (dlg.open) layoutEditor(); });
+  $$('#msgDlg [data-close]').forEach(b => b.addEventListener('click', () => $('#msgDlg').close()));
+}
+
+/* ---------- shop mode (PC side of the QR link) ---------- */
+const SH = { peer: null, conns: new Set(), retry: 0, retryT: null };
+function shopId(fresh) {
+  let id = store.get('shop-id', null);
+  if (!id || fresh) { const a = new Uint8Array(10); crypto.getRandomValues(a); id = 'pm-' + [...a].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x % 32]).join(''); store.set('shop-id', id); }
+  return id;
+}
+const sendLink = id => location.href.split('#')[0] + '#send-' + id;
+function shopStatus(kind, text) { $('#stDot').className = 'dot ' + kind; $('#stText').textContent = text; $('#qrBox').classList.toggle('dim', kind !== 'on'); }
+function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+async function startShop(fresh, isRetry) {
+  clearTimeout(SH.retryT); if (!isRetry) SH.retry = 0;
+  $('#shopOff').hidden = true; $('#shopOnBox').hidden = false; store.set('shop', true);
+  shopStatus('wait', 'QR taiyaar ho raha hai…');
+  if (SH.peer) { try { SH.peer.destroy(); } catch (e) {} SH.peer = null; }
+  try { await Promise.all([loadScript(LIB.peer), loadScript(LIB.qr)]); }
+  catch (e) { shopStatus('bad', 'Internet check karo, QR load nahi hua'); return; }
+  const id = shopId(fresh), link = sendLink(id);
+  $('#qrBox').innerHTML = qrSvg(link); $('#linkT').textContent = link;
+  if (typeof RTCPeerConnection === 'undefined') { shopStatus('bad', framed ? 'Preview mein ye nahi chalta. Live site pe chalega.' : 'Ye browser direct link support nahi karta. Chrome use karo.'); return; }
+  const peer = SH.peer = new Peer(id, PEER_OPTS);
+  peer.on('open', () => { SH.retry = 0; shopStatus('on', 'Taiyaar. Customer QR scan kare.'); });
+  peer.on('connection', conn => {
+    SH.conns.add(conn);
+    conn.on('open', () => { shopStatus('on', 'Customer ka phone juda. Photo ka wait…'); });
+    conn.on('data', d => onShopData(conn, d));
+    conn.on('close', () => { SH.conns.delete(conn); if (SH.peer === peer && peer.open) shopStatus('on', 'Taiyaar. Customer QR scan kare.'); });
+  });
+  peer.on('disconnected', () => { if (SH.peer !== peer || peer.destroyed || peer._pmDead) return; shopStatus('wait', 'Dobara jud rahe hain…'); setTimeout(() => { if (SH.peer === peer && !peer.destroyed) peer.reconnect(); }, 1500); });
+  peer.on('error', err => {
+    if (SH.peer !== peer) return;
+    if (err.type === 'unavailable-id') {
+      // the server may still hold this id for a minute after a network drop, so keep trying for a bit
+      peer._pmDead = true; try { peer.destroy(); } catch (e) {}
+      shopStatus('bad', 'Ye QR abhi kisi aur tab mein khula hai. Wo tab band karo, ya Naya QR dabao.');
+      if (SH.retry < 8) { SH.retry++; SH.retryT = setTimeout(() => { if (SH.peer === peer) startShop(false, true); }, 8000); }
+    }
+    else if (err.type === 'peer-unavailable' || err.type === 'webrtc') return;
+    else shopStatus('bad', framed ? 'Preview mein ye nahi chalta. Live site pe chalega.' : 'Connection nahi bana. Internet check karke Naya QR dabao.');
+  });
+}
+async function onShopData(conn, d) {
+  if (!d || typeof d !== 'object') return;
+  if (d.t === 'photo' && (d.side === 'front' || d.side === 'back') && d.data) {
+    const size = d.data.byteLength || d.data.size || 0;
+    if (size > 15e6) return;
+    const blob = d.data instanceof Blob ? d.data : new Blob([d.data], { type: 'image/jpeg' });
+    try { conn.send({ t: 'ack', side: d.side }); } catch (e) {}
+    toast((d.side === 'front' ? 'Front' : 'Back') + ' photo aa gayi');
+    shopStatus('on', 'Photo aa gayi. Agla customer bhi bhej sakta hai.');
+    setPhoto(d.side, blob, 'phone');
+  }
+}
+function stopShop() { clearTimeout(SH.retryT); if (SH.peer) { try { SH.peer.destroy(); } catch (e) {} SH.peer = null; } store.set('shop', false); $('#shopOnBox').hidden = true; $('#shopOff').hidden = false; }
+function printQr() {
+  const link = $('#linkT').textContent; if (!link) return;
+  $('#prQr').innerHTML = `<div class="pp"><div class="qrp"><h2>Aadhaar, PAN, voter ID print?</h2><p>Phone se ye QR scan karo, card ki front aur back photo bhejo.</p><div class="q">${qrSvg(link)}</div><p>Photo seedha shop ke computer pe aati hai. Kahin save nahi hoti.</p></div></div>`;
+  if (framed) { say('Preview mein print nahi khulta', 'Live site pe ye button QR ka A4 poster print karega.'); return; }
+  document.body.classList.add('print-qr'); window.print();
+  setTimeout(() => document.body.classList.remove('print-qr'), 500);
+}
+function wireShop() {
+  $('#shopOn').addEventListener('click', () => startShop(false));
+  $('#qrNew').addEventListener('click', () => startShop(true));
+  $('#shopOffBtn').addEventListener('click', stopShop);
+  $('#qrPrint').addEventListener('click', printQr);
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-qr'));
+  if (store.get('shop', false)) startShop(false);
+}
+
+/* ---------- customer phone view ---------- */
+function sendMode(shop) {
+  $('#appView').hidden = true; $('#sendView').hidden = false; document.title = 'Card ki photo bhejo · PrintMitra';
+  const P = { front: null, back: null }; let peer = null, conn = null, connP = null, busy = false;
+  const st = (kind, text) => { const e = $('#sendSt'); e.className = 'sendst ' + kind; $('#sendTx').textContent = text; };
+  const prog = v => { $('#sendProg').hidden = v == null; $('#sendProg i').style.width = (v || 0) * 100 + '%'; };
+  function connect() {
+    if (connP) return connP;
+    connP = (async () => {
+      await loadScript(LIB.peer);
+      if (typeof RTCPeerConnection === 'undefined') throw new Error('no-webrtc');
+      if (!peer || peer.destroyed) peer = new Peer(PEER_OPTS);
+      if (!peer.open) await new Promise((res, rej) => { peer.once('open', res); peer.once('error', rej); setTimeout(() => rej(new Error('timeout')), 15000); });
+      const c = peer.connect(shop, { reliable: true, serialization: 'binary' });
+      await new Promise((res, rej) => {
+        const t = setTimeout(() => rej(new Error('timeout')), 20000);
+        c.once('open', () => { clearTimeout(t); res(); });
+        c.once('error', e => { clearTimeout(t); rej(e); });
+        peer.once('error', e => { clearTimeout(t); rej(e); });
+      });
+      c.on('close', () => { if (conn === c) { conn = null; connP = null; } });
+      conn = c; return c;
+    })().catch(e => { connP = null; throw e; });
+    return connP;
+  }
+  function fail(e) {
+    console.warn(e);
+    const notFound = e && e.type === 'peer-unavailable';
+    st('bad', notFound ? 'Shop ka computer abhi online nahi hai. Shop wale se kaho PrintMitra wala tab khole, phir dobara bhejo.' : 'Direct link nahi ban paya (kuch mobile networks pe hota hai). Wifi try karo, ya photo WhatsApp se shop ko bhejo.');
+    prog(null); $('#sendFail').hidden = !P.front && !P.back; $('#sendBtn').disabled = !(P.front || P.back);
+  }
+  connect().then(() => { if (!busy) st('ok', 'Shop se jud gaye. Photo lo aur bhejo.'); }).catch(e => { if (busy) return; if (e && e.type === 'peer-unavailable') st('bad', 'Shop ka computer abhi online nahi hai. Photo le lo, shop wale PrintMitra ka QR wala tab kholenge tab bhej dena.'); else st('wait', 'Photo lo, bhejte waqt shop se judenge.'); });
+  $$('.capb').forEach(lb => {
+    const side = lb.dataset.side, input = lb.querySelector('input');
+    input.addEventListener('change', async () => {
+      const f = input.files[0]; input.value = ''; if (!f) return;
+      try {
+        const c = await blobToCanvas(f, 2400); P[side] = await canvasToBlob(c, 'image/jpeg', .9);
+        const v = lb.querySelector('.view'); v.innerHTML = ''; const img = new Image(); img.alt = side + ' photo'; img.src = c.toDataURL('image/jpeg', .6); v.append(img);
+        lb.classList.add('has'); v.classList.add('has');
+      } catch (e) { st('bad', 'Ye photo khul nahi rahi. Dobara lo.'); }
+      $('#sendBtn').disabled = !(P.front || P.back);
+    });
+  });
+  $('#sendBtn').addEventListener('click', async () => {
+    const sides = ['front', 'back'].filter(s => P[s]); if (!sides.length) return;
+    busy = true; $('#sendBtn').disabled = true; $('#sendFail').hidden = true; st('wait', 'Shop se jud rahe hain…'); prog(.05);
+    try {
+      const c = await connect();
+      for (let i = 0; i < sides.length; i++) {
+        const side = sides[i]; st('wait', (side === 'front' ? 'Front' : 'Back') + ' bhej rahe hain…');
+        const buf = await P[side].arrayBuffer();
+        const ack = new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), 45000); const h = d => { if (d && d.t === 'ack' && d.side === side) { clearTimeout(t); c.off('data', h); res(); } }; c.on('data', h); });
+        c.send({ t: 'photo', side, mime: 'image/jpeg', data: buf });
+        await ack; prog((i + 1) / sides.length);
+      }
+      st('ok', 'Bhej diya! Shop ki screen pe photo aa gayi hai.'); prog(null);
+      $('#sendAgain').hidden = false;
+    } catch (e) { fail(e); }
+    busy = false;
+  });
+  $('#sendAgain').addEventListener('click', () => {
+    P.front = P.back = null; $('#sendAgain').hidden = true; $('#sendBtn').disabled = true;
+    $$('.capb').forEach(lb => { lb.classList.remove('has'); const v = lb.querySelector('.view'); v.classList.remove('has'); v.innerHTML = `<span class="ph">${svgI('i-cam')}Photo lo</span>`; });
+    st('ok', 'Naye card ki photo lo aur bhejo.');
+  });
+  $('#shareFiles').addEventListener('click', async () => {
+    const files = ['front', 'back'].filter(s => P[s]).map(s => new File([P[s]], `card-${s}.jpg`, { type: 'image/jpeg' }));
+    try { if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    st('bad', 'Is phone pe seedha share nahi hota. Gallery se photo WhatsApp pe bhejo.');
+  });
+}
+
+/* ---------- boot ---------- */
+const m = location.hash.match(/^#send-([a-z0-9-]{6,40})$/);
+if (m) sendMode(m[1]);
+else { wireSlots(); wireSettings(); wireEditor(); wireShop(); renderSheet(); $('#printBtn').addEventListener('click', doPrint); $('#printBtn2').addEventListener('click', doPrint); $('#pdfBtn').addEventListener('click', makePdf); $('#pdfBtn2').addEventListener('click', makePdf); $('#pngBtn').addEventListener('click', makePng); }
+window.PM = { S, layout, detectCorners, orderQuad, warp, setPhoto, cardSize }; // handy for testing in the console
+}
+</script>
+</body>
+</html>
