@@ -201,5 +201,17 @@ window.PROJECTS = [
     description: 'Aadhaar, PAN or voter ID front and back on one A4 page at true card size. Add two photos and it crops and straightens the card. Customers can send photos to the shop PC by scanning a QR. Nothing is uploaded.',
     chips: ['ID Card Print', 'Phone to PC QR', 'No Signup'],
     date: 'Dec 2026'
+  },
+  {
+    title: 'Claude Skills Library by Nishtek – Claude skills for video editing',
+    name: 'Claude Skills Library',
+    url: 'https://nishtek.in/claude-skills/',
+    image: 'assets/projects/claude-skills.webp',
+    icon: 'clips',
+    color: '#3446ff',
+    categories: ['Creators', 'Education'],
+    description: 'Every Claude skill and trusted GitHub tool for video editing in one place. Sorted by level, with ready packs for reels, YouTube and captions, plus a plain install guide.',
+    chips: ['Claude Skills', 'Video Editing', 'Install Guide'],
+    date: 'Dec 2026'
   }
 ];

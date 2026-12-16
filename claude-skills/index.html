@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Skills Library for Video Editors | Nishtek</title>
+<meta name="description" content="Claude skills and trusted GitHub tools for video editing in one place: reels, YouTube, captions, motion graphics, documentary and explainer videos. Sorted by level, with ready packs and an install guide.">
+<link rel="canonical" href="https://nishtek.in/claude-skills/">
+<meta property="og:title" content="Claude Skills Library for Video Editors">
+<meta property="og:description" content="Claude skills and trusted GitHub tools for video editing, sorted by level, with ready packs and an install guide.">
+<meta property="og:url" content="https://nishtek.in/claude-skills/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F2F3F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233446FF'/%3E%3Crect x='7' y='8' width='5' height='16' rx='1.5' fill='%23fff'/%3E%3Crect x='14' y='11' width='5' height='13' rx='1.5' fill='%23fff' opacity='.8'/%3E%3Crect x='21' y='6' width='4' height='18' rx='1.5' fill='%23FF6A13'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('csl_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#library">Skip to the library</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Claude Skills Library, home">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-text">Claude Skills Library<small>by Nishtek</small></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#library">Library</a>
+    <a href="#levels" data-shelf>By level</a>
+    <a href="#packs">Packs</a>
+    <a href="#guide">Find by job</a>
+    <a href="#install">Install guide</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Every Claude skill a video editor needs, on one shelf.</h1>
+      <p class="lede">Skills you install into Claude, plus the GitHub tools they run on. Sorted by level, grouped into packs for reels, YouTube and captions, with a plain install guide.</p>
+      <form class="search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search: captions, b-roll, Remotion, zoom" autocomplete="off" aria-label="Search the library">
+        <kbd>/</kbd>
+      </form>
+      <p class="facts" id="facts"></p>
+    </div>
+
+    <div class="timeline" id="timeline" aria-label="A timeline of popular skills by type. Choose a clip to open it.">
+      <div class="tl-ruler" aria-hidden="true"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span></div>
+      <div class="tl-tracks" id="tlTracks"></div>
+      <div class="tl-playhead" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="block" id="library">
+    <span id="levels" class="anchor"></span>
+    <div class="block-head">
+      <h2>The library</h2>
+      <p id="count" aria-live="polite"></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" id="kindSeg" role="group" aria-label="Type">
+        <button type="button" data-v="all" aria-pressed="true">Everything</button>
+        <button type="button" data-v="s" aria-pressed="false">Claude skills</button>
+        <button type="button" data-v="t" aria-pressed="false">Tools and apps</button>
+        <button type="button" data-v="l" aria-pressed="false">Lists</button>
+      </div>
+      <div class="seg" id="levelSeg" role="group" aria-label="Level">
+        <button type="button" data-v="all" aria-pressed="true">Any level</button>
+        <button type="button" data-v="0" aria-pressed="false">Basic</button>
+        <button type="button" data-v="1" aria-pressed="false">Beginner</button>
+        <button type="button" data-v="2" aria-pressed="false">Intermediate</button>
+        <button type="button" data-v="3" aria-pressed="false">Advanced</button>
+      </div>
+      <div class="toolbar-right">
+        <label class="check"><input type="checkbox" id="k1"> <span>1,000+ stars only</span></label>
+        <label class="select"><span class="sr">Sort</span>
+          <select id="sort">
+            <option value="feat">Skills first</option>
+            <option value="stars">Most stars</option>
+            <option value="easy">Easiest first</option>
+            <option value="az">A to Z</option>
+          </select>
+        </label>
+        <div class="seg seg-icons" id="viewSeg" role="group" aria-label="View">
+          <button type="button" data-v="cards" aria-pressed="true" title="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Cards</span></button>
+          <button type="button" data-v="shelf" aria-pressed="false" title="Shelf by level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v14M10 7v11M14 5v13M18 9v9M3 20h18"/></svg><span>Shelf</span></button>
+          <button type="button" data-v="list" aria-pressed="false" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>List</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+
+    <div id="results"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>Nothing matches those filters</h3>
+      <p>Try a shorter search, or clear the filters to see the whole library.</p>
+      <button class="btn" type="button" id="resetBtn">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="block" id="packs">
+    <div class="block-head">
+      <h2>Packs</h2>
+      <p>Pick the kind of video you make. Each pack lists the skills in the order you would use them.</p>
+    </div>
+    <div class="packs" id="packGrid"></div>
+  </section>
+
+  <section class="block" id="guide">
+    <div class="block-head">
+      <h2>Find by job</h2>
+      <p>Not sure which skill does what? Start from the task.</p>
+    </div>
+    <div class="jobs" id="jobs"></div>
+  </section>
+
+  <section class="block" id="install">
+    <div class="block-head">
+      <h2>Install guide</h2>
+      <p>From nothing installed to your first edited clip.</p>
+    </div>
+    <div class="os" role="group" aria-label="Your computer">
+      <span>Commands for</span>
+      <div class="seg" id="osSeg">
+        <button type="button" data-v="mac" aria-pressed="true">Mac</button>
+        <button type="button" data-v="win" aria-pressed="false">Windows</button>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h3>Know what a skill is</h3>
+        <p>A skill is a folder with a file called <code>SKILL.md</code> inside it, often with a few scripts. The file tells Claude how to do one job well, such as cutting silences or building captions. Claude reads it when the job comes up, or when you type its slash command.</p>
+        <p>Almost every video skill here needs to touch files on your computer and run FFmpeg, so they are made for <strong>Claude Code</strong>: in the terminal, or in the Code tab of the Claude desktop app.</p>
+      </li>
+      <li>
+        <h3>Get Claude Code</h3>
+        <p>Install it from the official guide, then sign in with your Claude account. If you prefer not to use a terminal, the desktop app runs the same thing in a window.</p>
+        <p><a class="link" href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Code desktop app guide</a> <a class="link" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Official skills documentation</a></p>
+      </li>
+      <li>
+        <h3>Install the four basics</h3>
+        <p>Most skills expect these to be on your computer: FFmpeg for video, Node.js and Python to run scripts, and Git to download skills.</p>
+        <div class="cmd" data-os="mac"><pre><code>brew install ffmpeg node python git</code></pre><button type="button" class="copy">Copy</button></div>
+        <div class="cmd" data-os="win" hidden><pre><code>winget install Gyan.FFmpeg OpenJS.NodeJS.LTS Python.Python.3.12 Git.Git</code></pre><button type="button" class="copy">Copy</button></div>
+        <p class="hint" data-os="mac">No <code>brew</code> yet? Get Homebrew from brew.sh first.</p>
+        <p class="hint" data-os="win" hidden>Run this in PowerShell, then close and reopen the window so the new commands are found.</p>
+        <p>Easiest of all: open Claude Code and say <em>&ldquo;Check whether ffmpeg, node, python and git are installed, and install whatever is missing.&rdquo;</em></p>
+      </li>
+      <li>
+        <h3>Install a skill, one of three ways</h3>
+        <div class="ways">
+          <div class="way">
+            <h4>The npx skills command</h4>
+            <p>Works for most skill repositories on GitHub. Swap in the owner and repository name shown on any card here.</p>
+            <div class="cmd"><pre><code>npx skills add remotion-dev/skills</code></pre><button type="button" class="copy">Copy</button></div>
+          </div>
+          <div class="way">
+            <h4>A plugin marketplace</h4>
+            <p>Some skills ship as a plugin. Inside a Claude Code session, add the marketplace, then install from it.</p>
+            <div class="cmd"><pre><code>/plugin marketplace add heygen-com/hyperframes
+/plugin install hyperframes@hyperframes</code></pre><button type="button" class="copy">Copy</button></div>
+          </div>
+          <div class="way">
+            <h4>Copy the folder yourself</h4>
+            <p>Download the repository into your personal skills folder. Skills saved there work in every project.</p>
+            <div class="cmd" data-os="mac"><pre><code>git clone https://github.com/louisedesadeleer/cut-video.git ~/.claude/skills/cut-video</code></pre><button type="button" class="copy">Copy</button></div>
+            <div class="cmd" data-os="win" hidden><pre><code>git clone https://github.com/louisedesadeleer/cut-video.git "$env:USERPROFILE\.claude\skills\cut-video"</code></pre><button type="button" class="copy">Copy</button></div>
+          </div>
+        </div>
+        <p>Or skip the commands. Every item in this library has a <strong>Copy prompt for Claude</strong> button. Paste it into Claude Code and it reads the README, tells you what it will run, then installs it for you.</p>
+      </li>
+      <li>
+        <h3>Check it loaded</h3>
+        <p>Start a new Claude Code session and type <code>/skills</code>. Your new skill should be in the list. In the desktop app, type <code>/</code> in the message box to browse them.</p>
+      </li>
+      <li>
+        <h3>Use it on a real clip</h3>
+        <p>Open Claude Code in the folder that holds your footage and describe the result you want. You do not need to name the skill.</p>
+        <div class="cmd"><pre><code>Edit raw-take.mp4 into a 9:16 reel. Cut the silences and filler words,
+add word-by-word captions, and export it as reel-final.mp4.</code></pre><button type="button" class="copy">Copy</button></div>
+        <p>Keep the original file. Ask for a short test export first, then the full one.</p>
+      </li>
+    </ol>
+
+    <div class="notes">
+      <details>
+        <summary>Can I use these in the normal Claude app instead of Claude Code?</summary>
+        <p>You can upload a skill to the Claude app as a ZIP of its folder from your skills list, and code execution has to be switched on. That suits writing and planning skills. Video skills that need FFmpeg and your local footage work best in Claude Code on your own computer. <a class="link" href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">How skills work in the Claude app</a></p>
+      </details>
+      <details>
+        <summary>Is it safe to install a skill from GitHub?</summary>
+        <p>A skill can run commands on your computer, so treat it like any software. Prefer repositories with many stars and recent updates, open <code>SKILL.md</code> and skim what it does, and never paste API keys into a skill you have not read. Star counts show popularity, not a security check.</p>
+      </details>
+      <details>
+        <summary>A skill asks for an API key. Do I need to pay?</summary>
+        <p>Some skills call a paid service, for example ElevenLabs for transcription, or an OpusClip or ChatCut account. Each item here lists what it needs. If you want free and offline, start with ffmpeg-skill, Whisper and edge-tts.</p>
+      </details>
+      <details>
+        <summary>The command says &ldquo;not found&rdquo;</summary>
+        <p>Close the terminal and open it again after installing something. If it still fails, ask Claude Code: <em>&ldquo;ffmpeg is not found on my PATH, fix it.&rdquo;</em></p>
+      </details>
+      <details>
+        <summary>How do I update or remove a skill?</summary>
+        <p>To update, run the same install command again, or <code>git pull</code> inside its folder. To remove one you copied yourself, delete its folder from your personal skills folder. Plugins are managed with <code>/plugin</code>.</p>
+      </details>
+      <details>
+        <summary>Which three should a beginner install first?</summary>
+        <p>ffmpeg-skill for cutting and exporting, Remotion Agent Skills or HyperFrames for captions and titles, and video-use if you want Claude to assemble a first cut from raw takes.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Curated by <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Nishkam Bhatia</a>. More free tools at <a href="https://nishtek.in/">nishtek.in</a>.</p>
+  <p class="small">Star counts read from GitHub on <span id="checked"></span>. Descriptions come from each project&rsquo;s own page. This is an independent list, not affiliated with Anthropic or the projects named. Know a skill that belongs here? <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Send it on Instagram</a>.</p>
+</footer>
+
+<button class="stack-btn" id="stackBtn" type="button" hidden>My stack <b id="stackN">0</b></button>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <button class="icon-btn sheet-close" id="sheetClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
