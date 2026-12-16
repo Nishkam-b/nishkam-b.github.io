@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Skills Library for Video Editors | Nishtek</title>
 <meta name="description" content="Claude skills and trusted GitHub tools for video editing in one place: reels, YouTube, captions, motion graphics, documentary and explainer videos. Sorted by level, with ready packs and an install guide.">
 <link rel="canonical" href="https://nishtek.in/claude-skills/">
@@ -26,17 +26,35 @@
     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="brand-text">Claude Skills Library<small>by Nishtek</small></span>
   </a>
-  <nav class="nav" aria-label="Sections">
+  <nav class="nav" aria-label="Main">
     <a href="#library">Library</a>
     <a href="#levels" data-shelf>By level</a>
     <a href="#packs">Packs</a>
     <a href="#guide">Find by job</a>
     <a href="#install">Install guide</a>
+    <a href="faq/">FAQ</a>
   </nav>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
   </button>
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <div class="menu-in">
+    <p class="menu-h">Explore</p>
+    <a href="#library">Library<span>All skills and tools</span></a>
+    <a href="#levels" data-shelf>By level<span>Basic to advanced shelves</span></a>
+    <a href="#packs">Packs<span>Reels, YouTube, captions</span></a>
+    <a href="#guide">Find by job<span>Which skill does what</span></a>
+    <p class="menu-h">Help</p>
+    <a href="#install">Install guide<span>Step by step</span></a>
+    <a href="faq/">FAQ<span>Common questions</span></a>
+    <p class="menu-h">Legal</p>
+    <a href="privacy/">Privacy policy</a>
+    <a href="terms/">Terms and conditions</a>
+    <a class="menu-out" href="https://nishtek.in/">More free tools at nishtek.in</a>
+  </div>
+</nav>
 
 <main>
   <section class="hero">
@@ -66,21 +84,30 @@
     </div>
 
     <div class="toolbar">
-      <div class="seg" id="kindSeg" role="group" aria-label="Type">
+      <div class="lib-row">
+        <label class="lib-search"><span class="sr">Search the library</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q2" type="search" placeholder="Search skills and tools" autocomplete="off">
+        </label>
+        <button type="button" class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filters<b id="filterN" hidden>0</b></button>
+      </div>
+      <div class="filters" id="filters">
+        <p class="f-label">Type</p>
+        <div class="seg" id="kindSeg" role="group" aria-label="Type">
         <button type="button" data-v="all" aria-pressed="true">Everything</button>
         <button type="button" data-v="s" aria-pressed="false">Claude skills</button>
         <button type="button" data-v="t" aria-pressed="false">Tools and apps</button>
         <button type="button" data-v="l" aria-pressed="false">Lists</button>
       </div>
-      <div class="seg" id="levelSeg" role="group" aria-label="Level">
+        <p class="f-label">Level</p>
+        <div class="seg" id="levelSeg" role="group" aria-label="Level">
         <button type="button" data-v="all" aria-pressed="true">Any level</button>
         <button type="button" data-v="0" aria-pressed="false">Basic</button>
         <button type="button" data-v="1" aria-pressed="false">Beginner</button>
         <button type="button" data-v="2" aria-pressed="false">Intermediate</button>
         <button type="button" data-v="3" aria-pressed="false">Advanced</button>
       </div>
-      <div class="toolbar-right">
-        <label class="check"><input type="checkbox" id="k1"> <span>1,000+ stars only</span></label>
+        <div class="f-row"><label class="check"><input type="checkbox" id="k1"> <span>1,000+ stars only</span></label>
         <label class="select"><span class="sr">Sort</span>
           <select id="sort">
             <option value="feat">Skills first</option>
@@ -88,13 +115,13 @@
             <option value="easy">Easiest first</option>
             <option value="az">A to Z</option>
           </select>
-        </label>
-        <div class="seg seg-icons" id="viewSeg" role="group" aria-label="View">
+        </label></div>
+      </div>
+      <div class="seg seg-icons" id="viewSeg" role="group" aria-label="View">
           <button type="button" data-v="cards" aria-pressed="true" title="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Cards</span></button>
           <button type="button" data-v="shelf" aria-pressed="false" title="Shelf by level"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v14M10 7v11M14 5v13M18 9v9M3 20h18"/></svg><span>Shelf</span></button>
           <button type="button" data-v="list" aria-pressed="false" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>List</span></button>
         </div>
-      </div>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Category"></div>
 
@@ -191,6 +218,7 @@ add word-by-word captions, and export it as reel-final.mp4.</code></pre><button 
       </li>
     </ol>
 
+    <p class="more-faq"><a class="link" href="faq/">See all frequently asked questions</a></p>
     <div class="notes">
       <details>
         <summary>Can I use these in the normal Claude app instead of Claude Code?</summary>
@@ -221,8 +249,26 @@ add word-by-word captions, and export it as reel-final.mp4.</code></pre><button 
 </main>
 
 <footer class="foot">
-  <p>Curated by <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Nishkam Bhatia</a>. More free tools at <a href="https://nishtek.in/">nishtek.in</a>.</p>
-  <p class="small">Star counts read from GitHub on <span id="checked"></span>. Descriptions come from each project&rsquo;s own page. This is an independent list, not affiliated with Anthropic or the projects named. Know a skill that belongs here? <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Send it on Instagram</a>.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text">Claude Skills Library<small>by Nishtek</small></span></a>
+      <p>Claude skills and trusted GitHub tools for video editing, in one place. Free, no sign-up.</p>
+      <a class="ig" href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Curated by @nishkambhatia</a>
+    </div>
+    <div><h4>Explore</h4><ul>
+      <li><a href="#library">Library</a></li><li><a href="#levels" data-shelf>By level</a></li>
+      <li><a href="#packs">Packs</a></li><li><a href="#guide">Find by job</a></li></ul></div>
+    <div><h4>Help</h4><ul>
+      <li><a href="#install">Install guide</a></li><li><a href="faq/">FAQ</a></li>
+      <li><a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Suggest a skill</a></li></ul></div>
+    <div><h4>Legal</h4><ul>
+      <li><a href="privacy/">Privacy policy</a></li><li><a href="terms/">Terms and conditions</a></li>
+      <li><a href="https://nishtek.in/">More Nishtek tools</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; <span id="year">2026</span> Claude Skills Library by Nishtek</span>
+    <span>Star counts read from GitHub on 16 Dec 2026. An independent list, not affiliated with Anthropic or the projects named.</span>
+  </div>
 </footer>
 
 <button class="stack-btn" id="stackBtn" type="button" hidden>My stack <b id="stackN">0</b></button>
@@ -235,6 +281,7 @@ add word-by-word captions, and export it as reel-final.mp4.</code></pre><button 
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="site.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

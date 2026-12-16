@@ -116,6 +116,8 @@
 
   function paint() {
     renderChips();
+    const nf = (state.kind !== 'all') + (state.level !== 'all') + state.k1;
+    $('filterN').hidden = !nf; $('filterN').textContent = nf;
     const list = sorted(items.filter((x) => match(x)));
     const el = $('results');
     $('empty').hidden = list.length > 0;
@@ -175,14 +177,21 @@
   $('k1').addEventListener('change', (e) => { state.k1 = e.target.checked; state.shown = PAGE; render(); });
   $('sort').addEventListener('change', (e) => { state.sort = e.target.value; render(); });
   let qT;
-  $('q').addEventListener('input', (e) => {
+  const onSearch = (e) => {
+    const other = e.target.id === 'q' ? $('q2') : $('q'); other.value = e.target.value;
     clearTimeout(qT);
     qT = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; paint(); }, 110);
+  };
+  $('q').addEventListener('input', onSearch); $('q2').addEventListener('input', onSearch);
+  $('filterBtn').addEventListener('click', () => {
+    const open = !$('filters').classList.contains('open');
+    $('filters').classList.toggle('open', open); $('filterBtn').setAttribute('aria-expanded', String(open));
+    if (open) allSegs();
   });
   $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('library').scrollIntoView(); });
   function reset() {
     Object.assign(state, { q: '', kind: 'all', level: 'all', cat: 'all', k1: false, shown: PAGE });
-    $('q').value = ''; $('k1').checked = false; setSeg($('kindSeg'), 'all'); setSeg($('levelSeg'), 'all'); render();
+    $('q').value = ''; $('q2').value = ''; $('k1').checked = false; setSeg($('kindSeg'), 'all'); setSeg($('levelSeg'), 'all'); render();
   }
   $('resetBtn').addEventListener('click', reset);
   document.addEventListener('keydown', (e) => {
@@ -324,9 +333,9 @@
   </div></details>`).join('');
 
   /* ---------- Nav, theme, facts ---------- */
-  document.querySelector('[data-shelf]').addEventListener('click', () => {
+  document.querySelectorAll('[data-shelf]').forEach((a) => a.addEventListener('click', () => {
     state.view = 'shelf'; setSeg($('viewSeg'), 'shelf'); render();
-  });
+  }));
   const links = [...document.querySelectorAll('.nav a')];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((en) => {
@@ -335,17 +344,8 @@
     }), { rootMargin: '-45% 0px -50% 0px' });
     ['library', 'packs', 'guide', 'install'].forEach((id) => io.observe($(id)));
   }
-  $('themeBtn').addEventListener('click', () => {
-    const root = document.documentElement;
-    const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    root.dataset.theme = cur === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('csl_theme', root.dataset.theme); } catch (e) {}
-  });
-  if (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
-
   const nSkill = items.filter((x) => x.k === 's').length, nTool = items.filter((x) => x.k === 't').length, n1k = items.filter((x) => x.s >= 1000).length;
   $('facts').innerHTML = `<b>${nSkill}</b> Claude skills, <b>${nTool}</b> tools and apps, <b>${PACKS.length}</b> packs. <b>${n1k}</b> have 1,000 or more GitHub stars.`;
-  $('checked').textContent = checked;
 
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
