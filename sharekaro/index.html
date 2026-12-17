@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ShareKaro · Free file sharing between phone and laptop | Nishtek</title>
+<meta name="description" content="Send files between your phone and laptop by scanning a QR code, or share a private link. Free, no app, no sign-up. Files go directly from device to device, encrypted.">
+<link rel="canonical" href="https://nishtek.in/sharekaro/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nishtek.in/sharekaro/">
+<meta property="og:title" content="ShareKaro · Share files instantly"><meta property="og:description" content="Phone to laptop by QR code, or a private link. Free, no app, files never stored on a server.">
+<meta name="theme-color" content="#f6f8f6">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M5 27c2-5 2.5-12 3-17 .3-3 3-3.5 4.5-1.2L25 24c1.6 2.3 4.2 1.6 4.5-1.4.5-5 .5-11 3.5-16.6' fill='none' stroke='%2316a34a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ShareKaro","url":"https://nishtek.in/sharekaro/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free peer-to-peer file sharing between phone and laptop by QR code or private link.","creator":{"@type":"Person","name":"Nishkam Bhatia","url":"https://www.instagram.com/nishkambhatia/"}}</script>
+<script defer src="app.js"></script>
+</head><body>
+<main class="page">
+
+<!-- HOME -->
+<section class="view surface hero-bg" id="v-home">
+  <header class="nav">
+    <a class="brand" href="./"><span data-logo></span>ShareKaro</a>
+    <nav class="nav-links"><a href="#nearby">Nearby Share</a><a href="#link">Share via Link</a><a class="pill" href="https://nishtek.in/">More tools</a></nav>
+  </header>
+  <div class="hero">
+    <h1>Share files instantly</h1>
+    <p>Send between your phone and laptop by scanning a QR code, or share a private link with anyone.</p>
+  </div>
+  <div class="choices">
+    <a class="choice primary" href="#nearby" id="go-nearby">
+      <span class="round-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg></span>
+      <span><h2>Nearby Share</h2><p>Scan a QR code and send<br>between your devices</p></span>
+      <span class="go" aria-hidden="true">→</span></a>
+    <a class="choice" href="#link" id="go-link">
+      <span class="round-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+      <span><h2>Share via Link</h2><p>Send a private download<br>link to anyone</p></span>
+      <span class="go" aria-hidden="true">→</span></a>
+  </div>
+  <div class="badges">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Encrypted, device to device</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>No app, no sign-up</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Files never stored on a server</span>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1. Open on your laptop</b>Go to nishtek.in/sharekaro and tap Nearby Share. A QR code appears.</div>
+    <div class="step"><b>2. Scan with your phone</b>Point the phone camera at the code. The two devices connect directly.</div>
+    <div class="step"><b>3. Send either way</b>Pick photos, videos or documents on either device. Keep both pages open until it finishes.</div>
+  </div>
+</section>
+
+<!-- NEARBY (host shows QR; joining phone lands here too) -->
+<section class="view surface" id="v-nearby">
+  <div class="topbar"><a class="back" href="./" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    <div><h1>Nearby Share</h1><p id="nearby-sub">Scan with your phone to connect and transfer files.</p></div></div>
+  <div class="body">
+    <div class="grid-2" id="pair-box">
+      <div class="qr-wrap" id="qr-col">
+        <div class="qr" role="img" aria-label="QR code to connect your phone"><div id="qr-code"></div><div class="qr-logo" data-logo></div></div>
+        <div class="qr-meta">Each code works once. <button class="btn ghost mini" id="copy-join">Copy link instead</button></div>
+      </div>
+      <div class="divider-left" id="status-col">
+        <div class="status wait" id="n-status"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span id="n-status-text">Starting…</span></div>
+        <p class="muted lh" id="n-help">Keep this page open. Open the camera on your phone, scan the code and tap the link.</p>
+        <div class="device"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <div><b id="me-name">This device</b><small>This device</small></div></div>
+        <div class="section-title">Connected devices</div>
+        <div id="peers"><p class="muted small">No devices connected yet.</p></div>
+      </div>
+    </div>
+    <div id="session" class="hidden">
+      <div class="grid-2 mt">
+        <div>
+          <div class="section-title">Send files</div>
+          <label class="drop" id="n-drop"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 12v9m-3.5-5.5L12 12l3.5 3.5"/></svg><b>Drag and drop files here</b><div class="or">or</div><span class="btn">Choose Files</span>
+            <input type="file" id="n-pick" multiple class="hidden"></label>
+        </div>
+        <div>
+          <div class="section-title">Transfers</div>
+          <div id="n-transfers"><p class="muted small" id="n-empty">Files you send or receive appear here.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Files travel directly between the two browsers over an encrypted WebRTC connection. On the same Wi-Fi they stay on your network. Nothing is uploaded to or stored on a server.</p>
+  </div>
+</section>
+
+<!-- SHARE VIA LINK (sender) -->
+<section class="view surface" id="v-link">
+  <div class="topbar"><a class="back" href="./" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a><div><h1>Share via Link</h1></div></div>
+  <div class="body">
+    <div id="link-setup">
+      <div class="grid-2">
+        <div>
+          <label class="drop" id="l-drop"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 12v9m-3.5-5.5L12 12l3.5 3.5"/></svg><b>Drag and drop files here</b><div class="or">or</div><span class="btn">Choose Files</span>
+            <input type="file" id="l-pick" multiple class="hidden"></label>
+          <div id="l-selected"></div>
+        </div>
+        <form class="opts" id="l-opts" onsubmit="return false">
+          <h3>Sharing options</h3>
+          <div class="opt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><label class="l" for="l-pw-on">Password</label><label class="switch"><input type="checkbox" id="l-pw-on"><span></span></label></div>
+          <div class="pw hidden" id="l-pw-row"><input type="password" id="l-pw" autocomplete="new-password" placeholder="At least 4 characters" maxlength="128">
+            <button type="button" class="icon-btn" id="l-pw-eye" aria-label="Show password">👁</button></div>
+          <div class="opt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg><label class="l" for="l-limit">Download limit</label>
+            <select id="l-limit"><option value="1">1 person</option><option value="5">5 people</option><option value="10" selected>10 people</option><option value="0">Unlimited</option></select></div>
+          <div class="opt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            <label class="l">End-to-end encrypted<span class="sub">Always on. Files go straight from this browser to the recipient's.</span></label></div>
+          <div class="opt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <label class="l">Link works while this tab is open<span class="sub">Nothing is stored online. Close the tab and the link stops working.</span></label></div>
+        </form>
+      </div>
+      <div class="grid-2 mt"><div><button class="btn block" id="l-go" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Generate Share Link</button></div></div>
+    </div>
+    <div id="link-live" class="hidden">
+      <div class="grid-2">
+        <div>
+          <div class="status" id="l-status"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg><span id="l-status-text">Link is live</span></div>
+          <div class="copy mt"><input type="text" id="l-url" readonly aria-label="Share link"><button class="btn" id="l-copy">Copy</button></div>
+          <div class="link-actions"><button class="btn ghost mini" id="l-share">Share…</button><button class="btn ghost mini" id="l-stop">Stop sharing</button></div>
+          <p class="note"><b>Keep this tab open</b> until everyone has downloaded. If you set a password, send it separately from the link.</p>
+          <div id="l-files"></div>
+        </div>
+        <div class="qr-wrap"><div class="qr small" role="img" aria-label="QR code of the share link"><div id="l-qr"></div><div class="qr-logo" data-logo></div></div>
+          <div class="qr-meta" id="l-count">0 downloads</div></div>
+      </div>
+      <div class="section-title">Activity</div>
+      <div id="l-transfers"><p class="muted small">Downloads appear here.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEIVE A LINK -->
+<section class="view surface hero-bg center-card" id="v-get">
+  <a class="brand center" href="./"><span data-logo></span>ShareKaro</a>
+  <div class="big-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg></div>
+  <h2 id="g-title">Connecting…</h2>
+  <div class="size" id="g-size">Reaching the sender's device</div>
+  <div id="g-error" class="status error hidden"></div>
+  <form id="g-pw-form" class="hidden" onsubmit="return false"><input type="password" id="g-pw" placeholder="Password" class="full" aria-label="Password"></form>
+  <div id="g-files"></div>
+  <div id="g-transfers"></div>
+  <p class="small muted mt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Encrypted, straight from the sender's device</p>
+</section>
+
+<p class="foot">ShareKaro by <a href="https://nishtek.in/">Nishtek</a> · Free · No sign-up · No tracking</p>
+</main>
+<div id="toasts" role="status" aria-live="polite"></div>
+</body></html>
