@@ -12,14 +12,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Meta Muse Video 2: Make a Bollywood Action Movie Starring You (Free Prompt) | Nishtek</title>
-  <meta name="description" content="How I made a 60-second Bollywood action movie with my own face using Meta Muse Video 2 on WhatsApp. How to get Muse in India, setup steps and the exact copy-paste prompt." />
+  <meta name="description" content="How I made a 60-second Bollywood action movie from 7 selfies using Meta Muse Video 2 on WhatsApp. How to get Muse in India, setup steps and the exact copy-paste prompt." />
   <meta name="keywords" content="Meta Muse Video 2, Muse AI India, Muse WhatsApp, AI video prompt, Bollywood AI video, AI action movie prompt, Hindi AI video, Meta Muse how to use" />
   <meta name="author" content="Nishkam Bhatia" />
   <link rel="canonical" href="https://nishtek.in/blog/meta-muse-video-2/" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://nishtek.in/blog/meta-muse-video-2/" />
   <meta property="og:title" content="Make a Bollywood Action Movie Starring You with Meta Muse Video 2" />
-  <meta property="og:description" content="5 selfies + 1 prompt on WhatsApp = a 60-second movie scene. Free copy-paste prompt inside." />
+  <meta property="og:description" content="7 selfies + 1 prompt on WhatsApp = a 60-second movie scene. Free copy-paste prompt inside." />
   <meta property="og:image" content="https://nishtek.in/blog/meta-muse-video-2/img/cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,7 +28,7 @@
   <meta property="article:author" content="Nishkam Bhatia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Make a Bollywood Action Movie Starring You with Meta Muse Video 2" />
-  <meta name="twitter:description" content="5 selfies + 1 prompt on WhatsApp = a 60-second movie scene." />
+  <meta name="twitter:description" content="7 selfies + 1 prompt on WhatsApp = a 60-second movie scene." />
   <meta name="twitter:image" content="https://nishtek.in/blog/meta-muse-video-2/img/cover.png" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316181d'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'>NB</text></svg>" />
@@ -47,6 +47,13 @@
     .copy-btn.done { background: var(--accent); color: var(--accent-ink); }
     .prompt-box pre { margin: 0; padding: 18px; max-height: 460px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
     .steps .checklist { margin-top: .6em; }
+    .selfies { margin: 1.2em 0 0; }
+    .selfie-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .selfie-grid figure { margin: 0; }
+    .selfie-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+    .selfie-grid figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.3; }
+    .selfies > figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+    @media (max-width: 600px) { .selfie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
   <script type="application/ld+json">
 {
@@ -55,7 +62,7 @@
     {
       "@type": "BlogPosting",
       "headline": "How I Made a 60-Second Bollywood Action Movie Starring Me with Meta Muse Video 2",
-      "description": "How I made a 60-second Bollywood action movie with my own face using Meta Muse Video 2 on WhatsApp. How to get Muse in India, setup steps and the exact copy-paste prompt.",
+      "description": "How I made a 60-second Bollywood action movie from 7 selfies using Meta Muse Video 2 on WhatsApp. How to get Muse in India, setup steps and the exact copy-paste prompt.",
       "image": "https://nishtek.in/blog/meta-muse-video-2/img/cover.png",
       "datePublished": "2026-12-18",
       "dateModified": "2026-12-18",
@@ -165,7 +172,7 @@
       <header>
         <span class="tag">AI Video</span>
         <h1>How I Made a 60-Second Bollywood Action Movie Starring Me with Meta Muse Video 2</h1>
-        <p class="dek">I sent 5 selfies and one prompt to Muse on WhatsApp. About 10 minutes later I had a full one-minute fight scene, with camera angles, rain, Hindi dialogue and my own face in every shot. Here's the exact prompt and how you can make yours.</p>
+        <p class="dek">I sent 7 selfies and one prompt to Muse on WhatsApp. About 10 minutes later I had a full one-minute fight scene, with camera angles, rain, Hindi dialogue and my own face in every shot. Here's the exact prompt and how you can make yours.</p>
         <div class="byline">
           <img src="/assets/portrait-light.webp" alt="Nishkam Bhatia" width="40" height="40" />
           <div><b>Nishkam Bhatia</b><time datetime="2026-12-18">18 Dec 2026</time> · 10 min read</div>
@@ -181,7 +188,7 @@
           <p class="box-title">Quick answer</p>
           <ol>
             <li>Set up <strong>Muse</strong> on WhatsApp (works on Android and iPhone in India) or download the Muse app on iPhone.</li>
-            <li>Send <strong>4–5 clear photos of your face</strong> from the front, left and right.</li>
+            <li>Send <strong>5–7 clear photos of your face</strong> from the front, sides and a few angles (I sent 7, <a href="#my-selfies">see them here</a>).</li>
             <li>Paste the <a href="#prompt">master prompt below</a> in the same message.</li>
             <li>Wait around 10 minutes. Muse plans the scenes, makes the clips and joins them into one video.</li>
           </ol>
@@ -189,8 +196,15 @@
 
         <h2 id="what-happened">What happened when I tried it</h2>
         <p>I've been testing Meta's Muse models since the early days, so the moment Muse landed in India I wanted to push it with something properly hard: a full <strong>Bollywood action scene</strong> with me as the hero.</p>
-        <p>I uploaded 4–5 pictures of my face from all sides on WhatsApp, pasted one long prompt and hit send. That's it. No editing app, no stitching clips, no second try.</p>
+        <p>I uploaded 7 pictures of my face from all sides on WhatsApp, pasted one long prompt and hit send. That's it. No editing app, no stitching clips, no second try.</p>
         <p>Around <strong>10 minutes</strong> later Muse sent back a <strong>full one-minute video</strong>: rain-soaked Mumbai street, five gangsters, slow-motion punches, low-angle hero shots, Hindi dialogue in sync with the lips, and the same face (mine) from the first shot to the last. Honestly, it looked like a clip straight out of a movie trailer. And I didn't change a single thing.</p>
+
+        <figure class="vid" id="result">
+          <video controls playsinline preload="metadata" poster="media/poster.jpg" width="1280" height="548" style="width:100%;height:auto;border-radius:var(--radius);background:#000;display:block">
+            <source src="media/muse-video-2-bollywood-action.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The final result, exactly as Muse sent it: 60 seconds, made in one go from 7 selfies and the prompt below. Turn the sound on.</figcaption>
+        </figure>
         <p>Below is everything: what Muse Video 2 is, how to get it in India, the exact prompt I used and how to change it for your own movie.</p>
 
         <h2 id="what-is-muse">What is Meta Muse and Muse Video 2?</h2>
@@ -261,7 +275,7 @@
 
         <ol class="steps">
           <li>
-            <h3>Take 4–5 good photos of your face</h3>
+            <h3>Take 5–7 good photos of your face</h3>
             <p>This is the most important step for a consistent face. Take:</p>
             <ul class="checklist">
               <li>1 straight front photo</li>
@@ -269,6 +283,18 @@
               <li>1–2 at a slight angle (three-quarter view)</li>
             </ul>
             <p>Use daylight or soft light, no sunglasses or caps, and keep your beard and hair the way you want them in the film. Blurry or filtered selfies give a weaker face match.</p>
+            <figure class="selfies" id="my-selfies">
+              <div class="selfie-grid">
+                <figure><img src="media/selfie-front.jpg" alt="Front-facing selfie of Nishkam with glasses, beard and moustache" width="600" height="800" loading="lazy" /><figcaption>Front</figcaption></figure>
+                <figure><img src="media/selfie-hood.jpg" alt="Front selfie with hoodie hood up" width="600" height="800" loading="lazy" /><figcaption>Front, hood up</figcaption></figure>
+                <figure><img src="media/selfie-left.jpg" alt="Side profile facing left" width="600" height="800" loading="lazy" /><figcaption>Left profile</figcaption></figure>
+                <figure><img src="media/selfie-right.jpg" alt="Side profile facing right" width="600" height="800" loading="lazy" /><figcaption>Right profile</figcaption></figure>
+                <figure><img src="media/selfie-side-low.jpg" alt="Side profile from a slightly low angle" width="600" height="800" loading="lazy" /><figcaption>Side, low angle</figcaption></figure>
+                <figure><img src="media/selfie-low.jpg" alt="Selfie from below, looking up" width="600" height="800" loading="lazy" /><figcaption>From below</figcaption></figure>
+                <figure><img src="media/selfie-top.jpg" alt="Selfie from above showing the hairstyle" width="600" height="800" loading="lazy" /><figcaption>From above</figcaption></figure>
+              </div>
+              <figcaption>The 7 photos I sent to Muse. Plain phone selfies at home, no studio, no filters. Different angles matter more than perfect lighting.</figcaption>
+            </figure>
           </li>
           <li>
             <h3>Copy the master prompt</h3>
@@ -551,7 +577,7 @@ The final result should look like an actual scene from a big-budget Bollywood ac
           </details>
           <details>
             <summary>Will my face look the same in every shot?</summary>
-            <p>It stayed consistent for me. Send 4–5 clear photos from different angles and keep the identity-lock section of the prompt.</p>
+            <p>It stayed consistent for me. Send 5–7 clear photos from different angles and keep the identity-lock section of the prompt.</p>
           </details>
           <details>
             <summary>Can it do Hindi dialogue?</summary>
@@ -564,7 +590,7 @@ The final result should look like an actual scene from a big-budget Bollywood ac
         </div>
 
         <h2 id="final">Final word</h2>
-        <p>A year ago, a scene like this needed a crew, a location, a stunt team and days of editing. Today it's five selfies and one WhatsApp message. Copy the prompt, make your own movie and tag me, I'd love to see what you make.</p>
+        <p>A year ago, a scene like this needed a crew, a location, a stunt team and days of editing. Today it's a few selfies and one WhatsApp message. Copy the prompt, make your own movie and tag me, I'd love to see what you make.</p>
         <p>Follow me on <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener">YouTube</a> for more simple AI guides like this. <em>Picture abhi baaki hai.</em></p>
 
         <div class="cta-card">

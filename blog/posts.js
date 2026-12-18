@@ -3,7 +3,7 @@ window.NISHTEK_POSTS = [
   {
     slug: 'meta-muse-video-2',
     title: 'How I Made a 60-Second Bollywood Action Movie Starring Me with Meta Muse Video 2',
-    excerpt: '5 selfies and one prompt on WhatsApp gave me a full one-minute fight scene with my own face and Hindi dialogue. How to get Muse in India, setup steps and the exact copy-paste prompt.',
+    excerpt: '7 selfies and one prompt on WhatsApp gave me a full one-minute fight scene with my own face and Hindi dialogue. How to get Muse in India, setup steps and the exact copy-paste prompt.',
     category: 'AI Video',
     date: '2026-12-18',
     readTime: '10 min read',
