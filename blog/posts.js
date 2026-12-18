@@ -1,6 +1,15 @@
 /* Blog post list. To add a post: create /blog/<slug>/index.html and add an entry at the TOP of this list. */
 window.NISHTEK_POSTS = [
   {
+    slug: 'meta-muse-video-2',
+    title: 'How I Made a 60-Second Bollywood Action Movie Starring Me with Meta Muse Video 2',
+    excerpt: '5 selfies and one prompt on WhatsApp gave me a full one-minute fight scene with my own face and Hindi dialogue. How to get Muse in India, setup steps and the exact copy-paste prompt.',
+    category: 'AI Video',
+    date: '2026-12-18',
+    readTime: '10 min read',
+    image: '/blog/meta-muse-video-2/img/cover.png'
+  },
+  {
     slug: 'how-to-make-ai-recommend-your-business',
     title: 'How to Make ChatGPT & AI Recommend Your Business (Semrush AI Visibility Guide)',
     excerpt: 'Customers now ask ChatGPT and Gemini "which shop should I buy from?". Here is a simple playbook to check if AI mentions your business, understand the numbers and get recommended.',

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter Tight, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0f1a"/><stop offset="1" stop-color="#1b1030"/></linearGradient>
+    <radialGradient id="neon" cx="0.82" cy="0.35" r="0.5"><stop offset="0" stop-color="#ff2e88" stop-opacity=".55"/><stop offset="1" stop-color="#ff2e88" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neon2" cx="0.6" cy="0.9" r="0.45"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <pattern id="rain" width="40" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><line x1="10" y1="0" x2="10" y2="22" stroke="#9fb4ff" stroke-opacity=".28" stroke-width="2"/><line x1="30" y1="30" x2="30" y2="46" stroke="#9fb4ff" stroke-opacity=".18" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect width="1200" height="630" fill="url(#neon)"/>
+  <rect width="1200" height="630" fill="url(#neon2)"/>
+  <!-- skyline / shops -->
+  <g fill="#070810">
+    <rect x="640" y="210" width="120" height="300"/><rect x="770" y="160" width="150" height="350"/><rect x="930" y="230" width="110" height="280"/><rect x="1050" y="180" width="150" height="330"/>
+  </g>
+  <rect x="790" y="200" width="110" height="34" rx="6" fill="none" stroke="#ff2e88" stroke-width="4"/>
+  <text x="845" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="#ff7ab8" letter-spacing="2">CHAI</text>
+  <rect x="1070" y="220" width="110" height="34" rx="6" fill="none" stroke="#22d3ee" stroke-width="4"/>
+  <text x="1125" y="244" text-anchor="middle" font-size="18" font-weight="800" fill="#7deaf7" letter-spacing="2">HOTEL</text>
+  <!-- wet road -->
+  <rect x="600" y="510" width="600" height="120" fill="#0a0b14"/>
+  <rect x="820" y="520" width="40" height="110" fill="#ff2e88" opacity=".18"/><rect x="1110" y="520" width="40" height="110" fill="#22d3ee" opacity=".16"/>
+  <!-- hero silhouette -->
+  <g fill="#000">
+    <circle cx="905" cy="318" r="30"/>
+    <path d="M862 352 q43 -14 86 0 l14 120 h-22 l-6 -60 l-6 96 h-24 l-6 -70 l-6 70 h-24 l-6 -96 l-6 60 h-22 z"/>
+    <rect x="874" y="488" width="22" height="34"/><rect x="914" y="488" width="22" height="34"/>
+  </g>
+  <rect x="600" y="0" width="600" height="630" fill="url(#rain)"/>
+  <!-- film strip edge -->
+  <g fill="#000"><rect x="0" y="0" width="1200" height="34"/><rect x="0" y="596" width="1200" height="34"/></g>
+  <g fill="#2a2a35"><rect x="20" y="9" width="26" height="16" rx="3"/><rect x="70" y="9" width="26" height="16" rx="3"/><rect x="120" y="9" width="26" height="16" rx="3"/><rect x="170" y="9" width="26" height="16" rx="3"/><rect x="220" y="9" width="26" height="16" rx="3"/><rect x="270" y="9" width="26" height="16" rx="3"/><rect x="320" y="9" width="26" height="16" rx="3"/><rect x="370" y="9" width="26" height="16" rx="3"/><rect x="420" y="9" width="26" height="16" rx="3"/><rect x="470" y="9" width="26" height="16" rx="3"/><rect x="520" y="9" width="26" height="16" rx="3"/><rect x="20" y="605" width="26" height="16" rx="3"/><rect x="70" y="605" width="26" height="16" rx="3"/><rect x="120" y="605" width="26" height="16" rx="3"/><rect x="170" y="605" width="26" height="16" rx="3"/><rect x="220" y="605" width="26" height="16" rx="3"/><rect x="270" y="605" width="26" height="16" rx="3"/><rect x="320" y="605" width="26" height="16" rx="3"/><rect x="370" y="605" width="26" height="16" rx="3"/><rect x="420" y="605" width="26" height="16" rx="3"/><rect x="470" y="605" width="26" height="16" rx="3"/><rect x="520" y="605" width="26" height="16" rx="3"/></g>
+  <!-- headline -->
+  <g transform="translate(64 0)">
+    <rect x="0" y="92" width="290" height="40" rx="20" fill="#c9f26b"/>
+    <text x="145" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#111" letter-spacing="2">MUSE VIDEO 2 GUIDE</text>
+    <text x="0" y="210" font-size="62" font-weight="800" fill="#ffffff" letter-spacing="-2">Make a Bollywood</text>
+    <text x="0" y="280" font-size="62" font-weight="800" fill="#ffffff" letter-spacing="-2">action movie</text>
+    <rect x="8" y="306" width="470" height="80" rx="10" fill="#000"/>
+    <rect x="0" y="298" width="470" height="80" rx="10" fill="#ff2e88"/>
+    <text x="22" y="358" font-size="56" font-weight="800" fill="#ffffff" letter-spacing="-2">starring YOU</text>
+    <text x="0" y="440" font-size="25" fill="#c7c9d6">5 selfies + 1 prompt + WhatsApp</text>
+    <text x="0" y="476" font-size="25" fill="#c7c9d6">= 60-second movie scene</text>
+    <text x="0" y="548" font-size="20" fill="#8b8fa3">nishtek.in/blog · Free prompt inside</text>
+  </g>
+</svg>
