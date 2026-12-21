@@ -1,6 +1,15 @@
 /* Blog post list. To add a post: create /blog/<slug>/index.html and add an entry at the TOP of this list. */
 window.NISHTEK_POSTS = [
   {
+    slug: 'viral-new-year-reel',
+    title: 'How to Make the Viral "New Year Blast" Reel on WhatsApp with Kinetik',
+    excerpt: 'One selfie + one prompt on WhatsApp: you walk with a sparkler, 2026 explodes behind you and golden 2027 rises. Kinetik setup steps and the exact copy-paste prompt.',
+    category: 'AI Video',
+    date: '2026-12-21',
+    readTime: '8 min read',
+    image: '/blog/viral-new-year-reel/img/cover.jpg'
+  },
+  {
     slug: 'muse-auto-dm-guide',
     title: 'How to Set Up Free Auto DM Replies on Instagram with Muse',
     excerpt: 'Comment "GUIDE" → Muse DMs your link and replies on the comment. The exact setup I use on my reels, copy-paste prompts, the typo trick and an honest Muse vs ManyChat comparison.',
