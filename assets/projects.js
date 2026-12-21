@@ -2,7 +2,7 @@
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
 //   name        short name on the card
-//   icon        one of: pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, split, spark (the little app icon)
+//   icon        one of: audio, pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, split, spark (the little app icon)
 //   color       app icon colour
 //   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
 //   chips       2-3 short tags shown on the card
@@ -212,6 +212,18 @@ window.PROJECTS = [
     categories: ['Creators', 'Education'],
     description: 'Every Claude skill and trusted GitHub tool for video editing in one place. Sorted by level, with ready packs for reels, YouTube and captions, plus a plain install guide.',
     chips: ['Claude Skills', 'Video Editing', 'Install Guide'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'Nishtek Audio Studio – Free open-source AI voice enhancer',
+    name: 'Audio Studio',
+    url: 'https://nishtek.in/audio-studio/',
+    image: 'assets/projects/audio-studio.webp',
+    icon: 'audio',
+    color: '#2563eb',
+    categories: ['Creators', 'Utilities'],
+    description: 'Make any voice recording sound studio quality. Removes background noise and room echo, fixes harsh S sounds and sets podcast loudness, for audio or video files. Open-source AI that runs on your own computer, so nothing is uploaded.',
+    chips: ['Voice Enhancer', 'Audio + Video', 'Open Source'],
     date: 'Dec 2026'
   }
 ];
