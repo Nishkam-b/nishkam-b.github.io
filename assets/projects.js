@@ -198,7 +198,7 @@ window.PROJECTS = [
     icon: 'print',
     color: '#2563eb',
     categories: ['Utilities', 'Productivity'],
-    description: 'Aadhaar, PAN or voter ID front and back on one A4 page at true card size. Add two photos and it crops and straightens the card. Customers can send photos to the shop PC by scanning a QR. Nothing is uploaded.',
+    description: 'Aadhaar, PAN or voter ID front and back on one A4 page at true card size. Add two photos and it crops and straightens the card. Customers scan a QR and send photos from their gallery or camera straight to the shop PC. Nothing is uploaded.',
     chips: ['ID Card Print', 'Phone to PC QR', 'No Signup'],
     date: 'Dec 2026'
   },
