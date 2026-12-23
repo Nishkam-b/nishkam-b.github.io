@@ -2,7 +2,7 @@
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
 //   name        short name on the card
-//   icon        one of: audio, pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, split, spark (the little app icon)
+//   icon        one of: audio, pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, split, letter, spark (the little app icon)
 //   color       app icon colour
 //   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
 //   chips       2-3 short tags shown on the card
@@ -224,6 +224,18 @@ window.PROJECTS = [
     categories: ['Creators', 'Utilities'],
     description: 'Make any voice recording sound studio quality. Removes background noise and room echo, fixes harsh S sounds and sets podcast loudness, for audio or video files. Open-source AI that runs on your own computer, so nothing is uploaded.',
     chips: ['Voice Enhancer', 'Audio + Video', 'Open Source'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'Chitthi',
+    name: 'Chitthi',
+    url: 'https://nishtek.in/chitthi/',
+    image: 'assets/projects/chitthi.webp',
+    icon: 'letter',
+    color: '#b3261e',
+    categories: ['Creators', 'Design'],
+    description: 'Type an inland letter on an old typewriter in a 3D post office from the 1980s. Stamp it, post it and send it to a friend as a link. Works in Hindi and English, no login.',
+    chips: ['3D Experience', 'Hindi + English', 'No Login'],
     date: 'Dec 2026'
   }
 ];
