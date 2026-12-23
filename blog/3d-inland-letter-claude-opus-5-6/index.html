@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S7WQTK27LE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-S7WQTK27LE');
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts) | Nishtek</title>
+  <meta name="description" content="How I made Chitthi, a 3D web app where you type an inland letter, stamp it, post it and send it as a link. The Nano Banana reference sheet, my exact Claude Opus 5.6 prompt and 10 ideas to build next." />
+  <meta name="keywords" content="Claude Opus 5.6 prompt, Claude Code tutorial, Nano Banana asset sheet, 3D website with AI, Three.js AI prompt, vibe coding India, inland letter app" />
+  <meta name="author" content="Nishkam Bhatia" />
+  <link rel="canonical" href="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/" />
+  <meta property="og:title" content="How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts)" />
+  <meta property="og:description" content="My asset sheet, the exact master prompt and 10 ready ideas." />
+  <meta property="og:image" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Nishtek AI" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:author" content="Nishkam Bhatia" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts)" />
+  <meta name="twitter:description" content="My asset sheet, the exact master prompt and 10 ready ideas." />
+  <meta name="twitter:image" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316181d'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'>NB</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script>
+    try { var t = localStorage.getItem('nb_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261210b" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261209b" />
+  <style>
+    .prompt-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); font-weight: 600; }
+    .copy-btn { border: 0; border-radius: 999px; padding: 8px 16px; font: 600 14px var(--display); background: var(--ink); color: var(--bg); cursor: pointer; flex: none; }
+    .copy-btn.done { background: var(--accent); color: var(--accent-ink); }
+    .prompt-box pre { margin: 0; padding: 18px; max-height: 460px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+    .prose .cta-card .btn-accent { background: #c5f063; color: #111; }
+    .prompt-box pre.tall { max-height: 560px; }
+    .copy-btn { min-height: 40px; }
+    .prose .prompt-box { margin-top: 1.1em; }
+    .phone-vid video { display: block; width: min(320px, 100%); height: auto; margin: 0 auto; border-radius: 22px; background: #000; }
+    .phone-vid figcaption { text-align: center; }
+    .ideas { display: grid; gap: 10px; }
+    .idea { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .idea summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px 14px 14px; }
+    .idea summary::-webkit-details-marker { display: none; }
+    .idea summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--accent); }
+    .idea[open] summary::after { content: "–"; }
+    .idea .num { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font: 700 17px/40px var(--display); text-align: center; }
+    .idea b { display: block; line-height: 1.35; } .idea small { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); }
+    .prose .idea .prompt-box { margin: 0 14px 14px; box-shadow: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts)",
+      "description": "How I made Chitthi, a 3D web app where you type an inland letter, stamp it, post it and send it as a link. The Nano Banana reference sheet, my exact Claude Opus 5.6 prompt and 10 ideas to build next.",
+      "image": "https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "mainEntityOfPage": "https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/",
+      "author": {
+        "@type": "Person",
+        "name": "Nishkam Bhatia",
+        "url": "https://nishtek.in/about/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Nishkam Bhatia",
+        "url": "https://nishtek.in/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nishtek.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://nishtek.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3D Inland Letter App with Claude Opus 5.6"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to know coding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. I did not write any of the code. You do need to describe clearly what you want, test the result and report problems properly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Claude Opus 5.6 free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in Claude Code. At the time of writing, Opus 5.6 works in the Claude apps and Claude Code on paid plans. The free plan gives you Sonnet 5.6 in the Claude apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I skip the reference images?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but the objects will look more generic. The reference sheet gives Claude the exact shapes, fold lines and colours to follow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the letter saved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inside the link itself, in the part after the # sign. It is not uploaded to a server. It is compressed, not locked, so anyone who has the link can read the letter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "My build took about 36 minutes from pasting the brief to the finished app, and about 4 more minutes to go live. Yours can take more or less time depending on the idea."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this prompt for my own app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Copy it, change the idea and design your own art. Please do not copy real logos, government emblems or someone else's artwork."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to article</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c.7 5 4.5 8.8 9.5 9.5-5 .7-8.8 4.5-9.5 9.5-.7-5-4.5-8.8-9.5-9.5 5-.7 8.8-4.5 9.5-9.5Z"/></svg></span><span class="brand-word">nishtek<span class="brand-tld">.in</span></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#projects">Tools</a>
+        <a href="/#vault">Vault</a>
+        <a href="/#vault" data-jump="prompt">Prompts</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch light or dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="pill-cta" href="/#work"><span class="pill-label">Work with me</span> <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="article-wrap">
+    <article class="article">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Vibe Coding</nav>
+
+      <header>
+        <span class="tag">Vibe Coding</span>
+        <h1>How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6</h1>
+        <p class="dek">One image sheet, one long prompt and about 36 minutes. That's how I made a 1980s post office where you type a real-looking chitthi and send it on WhatsApp. Here is every step, every prompt I used and 10 ideas you can build next.</p>
+        <div class="byline">
+          <img src="/assets/portrait-light.webp" alt="Nishkam Bhatia" width="40" height="40" />
+          <div><b>Nishkam Bhatia</b><time datetime="2026-12-23">23 Dec 2026</time> · 10 min read</div>
+        </div>
+      </header>
+
+      <figure class="hero-img">
+        <img src="img/cover.jpg" alt="3D vintage post office with a typewriter and red letter box, and the words: I built this 3D post office with one prompt" width="1200" height="630" />
+      </figure>
+
+      <div class="prose">
+        <div class="box tldr">
+          <p class="box-title">Quick answer</p>
+          <ol>
+            <li>List the <a href="#list">8 reference photos</a> the 3D objects need.</li>
+            <li>Ask <strong>Nano Banana</strong> to make them all in <a href="#nano-banana">one asset sheet</a>.</li>
+            <li>Give that sheet and <a href="#master-prompt">one detailed prompt</a> to <strong>Claude Opus 5.6</strong> in Claude Code.</li>
+            <li>Let it build, test and fix. Mine took about <strong>36 minutes</strong>.</li>
+            <li>Say "Put it live". It went to <a href="https://nishtek.in/chitthi/">nishtek.in/chitthi</a> about 4 minutes later.</li>
+          </ol>
+        </div>
+
+        <h2 id="result">What I made</h2>
+        <p><strong>Chitthi</strong> is a small 3D post office from the 1980s that runs in your browser. You type an inland letter on an old typewriter, fold it, write the address, stamp it and push it into a red letter box. Then you get a link to send on WhatsApp. Your friend opens the link, a cycle bell rings, and the letter slides under their door.</p>
+        <figure class="vid phone-vid">
+          <video controls playsinline preload="none" poster="media/poster.jpg" width="600" height="1298"><source src="media/chitthi-demo.mp4" type="video/mp4" /></video>
+          <figcaption>The full journey in 72 seconds, recorded from the live app at phone size. This clip has no sound; the app does.</figcaption>
+        </figure>
+        <div class="cta-card">
+          <div><p class="cta-title">Try it first</p><p>Send a chitthi to someone you haven't written to in years. Free, no login.</p></div>
+          <a class="btn btn-accent" href="https://nishtek.in/chitthi/" target="_blank" rel="noopener">Open Chitthi →</a>
+        </div>
+
+        <h2 id="tools">What you need</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tool</th><th>What it did</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Nano Banana</strong></td><td>Made the reference images. It is Google's image model inside the Gemini app.</td><td>Free to start, with limits</td></tr>
+            <tr><td><strong>Claude Opus 5.6</strong> in Claude Code</td><td>Planned, coded, tested and published the app.</td><td>Needs a paid Claude plan</td></tr>
+            <tr><td><strong>GitHub Pages</strong></td><td>Hosts the finished site.</td><td>Free for public projects</td></tr>
+          </tbody>
+        </table></div>
+        <p>You don't need Blender, 3D models or a server. Every object in the app is made in code.</p>
+
+        <h2 id="list">Step 1: List the photos you need</h2>
+        <p>If you just say "make a typewriter", AI makes an average typewriter. If you show it one, it can follow the shape, the colour and the wear. So the first job is a list of references. This was mine:</p>
+        <figure class="ill"><img src="img/photo-list.webp" alt="Table of 8 reference photos: inland letter front, back and opened, typewriter, red post box, post office interior, postmark, and handwriting, with notes on how to shoot each one" width="936" height="488" loading="lazy" /><figcaption>My reference list. Photos 1 to 4 matter most because you see those objects up close.</figcaption></figure>
+        <p>Want a list for your own idea? Use this prompt:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Get your reference list</span><button type="button" class="copy-btn" data-copy="prompt1">Copy prompt</button></div>
+          <pre id="prompt1" tabindex="0">I want to build this 3D web experience with Claude: [DESCRIBE YOUR IDEA IN 2-3 LINES].
+
+Before any code, list the reference photos you need so the 3D objects look real.
+Give me a numbered table with two columns: the photo, and how to shoot it (angle, light, what must be visible).
+Keep it to 8 photos or fewer. Tell me which ones matter most and which the build can start without.</pre>
+        </div>
+
+        <h2 id="nano-banana">Step 2: Make the asset sheet with Nano Banana</h2>
+        <p>You probably don't have an inland letter and an old typewriter lying at home. That's fine. Nano Banana can make the reference photos for you, and that's what I did.</p>
+        <ol class="steps">
+          <li><h3>Open Gemini</h3><p>Go to <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> or the Gemini app and choose <strong>Images</strong>.</p></li>
+          <li><h3>Attach your photo list</h3><p>Upload a screenshot of the table from Step 1. It tells the model what to make and from which angle.</p></li>
+          <li><h3>Paste the prompt and download the sheet</h3><p>Save it at the highest quality you can.</p></li>
+        </ol>
+        <p>This is the exact prompt I used with that screenshot:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact prompt · Nano Banana</span><button type="button" class="copy-btn" data-copy="prompt2">Copy prompt</button></div>
+          <pre id="prompt2" tabindex="0">I want you to create images for all these assets in a single asset sheet high quality for my new app vintage style</pre>
+        </div>
+        <figure class="ill"><img src="img/nano-banana-references.webp" alt="Asset sheet with 8 numbered vintage references: blue inland letter front, back and open, black typewriter from three angles, red post box, wooden post office counter, round postmark and Hindi and English handwriting" width="2000" height="1125" loading="lazy" /><figcaption>The sheet I gave to Claude: 8 references in one image. I have blurred the national emblem on the stamp and the post box.</figcaption></figure>
+        <div class="box tip">
+          <p class="box-title">Why one sheet and not 8 images?</p>
+          <ul>
+            <li>All the objects share the same light, colour and age, so they look like one world.</li>
+            <li>The numbers help. In the next prompt I could simply write "4 typewriter, 5 post box".</li>
+            <li>You attach one file, not eight.</li>
+          </ul>
+        </div>
+        <p><strong>One lesson:</strong> my short prompt gave me a real government emblem on the stamp and the post box. I had to tell Claude not to use it. This longer version avoids that from the start:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Improved template · Nano Banana asset sheet</span><button type="button" class="copy-btn" data-copy="prompt3">Copy prompt</button></div>
+          <pre id="prompt3" tabindex="0">Create one high-quality reference sheet for a 3D web app. Style: [vintage, 1980s small-town India].
+
+Layout: 16:9, plain cream paper background, a clean 4 x 2 grid. One subject per cell, thin border, and only the number 1 to 8 printed below each cell.
+
+1. [Inland letter, outside front, flat, seen from directly above]
+2. [Inland letter, outside back with flaps closed]
+3. [Same letter fully opened, inside, fold lines clearly visible]
+4. [Typewriter: front view, side view and a close-up of the keys and roller]
+5. [Red post box, front view, slot visible]
+6. [Old post office interior, wide shot]
+7. [Round postmark on old paper, close-up]
+8. [Handwriting sample in Hindi and English]
+
+Rules:
+- Realistic product photography, soft daylight, true colours, natural wear and dust.
+- The same object must keep the same colour, size and material in every cell.
+- Show each object whole. Nothing cropped, no props, no people.
+- No real logos, government emblems, real stamps, brand names, real names or addresses.
+- Keep all Hindi and English text short and spelled correctly.</pre>
+        </div>
+
+        <h2 id="claude-setup">Step 3: Set up Claude</h2>
+        <ol class="steps">
+          <li><h3>Open the Claude desktop app</h3><p>Go to the <strong>Code</strong> tab. This is Claude Code: it can create files, run them and check them in a browser on your computer.</p></li>
+          <li><h3>Choose Claude Opus 5.6</h3><p>Pick it from the model menu.</p></li>
+          <li><h3>Start in a new, empty folder</h3><p>That keeps the project separate from your other files.</p></li>
+          <li><h3>Attach the asset sheet</h3><p>Send the image in the <strong>same message</strong> as the prompt below.</p></li>
+        </ol>
+
+        <h2 id="master-prompt">Step 4: The master prompt (copy-paste)</h2>
+        <p>This is the full prompt I gave to Claude, word for word. I sent it once, with the asset sheet.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact prompt · Claude Opus 5.6</span><button type="button" class="copy-btn" data-copy="prompt4">Copy prompt</button></div>
+          <pre id="prompt4" class="tall" tabindex="0">Build "Chitthi", a 3D web experience where I type an inland letter on a vintage typewriter in a 1980s Indian post office, post it in a red letter box, and send it to a friend as a link. They open it like a real letter. Create, test and deliver the working app.
+
+It should feel nostalgic, warm and slightly dusty, like finding an old letter in a trunk. Not spooky, not cartoonish.
+
+REFERENCES
+Study my attached photos for shape, proportion, colour, fold lines and wear:
+1-3 inland letter (front, back, open), 4 typewriter, 5 post box, 6 post office, 7 postmark, 8 handwriting.
+Model the objects in 3D; do not paste photos in as flat cutouts. If a photo is missing, decide yourself and tell me. Remove any real names or addresses. Do not use the India Post logo, the State Emblem or real stamp artwork. Design original marks.
+
+1. THE WORLD
+- Three.js and GSAP, real lighting, soft shadows, detailed textures.
+- A small-town post office in late afternoon: sun through a barred window, dust in the light, a slow ceiling fan.
+- A typist's wooden desk with the typewriter in the centre, blank inland letters on the left, and an ink pad and rubber stamp on the right.
+- Around it: a counter with a grille, sorting pigeonholes, tied letter bundles, a brass scale, a wall clock with the real time, a steel cup of chai. The red letter box stands by the door.
+- Drag to look around within limits, so I never see an unfinished area.
+
+2. CAMERA RULES
+- One continuous shot. No cuts or fades. Every change is a physical movement.
+- Paper bends and folds along real creases and never stretches.
+- Animations are skippable with a tap. Respect reduced motion settings.
+
+3. WRITE
+- Button: "Nayi chitthi likho". A blue inland letter lifts off the pile, rolls into the typewriter and the camera moves in.
+- Type bars strike each character with slightly uneven ink. The carriage moves, a bell rings near the margin, and Enter returns the carriage and rolls the paper up.
+- Support Hindi (Devanagari) and English. Shape Hindi correctly, including matras and conjuncts, even if that means striking whole syllables.
+- Support word wrap, backspace, arrow keys, selecting, copy and paste.
+- Limit the letter to what fits on the inside panel. Show remaining space subtly.
+- Text must stay easy to read at all times.
+
+4. FOLD AND ADDRESS
+- Button: "Chitthi band karo". The letter rolls out, folds along its creases and the gummed flaps seal.
+- It turns over to the address side. I fill in the receiver's name, a place, an optional six-box PIN code and the sender's name, shown in handwriting.
+- Do not ask for a full address. Say that nicknames are fine.
+
+5. STAMP AND POST
+- I drag or tap the rubber stamp. It hits the ink pad, then lands on the letter with a heavy thud, leaving an imperfect circular postmark with today's date and the sender's place.
+- The camera follows the letter to the red letter box. I drag or tap to push it through the slot, the flap clanks and it drops inside.
+- A paper receipt then slides out with "Copy link" and "Share on WhatsApp".
+
+6. SEND WITHOUT A SERVER
+- Compress the letter and store it in the part of the link after #, so nothing is uploaded and no login is needed.
+- Tell the sender plainly: "Jiske paas link hai, woh chitthi padh sakta hai."
+- Keep links short enough to work in WhatsApp. Treat all link content as plain text, never as HTML.
+- Show a kind message if a link is damaged or incomplete.
+
+7. RECEIVE
+- The link opens at a quiet doorstep in morning light. A cycle bell rings and the letter slides under the door.
+- Show the receiver's name and the postmark first. Tap to break the flaps, unfold and read.
+- Then offer "Jawab likho", which starts a reply with the names already swapped.
+- Offer "Save as image": a clean 1080x1920 picture of the open letter.
+- This is the emotional moment. Keep it slow and uncluttered.
+
+8. SOUND
+- Use recordings with a licence that allows reuse and list the sources. Otherwise make them with the Web Audio API and say so.
+- Typewriter keys, bell, carriage, paper folding, stamp thud, letter box clank, cycle bell, and a quiet room bed of fan and distant street.
+- Vary repeated sounds slightly. Start audio only after the first tap. Add a mute button.
+
+9. PHONES FIRST
+- Most people will open this from WhatsApp on a mid-range Android phone. Design for that before desktop.
+- Keep the typing line visible above the on-screen keyboard, use large tap targets, and lower the effects automatically if it runs slowly.
+- Show a small progress screen while loading.
+- Save drafts and sent letters in the browser, and keep working if storage is unavailable.
+
+10. TEST AND DELIVER
+- Test the full loop: write in Hindi and English, fold, address, stamp, post, open the link in a fresh browser, read, reply.
+- Check screenshots at phone and desktop sizes. Fix anything cropped, dark, blurry or unreadable.
+- Deliver a static site with relative paths that I can host on GitHub Pages at nishtek.in/chitthi.
+- Finish with what works, what you could not test, any limits and all sound and font credits.
+
+Build order: get the full loop working with simple shapes first, then add detail, lighting and sound.</pre>
+        </div>
+
+        <h3 id="why-works">Why this prompt works</h3>
+        <ul>
+          <li><strong>It asks for a finished job.</strong> "Create, test and deliver the working app" means Claude doesn't stop at a demo.</li>
+          <li><strong>It gives a feeling and its limits.</strong> "Like finding an old letter in a trunk. Not spooky, not cartoonish."</li>
+          <li><strong>It has physical rules.</strong> "Paper folds along real creases and never stretches" is why the letter feels like paper.</li>
+          <li><strong>It removes the server.</strong> The letter lives inside the link, so there is no database, no login and no hosting bill.</li>
+          <li><strong>It says who will use it.</strong> A mid-range Android phone, opened from WhatsApp.</li>
+          <li><strong>It sets the build order.</strong> First the full loop with simple shapes, then the beauty. You never end up with a pretty scene that doesn't work.</li>
+          <li><strong>It asks for honesty.</strong> "Finish with what works, what you could not test, any limits."</li>
+        </ul>
+
+        <h2 id="what-claude-did">Step 5: What Claude did next</h2>
+        <p>I didn't write code or guide each step. In about 36 minutes, Claude built the loop, added the detail, played through the app in a real browser and fixed what it found. Here is how the references turned into the app:</p>
+        <figure class="ill"><img src="img/home.webp" alt="3D post office with a barred window, wooden counter with grille, typewriter on a desk and a red letter box beside a green door" width="1440" height="900" loading="lazy" /><figcaption>Reference 6 became the post office. The sun, dust, fan and clock are all live, and the clock shows your real time.</figcaption></figure>
+        <figure class="ill"><img src="img/write.webp" alt="Blue inland letter in a black typewriter with Hindi and English text and one type bar striking" width="1440" height="900" loading="lazy" /><figcaption>References 3 and 4: type bars hit the paper, and Hindi letters are struck as full syllables.</figcaption></figure>
+        <figure class="ill"><img src="img/address.webp" alt="Folded inland letter with handwritten name, place and PIN above a small address form" width="1440" height="900" loading="lazy" /><figcaption>References 1 and 8: the address side, with an original bicycle stamp instead of a real one.</figcaption></figure>
+        <figure class="ill"><img src="img/post.webp" alt="Stamped letter in front of the slot of a red letter box" width="1440" height="900" loading="lazy" /><figcaption>References 5 and 7: the postmark carries today's date and the sender's city.</figcaption></figure>
+        <figure class="ill"><img src="img/sealed.webp" alt="Sealed blue inland letter with postmark held in front of a green wooden door" width="1440" height="900" loading="lazy" /><figcaption>Your friend sees the name and postmark first, then taps to open.</figcaption></figure>
+
+        <h3 id="problems">What went wrong on the way</h3>
+        <p>It wasn't perfect at once. These are some real problems Claude found in its own tests and fixed:</p>
+        <ul>
+          <li><strong>The sound stayed silent</strong> on devices that use a different audio setting (48 kHz).</li>
+          <li><strong>The text became tiny</strong> when the phone keyboard opened, because the app thought the phone had been turned sideways.</li>
+          <li><strong>The doorstep looked spooky</strong>, with a strange glow under the door. The light was redone.</li>
+          <li><strong>Slow phones didn't get lighter effects</strong> when they were very slow, which is exactly when they needed them.</li>
+        </ul>
+        <p>That's why the "test and deliver" part of the prompt matters so much. Without it, you find these problems after your friends do.</p>
+
+        <h2 id="how-link">How a letter fits inside a link</h2>
+        <p>Every link can have a part after the <code>#</code> sign. Your browser keeps that part to itself and doesn't send it to the website's server. Claude squeezes the letter into a short code and puts it there. When your friend opens the link, their browser turns the code back into the letter.</p>
+        <ul>
+          <li><strong>Good:</strong> no login, no database, and nothing for me to store or lose.</li>
+          <li><strong>Remember:</strong> it is compressed, not locked. Anyone who has the link can read it, and WhatsApp carries the link like any other message. Don't put passwords or private details in it.</li>
+          <li><strong>Limit:</strong> it suits short text. Photos and voice notes are too big for a link.</li>
+        </ul>
+
+        <h2 id="publish">Step 6: Put it live</h2>
+        <p>My second message to Claude was three words: <strong>"Put it live"</strong>. My GitHub account was already connected, so it created the project, turned on GitHub Pages and tested the live address.</p>
+        <p>If you are starting fresh, make a free GitHub account and use this:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Publish on GitHub Pages</span><button type="button" class="copy-btn" data-copy="prompt5">Copy prompt</button></div>
+          <pre id="prompt5" tabindex="0">Put it live on my GitHub Pages at [yourname.github.io/app-name]. Look at how my other sites are set up first and do it the same way. Do not touch my other projects. When it is up, test the full loop on the live address and tell me the result.</pre>
+        </div>
+
+        <h2 id="improve">Step 7: Test on your own phone and improve</h2>
+        <p>Claude tested in Chrome on a computer, at phone and desktop sizes. It can't hold your phone. So check these yourself:</p>
+        <ul class="checklist">
+          <li>Open the link from inside WhatsApp</li>
+          <li>Type in Hindi with your normal keyboard</li>
+          <li>Turn the sound on and listen to each step</li>
+          <li>Try it on a cheaper or older phone</li>
+          <li>Ask one friend to use it without any help from you</li>
+        </ul>
+        <p>Found a problem? "It's not working" doesn't help much. This does:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Report a problem</span><button type="button" class="copy-btn" data-copy="prompt6">Copy prompt</button></div>
+          <pre id="prompt6" tabindex="0">I tested it on [PHONE MODEL], opened from [WHATSAPP / CHROME].
+Screen: [which step]
+What I did: [...]
+What happened: [...]
+What I expected: [...]
+Screenshot attached.
+
+Find the cause, fix it, then run the full loop again at phone and desktop size and show me the new screenshots. Do not change anything else.</pre>
+        </div>
+
+        <h2 id="template">Master template for your own idea</h2>
+        <p>This is my prompt with the letter taken out. Fill in the <code>[brackets]</code>, attach your asset sheet and send it.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Any 3D "send it as a link" app</span><button type="button" class="copy-btn" data-copy="prompt7">Copy prompt</button></div>
+          <pre id="prompt7" class="tall" tabindex="0">Build "[APP NAME]", a 3D web experience where I [WHAT THE USER DOES, STEP BY STEP] and send it to a friend as a link. They open it like [THE REAL-LIFE MOMENT]. Create, test and deliver the working app.
+
+It should feel [3 MOOD WORDS], like [A MEMORY]. Not [WHAT TO AVOID 1], not [WHAT TO AVOID 2].
+
+REFERENCES
+Study my attached photos for shape, proportion, colour and wear: [1 = ..., 2 = ..., 3 = ...].
+Model the objects in 3D; do not paste photos in as flat cutouts. If a photo is missing, decide yourself and tell me. Remove real names and addresses. Do not use real logos or government emblems. Design original marks.
+
+1. THE WORLD
+- Three.js and GSAP, real lighting, soft shadows, detailed textures.
+- Place, time of day and light: [...]
+- Main object in the centre: [...]. Around it: [...]
+- Drag to look around within limits, so I never see an unfinished area.
+
+2. CAMERA RULES
+- One continuous shot. No cuts or fades. Every change is a physical movement.
+- Real materials behave like real materials: [paper folds, cloth hangs, metal clanks].
+- Animations are skippable with a tap. Respect reduced motion settings.
+
+3. THE MAIN ACTION
+- Button: "[BUTTON TEXT]". [What moves, what sound it makes, what the user controls.]
+- Support Hindi (Devanagari) and English with correct shaping.
+- Text must stay easy to read at all times.
+
+4. THE FINISHING MOMENT
+- [How the user seals, stamps, wraps or launches it.] Drag or tap.
+
+5. SEND WITHOUT A SERVER
+- Compress the message and store it in the part of the link after #, so nothing is uploaded and no login is needed.
+- Tell the sender plainly that anyone with the link can read it.
+- Keep links short enough for WhatsApp. Treat link content as plain text, never as HTML.
+- Show a kind message if a link is damaged.
+
+6. RECEIVE
+- [What the friend sees first, what they tap, how it opens.] Keep it slow and uncluttered.
+- Offer a reply button and "Save as image" at 1080x1920.
+
+7. SOUND
+- Make sounds with the Web Audio API, or use licensed recordings and list the sources.
+- Start audio only after the first tap. Add a mute button.
+
+8. PHONES FIRST
+- Design for a mid-range Android phone opened from WhatsApp before desktop.
+- Large tap targets, typing visible above the keyboard, effects drop automatically if it runs slowly.
+- Save drafts in the browser and keep working if storage is unavailable.
+
+9. TEST AND DELIVER
+- Test the full loop in a real browser: create, send, open the link in a fresh browser, read, reply.
+- Check screenshots at phone and desktop sizes. Fix anything cropped, dark, blurry or unreadable.
+- Deliver a static site with relative paths that I can host on GitHub Pages.
+- Finish with what works, what you could not test, any limits, and all credits.
+
+Build order: get the full loop working with simple shapes first, then add detail, lighting and sound.</pre>
+        </div>
+
+        <h2 id="ideas">10 ideas you can build with Claude Opus 5.6</h2>
+        <p>Each one has a ready prompt with the important rules included. I haven't built these yet, so treat them as starting points. For the best result, make an asset sheet first (Step 2) and attach it.</p>
+        <div class="ideas">
+          <details class="idea"><summary><span class="num">1</span><span><b>Cassette mixtape</b><small>Write the label by hand, press play, and the message scrolls by as the reels turn.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Cassette mixtape</span><button type="button" class="copy-btn" data-copy="prompt8">Copy prompt</button></div><pre id="prompt8" tabindex="0">Build "Mixtape", a 3D web experience set on a 1990s study table at night. I pick a blank cassette, write a side A title and up to 8 lines of message on the paper inlay, choose one of 5 original tunes made in code, and close the case with a click. My friend opens the link, finds the cassette on their table, drops it into a tape player and presses a chunky play button. The reels turn, the tune plays and my lines appear one by one on the inlay card. If they rewind, the lines run backwards. Mood: warm lamp light, a little lonely, sweet.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">2</span><span><b>Patang (kite) message</b><small>Made for Makar Sankranti in January. A message hidden on a kite.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Patang (kite) message</span><button type="button" class="copy-btn" data-copy="prompt9">Copy prompt</button></div><pre id="prompt9" tabindex="0">Build "Patang", a 3D web experience on an old-city rooftop on Makar Sankranti morning. I choose a kite design, write a short message on its back, tie the string and pull to launch it into a sky full of other kites. My friend opens the link on their own rooftop, sees a cut kite drifting down, and drags the string to catch it. It turns over and shows my message. Mood: bright winter sun, light wind, joyful. Cloth and paper must flutter in the wind naturally.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">3</span><span><b>Tapri chai invite</b><small>Invite a friend for chai with a kulhad that reveals the plan.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Tapri chai invite</span><button type="button" class="copy-btn" data-copy="prompt10">Copy prompt</button></div><pre id="prompt10" tabindex="0">Build "Chai pe aana", a 3D web experience at a roadside tea stall at dawn. I write who is invited, where, when and one line of gossip. The chai is poured from a height into a clay kulhad and the steam rises. My friend opens the link, sees the full kulhad, and tilts it to drink. As the level drops, the invite appears written inside the cup. Then they can tap "Aa raha hoon" to send a reply link. Mood: foggy morning, warm stove glow, friendly.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">4</span><span><b>School report card</b><small>A funny report card for your best friend, with a teacher's remark.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>School report card</span><button type="button" class="copy-btn" data-copy="prompt11">Copy prompt</button></div><pre id="prompt11" tabindex="0">Build "Report Card", a 3D web experience on a 1990s Indian classroom desk. I fill a report card for my friend: 6 funny subjects of my own, marks for each, and a class teacher's remark in handwriting. I stamp it with an original school seal and slide it into a brown cover. My friend opens the link, sits at the desk, hears the bell, pulls the card out and opens it. A red-ink circle draws itself around the lowest mark. Offer "Get parent's signature", where they draw a signature with a finger and send it back. Mood: chalk dust, ceiling fan, playful. Never mean.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">5</span><span><b>Railway platform surprise</b><small>Your message flips up on an old split-flap station board.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Railway platform surprise</span><button type="button" class="copy-btn" data-copy="prompt12">Copy prompt</button></div><pre id="prompt12" tabindex="0">Build "Platform No. 1", a 3D web experience at a small hill-station railway platform at night. I enter my friend's name, a from and to place, a date and a short message. The app prints a small cardboard ticket and punches it. My friend opens the link on an empty platform. The split-flap board clatters and spells their name and my message, then a train pulls in with its light through the mist and the ticket lands in their hand. Good for trip plans and birthday surprises. Mood: misty, quiet, exciting. Do not copy any real railway logo or ticket design.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">6</span><span><b>Diwali diya courtyard</b><small>Friends light diyas one by one to reveal your wish.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Diwali diya courtyard</span><button type="button" class="copy-btn" data-copy="prompt13">Copy prompt</button></div><pre id="prompt13" tabindex="0">Build "Ek Diya", a 3D web experience in an old haveli courtyard at dusk. I choose a rangoli pattern, write a wish and place up to 12 clay diyas. My friend opens the link to a dark courtyard with one lit diya. They drag the flame to light the others, and each one brightens the rangoli until my wish can be read in the light. Real flickering light and soft shadows, no loud crackers. Offer "Save as image". Mood: calm, golden, festive.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">7</span><span><b>Hand-painted film poster</b><small>Turn a friend into the hero of a 1970s-style poster.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Hand-painted film poster</span><button type="button" class="copy-btn" data-copy="prompt14">Copy prompt</button></div><pre id="prompt14" tabindex="0">Build "Hero No. 1", a 3D web experience inside an old single-screen cinema. I enter my friend's name as the star, a film title, a tagline and 3 funny critic quotes, and pick one of 4 original poster layouts with drawn characters, not photos of real people. A painter's brush paints the poster on the wall stroke by stroke. My friend opens the link outside the cinema, the lights switch on around their poster, and they walk in to see the title card on the big screen. Save the poster as a 1080x1920 image. Mood: bold colours, dusty bulbs, filmy.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">8</span><span><b>Dadi ka trunk</b><small>A family memory box: small objects, each with a story.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Dadi ka trunk</span><button type="button" class="copy-btn" data-copy="prompt15">Copy prompt</button></div><pre id="prompt15" tabindex="0">Build "Dadi ka Trunk", a 3D web experience in a quiet store room with one beam of light. An old iron trunk opens and holds 6 objects: a brass key, a pair of spectacles, a sari border, a pocket watch, a recipe card and a tied letter. I write a short memory for each one. My family opens the link, lifts the heavy lid, picks up each object, turns it around and reads its story. Keep every memory short so the link still works on WhatsApp. Mood: tender, slow, respectful.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">9</span><span><b>Mini shop in 3D</b><small>For business owners: a tiny shop customers can walk into from WhatsApp.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Mini shop in 3D</span><button type="button" class="copy-btn" data-copy="prompt16">Copy prompt</button></div><pre id="prompt16" tabindex="0">Build a 3D mini shop for my business: [SHOP NAME, WHAT I SELL, CITY]. Visitors arrive at the shop front at golden hour, the shutter rolls up and they look around one small, well-lit room. Up to 8 products sit on shelves. Tap one to pick it up, rotate it and see the name, price and 2 lines about it, then "Ask on WhatsApp" opens a chat with the product name already typed. Keep all products and prices in one simple text file that I can edit. Use only the products, prices and claims I give you; do not invent reviews or offers. Mood: clean, warm, trustworthy.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+          <details class="idea"><summary><span class="num">10</span><span><b>Science table for students</b><small>A hands-on lesson instead of a flat diagram.</small></span></summary>
+            <div class="prompt-box"><div class="prompt-head"><span>Science table for students</span><button type="button" class="copy-btn" data-copy="prompt17">Copy prompt</button></div><pre id="prompt17" tabindex="0">Build "Science Table", a 3D web lesson for class [8] on [HOW THE HUMAN HEART WORKS]. A large, accurate model sits on a school lab table. Students can rotate it, open it, slow the motion down and tap 8 parts to read one simple line in Hindi or English. Then a 5-question practical test asks them to do things on the model, not just pick answers. The teacher gets a link that opens on a chosen part. Check every fact, list the sources, and tell me which facts a teacher should verify. Mood: curious, clear, not childish.
+
+Rules for the build:
+- Three.js and GSAP, real lighting and soft shadows. Model everything in 3D, no flat cutouts.
+- One continuous camera shot, no cuts. Animations can be skipped with a tap.
+- Hindi and English text with correct shaping, always easy to read.
+- No server and no login: keep the message in the link after #, as plain text only. Say clearly that anyone with the link can read it.
+- Design original art. No real logos, emblems, brands, songs or film posters.
+- Make sounds with the Web Audio API. Start after the first tap, with a mute button.
+- Phones first: mid-range Android opened from WhatsApp, large buttons, lighter effects if it runs slowly.
+- Get the full loop working with simple shapes first, then add detail.
+- Test create, send, open in a fresh browser and reply. Check phone and desktop screenshots and fix problems.
+- Deliver a static site with relative paths for GitHub Pages, and tell me what you could not test.</pre></div></details>
+        </div>
+        <div class="box tip"><p class="box-title">How to find your own idea</p><p>Think of something people used to do with their hands: posting, winding, stamping, lighting, folding. Give it one clear action, one sound and one moment of surprise for the person who receives it.</p></div>
+
+        <h2 id="care">Before you publish</h2>
+        <ul>
+          <li><strong>Don't use real emblems, stamps or logos.</strong> Ask for original designs.</li>
+          <li><strong>Remove real names and addresses</strong> from your reference photos.</li>
+          <li><strong>Check fonts and sounds.</strong> Ask Claude to list every source and its licence. My sounds were all made in code.</li>
+          <li><strong>Tell people the truth about privacy.</strong> My app says it plainly: "Jiske paas link hai, woh chitthi padh sakta hai."</li>
+        </ul>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details><summary>Do I need to know coding?</summary><p>No. I did not write any of the code. You do need to describe clearly what you want, test the result and report problems properly.</p></details>
+          <details><summary>Is Claude Opus 5.6 free?</summary><p>Not in Claude Code. At the time of writing, Opus 5.6 works in the Claude apps and Claude Code on paid plans. The free plan gives you Sonnet 5.6 in the Claude apps.</p></details>
+          <details><summary>Can I skip the reference images?</summary><p>Yes, but the objects will look more generic. The reference sheet gives Claude the exact shapes, fold lines and colours to follow.</p></details>
+          <details><summary>Where is the letter saved?</summary><p>Inside the link itself, in the part after the # sign. It is not uploaded to a server. It is compressed, not locked, so anyone who has the link can read the letter.</p></details>
+          <details><summary>How long does it take?</summary><p>My build took about 36 minutes from pasting the brief to the finished app, and about 4 more minutes to go live. Yours can take more or less time depending on the idea.</p></details>
+          <details><summary>Can I use this prompt for my own app?</summary><p>Yes. Copy it, change the idea and design your own art. Please do not copy real logos, government emblems or someone else's artwork.</p></details>
+        </div>
+
+        <h2 id="final">Your turn</h2>
+        <p>One asset sheet, one good prompt and one honest round of testing. That's the whole method. Pick an idea, change it to a memory from your own childhood, and build it.</p>
+        <p>Follow me on <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener">YouTube</a> for more simple AI guides. <em>Chitthi likhna mat bhoolna.</em></p>
+        <div class="cta-card">
+          <div><p class="cta-title">Built something?</p><p>Share it on Instagram and tag @nishkambhatia.</p></div>
+          <a class="btn btn-accent" href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Follow on Instagram →</a>
+        </div>
+        <p class="disclosure">Facts about plans and models checked on 23 December 2026: <a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Claude Opus 5.6 release notes</a>, <a href="https://support.google.com/gemini/answer/14286560" target="_blank" rel="noopener">Google's image guide for Gemini</a>. Limits and prices can change.</p>
+      </div>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol id="toc"></ol>
+      <a class="btn btn-primary" href="#master-prompt">Copy the prompt →</a>
+    </aside>
+  </main>
+
+<section class="more-posts wrap">
+    <h2>More from the blog</h2>
+    <p class="muted"><a href="/blog/">See all guides →</a></p>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-say">
+          <h2>Let's make AI <span class="hl">useful</span>, together.</h2>
+          <p>Brand collaborations, tool launches and tutorials for 615K+ followers.</p>
+        </div>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><a href="mailto:akanksha.nishtek@gmail.com?subject=Brand%20collaboration%20%E2%80%94%20Nishkam%20Bhatia">akanksha.nishtek@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>India</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg><a href="https://nishtek.in/nishkam-media-kit/" target="_blank" rel="noopener">Media kit ↗</a></li>
+        </ul>
+        <div class="footer-social">
+          <p>Let's connect</p>
+          <nav aria-label="Social">
+            <a class="social" href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+            <a class="social" href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+            <a class="social" href="https://www.facebook.com/nishtekai" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h2.6l.4-3H14V9.2c0-.9.3-1.5 1.6-1.5H17V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9V11H8.5v3H11v7"/></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-row">
+        <p>© <span id="year">2026</span> Nishkam Bhatia · Nishtek AI</p>
+        <p class="credit">Vibecoded by <a href="https://www.instagram.com/nishkambhatia/" target="_blank" rel="noopener noreferrer">@nishkambhatia</a></p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('nb_theme', next); } catch (e) {}
+    });
+
+    // Copy prompt
+    document.querySelectorAll('.copy-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = document.getElementById(b.dataset.copy).textContent;
+        function ok() { b.textContent = 'Copied ✓'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy prompt'; b.classList.remove('done'); }, 2000); }
+        try { gtag('event', 'prompt_copy', { post: '3d-inland-letter-claude-opus-5-6' }); } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+        function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+      });
+    });
+
+    // Table of contents + active section + reading progress
+    (function () {
+      var heads = Array.prototype.slice.call(document.querySelectorAll('.prose h2[id]'));
+      var toc = document.getElementById('toc');
+      toc.innerHTML = heads.map(function (h) { return '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>'; }).join('');
+      var links = toc.querySelectorAll('a');
+      var bar = document.getElementById('progress');
+      function onScroll() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - doc.clientHeight;
+        bar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+        var idx = 0;
+        heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 120) idx = i; });
+        links.forEach(function (l, i) { l.classList.toggle('active', i === idx); });
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

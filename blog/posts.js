@@ -1,6 +1,15 @@
 /* Blog post list. To add a post: create /blog/<slug>/index.html and add an entry at the TOP of this list. */
 window.NISHTEK_POSTS = [
   {
+    slug: '3d-inland-letter-claude-opus-5-6',
+    title: 'How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6',
+    excerpt: 'One asset sheet and one prompt made a 1980s post office where you type, stamp and send a chitthi as a link. Every step, the exact prompts, a master template and 10 ideas to build next.',
+    category: 'Vibe Coding',
+    date: '2026-12-23',
+    readTime: '10 min read',
+    image: '/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg'
+  },
+  {
     slug: 'viral-new-year-reel',
     title: 'How to Make the Viral "New Year Blast" Reel on WhatsApp with Kinetik',
     excerpt: 'One selfie + one prompt on WhatsApp: you walk with a sparkler, 2026 explodes behind you and golden 2027 rises. Kinetik setup steps and the exact copy-paste prompt.',
