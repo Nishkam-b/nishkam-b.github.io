@@ -230,7 +230,7 @@ window.PROJECTS = [
     title: 'Chitthi',
     name: 'Chitthi',
     url: 'https://nishtek.in/chitthi/',
-    image: 'assets/projects/chitthi.webp',
+    image: 'assets/projects/chitthi-v2.webp',
     icon: 'letter',
     color: '#b3261e',
     categories: ['Creators', 'Design'],
