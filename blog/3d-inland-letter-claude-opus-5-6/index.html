@@ -12,24 +12,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts) | Nishtek</title>
-  <meta name="description" content="How I made Chitthi, a 3D web app where you type an inland letter, stamp it, post it and send it as a link. The Nano Banana reference sheet, my exact Claude Opus 5.6 prompt and 10 ideas to build next." />
+  <meta name="description" content="How I made Chitthi, a 3D post office where you type a letter, stamp it, post it and send it as a link. My asset sheet, the exact Claude Opus 5.6 prompts, every change after the first draft and 10 ideas to build next." />
   <meta name="keywords" content="Claude Opus 5.6 prompt, Claude Code tutorial, Nano Banana asset sheet, 3D website with AI, Three.js AI prompt, vibe coding India, inland letter app" />
   <meta name="author" content="Nishkam Bhatia" />
   <link rel="canonical" href="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/" />
   <meta property="og:title" content="How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts)" />
-  <meta property="og:description" content="My asset sheet, the exact master prompt and 10 ready ideas." />
-  <meta property="og:image" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg" />
+  <meta property="og:description" content="My asset sheet, the exact prompts, every change after the first draft and 10 ready ideas." />
+  <meta property="og:image" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover-v2.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Nishtek AI" />
   <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-24" />
   <meta property="article:author" content="Nishkam Bhatia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts)" />
-  <meta name="twitter:description" content="My asset sheet, the exact master prompt and 10 ready ideas." />
-  <meta name="twitter:image" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg" />
+  <meta name="twitter:description" content="My asset sheet, the exact prompts, every change after the first draft and 10 ready ideas." />
+  <meta name="twitter:image" content="https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover-v2.jpg" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316181d'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'>NB</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,10 +70,10 @@
     {
       "@type": "BlogPosting",
       "headline": "How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6 (All Prompts)",
-      "description": "How I made Chitthi, a 3D web app where you type an inland letter, stamp it, post it and send it as a link. The Nano Banana reference sheet, my exact Claude Opus 5.6 prompt and 10 ideas to build next.",
-      "image": "https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg",
+      "description": "How I made Chitthi, a 3D post office where you type a letter, stamp it, post it and send it as a link. My asset sheet, the exact Claude Opus 5.6 prompts, every change after the first draft and 10 ideas to build next.",
+      "image": "https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/img/cover-v2.jpg",
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "mainEntityOfPage": "https://nishtek.in/blog/3d-inland-letter-claude-opus-5-6/",
       "author": {
         "@type": "Person",
@@ -147,7 +148,15 @@
           "name": "How long does it take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "My build took about 36 minutes from pasting the brief to the finished app, and about 4 more minutes to go live. Yours can take more or less time depending on the idea."
+            "text": "The first draft took about 36 minutes, and about 4 more to go live. With all my rounds of changes, Claude worked for about 3 hours in total. Yours can take more or less time depending on the idea."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Claude use my own images in the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. I gave it 15 painted images after the first draft. Claude cut out the parts it needed, removed the real logos and used them for the gate, the building and the envelopes. Use only images you have the right to use."
           }
         },
         {
@@ -195,15 +204,15 @@
       <header>
         <span class="tag">Vibe Coding</span>
         <h1>How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6</h1>
-        <p class="dek">One image sheet, one long prompt and about 36 minutes. That's how I made a 1980s post office where you type a real-looking chitthi and send it on WhatsApp. Here is every step, every prompt I used and 10 ideas you can build next.</p>
+        <p class="dek">One image sheet and one long prompt gave me the first draft in about 36 minutes. Then I asked for changes, round after round, until it felt like a real dak ghar. Here is every step, every prompt I used, what I changed and 10 ideas you can build next.</p>
         <div class="byline">
           <img src="/assets/portrait-light.webp" alt="Nishkam Bhatia" width="40" height="40" />
-          <div><b>Nishkam Bhatia</b><time datetime="2026-12-23">23 Dec 2026</time> · 10 min read</div>
+          <div><b>Nishkam Bhatia</b><time datetime="2026-12-23">23 Dec 2026</time> · Updated <time datetime="2026-12-24">24 Dec 2026</time> · 13 min read</div>
         </div>
       </header>
 
       <figure class="hero-img">
-        <img src="img/cover.jpg" alt="3D vintage post office with a typewriter and red letter box, and the words: I built this 3D post office with one prompt" width="1200" height="630" />
+        <img src="img/cover-v2.jpg" alt="Painted post office gate with a red Chitthi Ghar sign, and the words: I built this 3D post office with AI" width="1200" height="630" />
       </figure>
 
       <div class="prose">
@@ -213,16 +222,17 @@
             <li>List the <a href="#list">8 reference photos</a> the 3D objects need.</li>
             <li>Ask <strong>Nano Banana</strong> to make them all in <a href="#nano-banana">one asset sheet</a>.</li>
             <li>Give that sheet and <a href="#master-prompt">one detailed prompt</a> to <strong>Claude Opus 5.6</strong> in Claude Code.</li>
-            <li>Let it build, test and fix. Mine took about <strong>36 minutes</strong>.</li>
+            <li>Let it build, test and fix. My first draft took about <strong>36 minutes</strong>.</li>
             <li>Say "Put it live". It went to <a href="https://nishtek.in/chitthi/">nishtek.in/chitthi</a> about 4 minutes later.</li>
+            <li>Use it yourself and <a href="#changes">ask for changes in rounds</a>. This is where the app got its gate, its people and its paper rack.</li>
           </ol>
         </div>
 
         <h2 id="result">What I made</h2>
-        <p><strong>Chitthi</strong> is a small 3D post office from the 1980s that runs in your browser. You type an inland letter on an old typewriter, fold it, write the address, stamp it and push it into a red letter box. Then you get a link to send on WhatsApp. Your friend opens the link, a cycle bell rings, and the letter slides under their door.</p>
+        <p><strong>Chitthi</strong> is a small 3D post office from the 1980s that runs in your browser. You open the gate, walk into a busy dak ghar and pick a paper: a simple chitthi, a postcard, an invitation or an official letter. You type it on an old typewriter, write the address, stamp it and push it into a red letter box. Then you get a link to send on WhatsApp. Your friend opens the link, a cycle bell rings, and the letter slides under their door.</p>
         <figure class="vid phone-vid">
-          <video controls playsinline preload="none" poster="media/poster.jpg" width="600" height="1298"><source src="media/chitthi-demo.mp4" type="video/mp4" /></video>
-          <figcaption>The full journey in 72 seconds, recorded from the live app at phone size. This clip has no sound; the app does.</figcaption>
+          <video controls playsinline preload="none" poster="media/poster-v2.jpg" width="600" height="1298"><source src="media/chitthi-demo-v2.mp4" type="video/mp4" /></video>
+          <figcaption>The full journey in 90 seconds, recorded from the updated app at phone size. This clip has no sound; the app does.</figcaption>
         </figure>
         <div class="cta-card">
           <div><p class="cta-title">Try it first</p><p>Send a chitthi to someone you haven't written to in years. Free, no login.</p></div>
@@ -235,10 +245,11 @@
           <tbody>
             <tr><td><strong>Nano Banana</strong></td><td>Made the reference images. It is Google's image model inside the Gemini app.</td><td>Free to start, with limits</td></tr>
             <tr><td><strong>Claude Opus 5.6</strong> in Claude Code</td><td>Planned, coded, tested and published the app.</td><td>Needs a paid Claude plan</td></tr>
+            <tr><td><strong><a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">earshot</a></strong></td><td>Helped make the final sounds. Claude Code can use it as a skill.</td><td>Free</td></tr>
             <tr><td><strong>GitHub Pages</strong></td><td>Hosts the finished site.</td><td>Free for public projects</td></tr>
           </tbody>
         </table></div>
-        <p>You don't need Blender, 3D models or a server. Every object in the app is made in code.</p>
+        <p>You don't need Blender, 3D models or a server. The room, the people and every object inside it are made in code. Only the gate and the envelope designs use painted images, which I added later.</p>
 
         <h2 id="list">Step 1: List the photos you need</h2>
         <p>If you just say "make a typewriter", AI makes an average typewriter. If you show it one, it can follow the shape, the colour and the wear. So the first job is a list of references. This was mine:</p>
@@ -307,7 +318,7 @@ Rules:
         </ol>
 
         <h2 id="master-prompt">Step 4: The master prompt (copy-paste)</h2>
-        <p>This is the full prompt I gave to Claude, word for word. I sent it once, with the asset sheet.</p>
+        <p>This is the full prompt I gave to Claude for the first draft, word for word. I sent it once, with the asset sheet. The changes I asked for later are in <a href="#changes">Step 8</a>.</p>
         <div class="prompt-box">
           <div class="prompt-head"><span>My exact prompt · Claude Opus 5.6</span><button type="button" class="copy-btn" data-copy="prompt4">Copy prompt</button></div>
           <pre id="prompt4" class="tall" tabindex="0">Build "Chitthi", a 3D web experience where I type an inland letter on a vintage typewriter in a 1980s Indian post office, post it in a red letter box, and send it to a friend as a link. They open it like a real letter. Create, test and deliver the working app.
@@ -393,15 +404,16 @@ Build order: get the full loop working with simple shapes first, then add detail
           <li><strong>It asks for honesty.</strong> "Finish with what works, what you could not test, any limits."</li>
         </ul>
 
-        <h2 id="what-claude-did">Step 5: What Claude did next</h2>
-        <p>I didn't write code or guide each step. In about 36 minutes, Claude built the loop, added the detail, played through the app in a real browser and fixed what it found. Here is how the references turned into the app:</p>
-        <figure class="ill"><img src="img/home.webp" alt="3D post office with a barred window, wooden counter with grille, typewriter on a desk and a red letter box beside a green door" width="1440" height="900" loading="lazy" /><figcaption>Reference 6 became the post office. The sun, dust, fan and clock are all live, and the clock shows your real time.</figcaption></figure>
-        <figure class="ill"><img src="img/write.webp" alt="Blue inland letter in a black typewriter with Hindi and English text and one type bar striking" width="1440" height="900" loading="lazy" /><figcaption>References 3 and 4: type bars hit the paper, and Hindi letters are struck as full syllables.</figcaption></figure>
-        <figure class="ill"><img src="img/address.webp" alt="Folded inland letter with handwritten name, place and PIN above a small address form" width="1440" height="900" loading="lazy" /><figcaption>References 1 and 8: the address side, with an original bicycle stamp instead of a real one.</figcaption></figure>
-        <figure class="ill"><img src="img/post.webp" alt="Stamped letter in front of the slot of a red letter box" width="1440" height="900" loading="lazy" /><figcaption>References 5 and 7: the postmark carries today's date and the sender's city.</figcaption></figure>
-        <figure class="ill"><img src="img/sealed.webp" alt="Sealed blue inland letter with postmark held in front of a green wooden door" width="1440" height="900" loading="lazy" /><figcaption>Your friend sees the name and postmark first, then taps to open.</figcaption></figure>
+        <h2 id="what-claude-did">Step 5: The first draft</h2>
+        <p>I didn't write code or guide each step. In about 36 minutes, Claude built the loop, added the detail, played through the app in a real browser and fixed what it found. This was the room it gave me:</p>
+        <figure class="ill"><img src="img/home.webp" alt="3D post office with a barred window, wooden counter with grille, typewriter on a desk and a red letter box beside a green door" width="1440" height="900" loading="lazy" /><figcaption>The first draft. Reference 6 became the post office. The sun, dust, fan and clock are all live, and the clock shows your real time.</figcaption></figure>
+        <p>And this is how the other references are used. These pictures are from the updated app:</p>
+        <figure class="ill"><img src="img/write-final.webp" alt="Blue inland letter in a black typewriter with Hindi and English text" width="1440" height="900" loading="lazy" /><figcaption>References 3 and 4: type bars hit the paper, and Hindi letters are struck as full syllables.</figcaption></figure>
+        <figure class="ill"><img src="img/address-final.webp" alt="Folded inland letter with handwritten name, place and PIN above a small address form" width="1440" height="900" loading="lazy" /><figcaption>References 1 and 8: the address side, with an original bicycle stamp instead of a real one. The paper texture came from my later images.</figcaption></figure>
+        <figure class="ill"><img src="img/post-final.webp" alt="Stamped letter in front of the slot of a red letter box" width="1440" height="900" loading="lazy" /><figcaption>References 5 and 7: the postmark carries today's date and the sender's city.</figcaption></figure>
+        <figure class="ill"><img src="img/sealed-final.webp" alt="Sealed blue inland letter with postmark held in front of a green wooden door" width="1440" height="900" loading="lazy" /><figcaption>Your friend sees the name and postmark first, then taps to open.</figcaption></figure>
 
-        <h3 id="problems">What went wrong on the way</h3>
+        <h3 id="problems">What went wrong in the first draft</h3>
         <p>It wasn't perfect at once. These are some real problems Claude found in its own tests and fixed:</p>
         <ul>
           <li><strong>The sound stayed silent</strong> on devices that use a different audio setting (48 kHz).</li>
@@ -449,8 +461,82 @@ Screenshot attached.
 Find the cause, fix it, then run the full loop again at phone and desktop size and show me the new screenshots. Do not change anything else.</pre>
         </div>
 
+        <h2 id="changes">Step 8: My changes after the first draft</h2>
+        <p>The first draft worked, but it was still a draft. The room was empty, there was only one kind of letter and the background sound was annoying. So I kept using it and kept telling Claude what I felt. These are my real messages, typos included. You don't need perfect English for this.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Round</th><th>What I asked for</th><th>Claude's working time</th></tr></thead>
+          <tbody>
+            <tr><td><strong>First draft</strong></td><td>The master prompt</td><td>About 36 min</td></tr>
+            <tr><td><strong>1</strong></td><td>4 types of letter, smoother motion, a working TV</td><td>About 71 min</td></tr>
+            <tr><td><strong>2</strong></td><td>New background sound</td><td>About 10 min</td></tr>
+            <tr><td><strong>3</strong></td><td>Gate opening, people, new logo, a real dak ghar</td><td>About 62 min</td></tr>
+            <tr><td><strong>4</strong></td><td>Fix the paper selection</td><td>A small fix</td></tr>
+          </tbody>
+        </table></div>
+        <p>So the honest total is <strong>about 3 hours</strong> of Claude's time, not 36 minutes.</p>
+
+        <h3 id="round-1">Round 1: More letters, smoother motion and a TV</h3>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Round 1</span><button type="button" class="copy-btn" data-copy="prompt18">Copy prompt</button></div>
+          <pre id="prompt18" tabindex="0">okay need to do few things make animations smoother checke nothing gets in between the main part of the user experience, also give option to select from post card, invitation card, simple chitthi or official letter, and I have embedd code is this possible to play the video on user demand on a old style tv placed in a corner only when user click on the tv knob it plays the video inside it [YOUTUBE EMBED CODE]</pre>
+        </div>
+        <figure class="ill"><img src="img/tv.webp" alt="Old wooden television with two knobs beside the red letter box in the 3D post office" width="1440" height="900" loading="lazy" /><figcaption>Turn the knob and my YouTube video plays inside the TV. Nothing loads from YouTube until you turn it, so the app stays light.</figcaption></figure>
+
+        <h3 id="round-2">Round 2: Fix the annoying sound</h3>
+        <p>In the first draft, Claude made every sound with code, and the background fan was more hiss than fan. I had the earshot skill installed, so I asked for that:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Round 2</span><button type="button" class="copy-btn" data-copy="prompt19">Copy prompt</button></div>
+          <pre id="prompt19" tabindex="0">the background sound you tried creating is too annoying make it again using /earshot:earshot</pre>
+        </div>
+        <p>earshot's sounds are modelled on public-domain recordings instead of being invented from noise. <strong>One tip:</strong> Claude can measure a sound but it can't enjoy one. Always listen yourself.</p>
+
+        <h3 id="round-3">Round 3: The big one</h3>
+        <p>This time I didn't only write. I also gave Claude <strong>15 new images</strong>: a gate, the front of a post office, an interior, a postman and four envelopes.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Round 3</span><button type="button" class="copy-btn" data-copy="prompt20">Copy prompt</button></div>
+          <pre id="prompt20" tabindex="0">I have added few more assets, make sure to use them, also changes are i dont like opening of the website it has to be a gate opening i have addedd the gate front and interior, als there must be people sitting and standing and movement must be there inside the dak ghar, also the logo chitthi is very basic and the selection method is in between the whole interior I don&#x27;t want them here make sure it should resemble actual dak ghar...</pre>
+        </div>
+        <p>This is what changed:</p>
+        <figure class="ill"><img src="img/gate-open.webp" alt="Open iron gate with a post office building behind it, a postman handing a letter to a woman and a sleeping dog" width="1440" height="900" loading="lazy" /><figcaption><strong>The opening.</strong> The loading screen is gone. The gate opens, you walk through the yard, the lock drops and the doors open into the room.</figcaption></figure>
+        <figure class="ill"><img src="img/home-final.webp" alt="3D post office with a postman, a woman at the counter, clerks, an old man reading a newspaper and a wooden desk with a typewriter" width="1440" height="900" loading="lazy" /><figcaption><strong>The room.</strong> Six people now work, wait and walk here, and the counters have proper Hindi boards. Compare it with the first draft in Step 5.</figcaption></figure>
+        <figure class="ill"><img src="img/rack.webp" alt="Wooden desk rack with four papers labelled official, invitation, postcard and chitthi in Hindi and English" width="1440" height="900" loading="lazy" /><figcaption><strong>Choosing a paper.</strong> The buttons in the middle of the room became a wooden rack on the desk, with my four envelope designs.</figcaption></figure>
+
+        <h3 id="layers">How flat pictures became a gate you walk through</h3>
+        <p>My gate and building were normal flat images. Claude cut them into pieces and stood each piece at a different distance, like the painted sets in a theatre. When the camera moves forward, near pieces move faster than far ones, and your eye believes the depth. The room behind the door is real 3D, and both share one camera, so there is no cut.</p>
+        <figure class="ill"><img src="img/layers.webp" alt="Six cut-out pieces: the red sign, two gate pillars, an iron gate, the post office front, two people talking and four envelopes" width="1600" height="800" loading="lazy" /><figcaption>Some of the pieces after cutting. Claude also replaced the real postal logos in my images with Chitthi's own sign and marks.</figcaption></figure>
+
+        <h3 id="round-4">Round 4: The bug that passed every test</h3>
+        <p>Claude had tested all four letters and everything passed. Then I tapped "Chitthi" and got the official letter.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Round 4</span><button type="button" class="copy-btn" data-copy="prompt21">Copy prompt</button></div>
+          <pre id="prompt21" tabindex="0">few changes here when selecting the chhitthi the official letter is getting selected and viceversa, i want the selection to be accurately correct</pre>
+        </div>
+        <p>The invisible buttons over the rack were in upside-down order. Claude's test pressed each button <em>by its name</em>, so it always got the right letter. A person taps <em>what they see</em>. Now the test taps the place on the screen where each paper appears, at four screen sizes.</p>
+        <div class="box tip"><p class="box-title">The biggest lesson</p><p>"All tests passed" only means the tests passed. Use your app with your own finger before you share it.</p></div>
+
+        <h3 id="better-feedback">How to ask for changes</h3>
+        <p>My messages were messy, but they said what I don't like and what I want instead. Adding pictures helped the most. Here is the same idea as a clean template:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Ask for a round of changes</span><button type="button" class="copy-btn" data-copy="prompt22">Copy prompt</button></div>
+          <pre id="prompt22" tabindex="0">I used the app. Here is what I want to change. Keep everything else as it is.
+
+1. I don't like: [WHAT, AND WHERE IN THE APP]
+   I want instead: [WHAT IT SHOULD DO OR FEEL LIKE]
+2. I don't like: [...]
+   I want instead: [...]
+
+New images attached: [1 = ..., 2 = ..., 3 = ...]. Use them for [WHERE].
+Remove any real logos, emblems, names or addresses in them and design original marks.
+
+Before you say it is done:
+- Go through the whole app the way a visitor would. Tap what is visible on the screen, not elements by their name in the code.
+- Check every option in every menu leads to the right result.
+- Test at phone, small phone, sideways and desktop size, and on a slow device.
+- Show me before and after screenshots, and tell me what you could not test.</pre>
+        </div>
+
         <h2 id="template">Master template for your own idea</h2>
-        <p>This is my prompt with the letter taken out. Fill in the <code>[brackets]</code>, attach your asset sheet and send it.</p>
+        <p>This is my prompt with the letter taken out, plus the lessons from my change rounds: people, a proper opening and no floating buttons. Fill in the <code>[brackets]</code>, attach your asset sheet and send it.</p>
         <div class="prompt-box">
           <div class="prompt-head"><span>Template · Any 3D "send it as a link" app</span><button type="button" class="copy-btn" data-copy="prompt7">Copy prompt</button></div>
           <pre id="prompt7" class="tall" tabindex="0">Build "[APP NAME]", a 3D web experience where I [WHAT THE USER DOES, STEP BY STEP] and send it to a friend as a link. They open it like [THE REAL-LIFE MOMENT]. Create, test and deliver the working app.
@@ -465,6 +551,9 @@ Model the objects in 3D; do not paste photos in as flat cutouts. If a photo is m
 - Three.js and GSAP, real lighting, soft shadows, detailed textures.
 - Place, time of day and light: [...]
 - Main object in the centre: [...]. Around it: [...]
+- People who belong there: [who sits, who stands, who walks], each with a small natural movement.
+- Opening: arrive from outside through [A GATE, A DOOR, A SHUTTER]. No plain loading screen.
+- Menus are real objects in the scene, [LIKE PAPERS ON A RACK], never buttons floating in the middle of the view.
 - Drag to look around within limits, so I never see an unfinished area.
 
 2. CAMERA RULES
@@ -501,6 +590,7 @@ Model the objects in 3D; do not paste photos in as flat cutouts. If a photo is m
 
 9. TEST AND DELIVER
 - Test the full loop in a real browser: create, send, open the link in a fresh browser, read, reply.
+- Tap what a visitor sees on the screen, not elements by their name in the code. Check that every choice gives the right result.
 - Check screenshots at phone and desktop sizes. Fix anything cropped, dark, blurry or unreadable.
 - Deliver a static site with relative paths that I can host on GitHub Pages.
 - Finish with what works, what you could not test, any limits, and all credits.
@@ -658,7 +748,7 @@ Rules for the build:
         <ul>
           <li><strong>Don't use real emblems, stamps or logos.</strong> Ask for original designs.</li>
           <li><strong>Remove real names and addresses</strong> from your reference photos.</li>
-          <li><strong>Check fonts and sounds.</strong> Ask Claude to list every source and its licence. My sounds were all made in code.</li>
+          <li><strong>Check fonts and sounds.</strong> Ask Claude to list every source and its licence. My final sounds are made with earshot and code, and the credits are in the app's README.</li>
           <li><strong>Tell people the truth about privacy.</strong> My app says it plainly: "Jiske paas link hai, woh chitthi padh sakta hai."</li>
         </ul>
 
@@ -668,12 +758,13 @@ Rules for the build:
           <details><summary>Is Claude Opus 5.6 free?</summary><p>Not in Claude Code. At the time of writing, Opus 5.6 works in the Claude apps and Claude Code on paid plans. The free plan gives you Sonnet 5.6 in the Claude apps.</p></details>
           <details><summary>Can I skip the reference images?</summary><p>Yes, but the objects will look more generic. The reference sheet gives Claude the exact shapes, fold lines and colours to follow.</p></details>
           <details><summary>Where is the letter saved?</summary><p>Inside the link itself, in the part after the # sign. It is not uploaded to a server. It is compressed, not locked, so anyone who has the link can read the letter.</p></details>
-          <details><summary>How long does it take?</summary><p>My build took about 36 minutes from pasting the brief to the finished app, and about 4 more minutes to go live. Yours can take more or less time depending on the idea.</p></details>
+          <details><summary>How long does it take?</summary><p>The first draft took about 36 minutes, and about 4 more to go live. With all my rounds of changes, Claude worked for about 3 hours in total. Yours can take more or less time depending on the idea.</p></details>
+          <details><summary>Can Claude use my own images in the app?</summary><p>Yes. I gave it 15 painted images after the first draft. Claude cut out the parts it needed, removed the real logos and used them for the gate, the building and the envelopes. Use only images you have the right to use.</p></details>
           <details><summary>Can I use this prompt for my own app?</summary><p>Yes. Copy it, change the idea and design your own art. Please do not copy real logos, government emblems or someone else's artwork.</p></details>
         </div>
 
         <h2 id="final">Your turn</h2>
-        <p>One asset sheet, one good prompt and one honest round of testing. That's the whole method. Pick an idea, change it to a memory from your own childhood, and build it.</p>
+        <p>One asset sheet, one good prompt, and then a few honest rounds of "I don't like this, do that instead". That's the whole method. Pick an idea, change it to a memory from your own childhood, and build it.</p>
         <p>Follow me on <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener">YouTube</a> for more simple AI guides. <em>Chitthi likhna mat bhoolna.</em></p>
         <div class="cta-card">
           <div><p class="cta-title">Built something?</p><p>Share it on Instagram and tag @nishkambhatia.</p></div>

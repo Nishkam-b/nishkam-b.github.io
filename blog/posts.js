@@ -3,11 +3,11 @@ window.NISHTEK_POSTS = [
   {
     slug: '3d-inland-letter-claude-opus-5-6',
     title: 'How I Built a 3D Inland Letter App with Nano Banana and Claude Opus 5.6',
-    excerpt: 'One asset sheet and one prompt made a 1980s post office where you type, stamp and send a chitthi as a link. Every step, the exact prompts, a master template and 10 ideas to build next.',
+    excerpt: 'A 1980s post office where you type, stamp and send a chitthi as a link. Every step from first draft to final, the exact prompts, a master template and 10 ideas to build next.',
     category: 'Vibe Coding',
     date: '2026-12-23',
-    readTime: '10 min read',
-    image: '/blog/3d-inland-letter-claude-opus-5-6/img/cover.jpg'
+    readTime: '13 min read',
+    image: '/blog/3d-inland-letter-claude-opus-5-6/img/cover-v2.jpg'
   },
   {
     slug: 'viral-new-year-reel',
