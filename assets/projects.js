@@ -237,5 +237,17 @@ window.PROJECTS = [
     description: 'Type an inland letter on an old typewriter in a 3D post office from the 1980s. Stamp it, post it and send it to a friend as a link. Works in Hindi and English, no login.',
     chips: ['3D Experience', 'Hindi + English', 'No Login'],
     date: 'Dec 2026'
+  },
+  {
+    title: 'Split It by Nishtek – Split big videos without uploading',
+    name: 'Split It',
+    url: 'https://nishtek.in/split-it/',
+    image: 'assets/projects/split-it.webp',
+    icon: 'clips',
+    color: '#1b36f5',
+    categories: ['Creators', 'Utilities'],
+    description: 'Split big videos into parts on your own Windows PC. Choose the cuts on a film strip, copy one line and paste it in PowerShell. It also compresses, trims, joins and converts. Uses FFmpeg, a free one-time install. Nothing is uploaded.',
+    chips: ['Video Splitter', 'Windows', 'No Upload'],
+    date: 'Dec 2026'
   }
 ];
