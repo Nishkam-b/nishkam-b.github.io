@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S7WQTK27LE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-S7WQTK27LE');
+</script>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide) | Nishtek</title>
+  <meta name="description" content="How I made RJ 13 AUTO, a 3D auto-rickshaw game set in Sri Ganganagar that runs in the browser. My real prompts, all the phases, the judge loop, real map data, multiplayer, crash damage, a master template and 10 game ideas." />
+  <meta name="keywords" content="make a 3D game with AI, Claude Opus 5.6 game, Claude Code tutorial, vibe coding game India, Three.js game prompt, RJ 13 AUTO, auto rickshaw game" />
+  <meta name="author" content="Nishkam Bhatia" />
+  <link rel="canonical" href="https://nishtek.in/blog/3d-city-game-with-claude/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://nishtek.in/blog/3d-city-game-with-claude/" />
+  <meta property="og:title" content="How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide)" />
+  <meta property="og:description" content="My real prompts, every phase from one auto to a full city, a master template and 10 game ideas." />
+  <meta property="og:image" content="https://nishtek.in/blog/3d-city-game-with-claude/img/cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="Nishtek AI" />
+  <meta property="article:published_time" content="2026-12-27" />
+  <meta property="article:modified_time" content="2026-12-27" />
+  <meta property="article:author" content="Nishkam Bhatia" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide)" />
+  <meta name="twitter:description" content="My real prompts, every phase from one auto to a full city, a master template and 10 game ideas." />
+  <meta name="twitter:image" content="https://nishtek.in/blog/3d-city-game-with-claude/img/cover.jpg" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316181d'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='26' fill='white'>NB</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script>
+    try { var t = localStorage.getItem('nb_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261210b" />
+  <link rel="stylesheet" href="/blog/blog.css?v=20261209b" />
+  <style>
+    .prompt-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); font-weight: 600; }
+    .copy-btn { border: 0; border-radius: 999px; padding: 8px 16px; font: 600 14px var(--display); background: var(--ink); color: var(--bg); cursor: pointer; flex: none; }
+    .copy-btn.done { background: var(--accent); color: var(--accent-ink); }
+    .prompt-box pre { margin: 0; padding: 18px; max-height: 460px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+    .prose .cta-card .btn-accent { background: #c5f063; color: #111; }
+    .prompt-box pre.tall { max-height: 560px; }
+    .copy-btn { min-height: 40px; }
+    .prose .prompt-box { margin-top: 1.1em; }
+    figure.vid video { display: block; width: 100%; height: auto; border-radius: 18px; background: #000; }
+    @media (max-width: 600px) { .prose table { font-size: 15px; line-height: 1.5; } .prose th, .prose td { padding: 10px 8px; } .prose th:first-child, .prose td:first-child { padding-left: 0; } .prose td { overflow-wrap: break-word; } }
+    .phone-vid video { display: block; width: min(320px, 100%); height: auto; margin: 0 auto; border-radius: 22px; background: #000; }
+    .phone-vid figcaption { text-align: center; }
+    .ideas { display: grid; gap: 10px; }
+    .idea { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .idea summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px 14px 14px; }
+    .idea summary::-webkit-details-marker { display: none; }
+    .idea summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--accent); }
+    .idea[open] summary::after { content: "–"; }
+    .idea .num { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font: 700 17px/40px var(--display); text-align: center; }
+    .idea b { display: block; line-height: 1.35; } .idea small { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); }
+    .prose .idea .prompt-box { margin: 0 14px 14px; box-shadow: none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide)",
+      "description": "How I made RJ 13 AUTO, a 3D auto-rickshaw game set in Sri Ganganagar that runs in the browser. My real prompts, all the phases, the judge loop, real map data, multiplayer, crash damage, a master template and 10 game ideas.",
+      "image": "https://nishtek.in/blog/3d-city-game-with-claude/img/cover.jpg",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "mainEntityOfPage": "https://nishtek.in/blog/3d-city-game-with-claude/",
+      "author": {
+        "@type": "Person",
+        "name": "Nishkam Bhatia",
+        "url": "https://nishtek.in/about/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Nishkam Bhatia",
+        "url": "https://nishtek.in/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nishtek.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://nishtek.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "3D City Game with Claude Opus 5.6"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to know coding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. I did not write any of the code. You need to describe what you want, play the game yourself and say clearly what feels wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need Unity, Unreal or Blender?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This game is made with web technology and runs in a normal browser. The autos, buildings, people and textures are generated by code. For a big commercial game, a proper engine is still the better choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long did it take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 10 hours of Claude working, spread over three days. The first drivable version took about 30 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Claude Code free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. At the time of writing it needs a paid Claude plan or an API account. A project this long uses a lot of your plan's limit, so build in phases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I put my own city in the game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. OpenStreetMap gives you real roads for most places, and you must show its credit. Small chowks and shops are often missing, so you will have to correct those yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not use Google Maps shop data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google's terms do not let you copy its map content into your own project. I used open data from OpenStreetMap and the Overture Maps Foundation instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does multiplayer need a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mine does not store anything on a server. A free public service introduces the players by room code, then their browsers talk directly. On some strict networks the connection can fail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will it work on phones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It has touch controls and lowers its graphics on slower devices. I tested phone screen sizes on a computer. Always try your own game on a real, cheaper phone too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I copy your prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Change the vehicle, the city and the story, and make it yours. Please do not copy real logos, brands or someone else's artwork."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip" href="#content">Skip to article</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c.7 5 4.5 8.8 9.5 9.5-5 .7-8.8 4.5-9.5 9.5-.7-5-4.5-8.8-9.5-9.5 5-.7 8.8-4.5 9.5-9.5Z"/></svg></span><span class="brand-word">nishtek<span class="brand-tld">.in</span></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#projects">Tools</a>
+        <a href="/#vault">Vault</a>
+        <a href="/#vault" data-jump="prompt">Prompts</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Switch light or dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="pill-cta" href="/#work"><span class="pill-label">Work with me</span> <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="article-wrap">
+    <article class="article">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Vibe Coding</nav>
+
+      <header>
+        <span class="tag">Vibe Coding</span>
+        <h1>How I Built a 3D City Driving Game with Claude Opus 5.6</h1>
+        <p class="dek">It started as one auto on an empty road. Three days later it had a real bazaar, passengers, races, friends, snow and dented metal. Here is every step, my real prompts, the mistakes, and templates you can copy for your own game.</p>
+        <div class="byline">
+          <img src="/assets/portrait-light.webp" alt="Nishkam Bhatia" width="40" height="40" />
+          <div><b>Nishkam Bhatia</b><time datetime="2026-12-27">27 Dec 2026</time> · 17 min read</div>
+        </div>
+      </header>
+
+      <figure class="hero-img">
+        <img src="img/cover.jpg" alt="Green and yellow auto-rickshaw in a 3D bazaar at golden hour, and the words: I built this 3D city game with AI" width="1200" height="630" />
+      </figure>
+
+      <div class="prose">
+        <div class="box tldr">
+          <p class="box-title">Quick answer</p>
+          <ol>
+            <li>Make <a href="#sheets">reference sheets</a> of your vehicle, buildings and people.</li>
+            <li>Ask Claude for <a href="#phase-1">one small thing you can play</a>: one auto, one road. Mine took about <strong>30 minutes</strong>.</li>
+            <li>Write <a href="#big-brief">one big plan</a> and build it <a href="#phases">phase by phase</a>. Never everything at once.</li>
+            <li>Use <a href="#judge">a strict AI judge and a team of specialists</a> to make it look better.</li>
+            <li>Add <a href="#real-map">real streets</a>, <a href="#multiplayer">friends</a>, <a href="#graphics">weather</a> and <a href="#crash">crash physics</a> in separate rounds.</li>
+            <li>Play every version yourself before you <a href="#publish">publish it</a>.</li>
+          </ol>
+          <p>In total: about <strong>10 hours</strong> of Claude working, over three days. I wrote zero lines of code.</p>
+        </div>
+
+        <h2 id="result">What I made</h2>
+        <p><strong>RJ 13 AUTO</strong> is a 3D driving game set in my city, Sri Ganganagar in Rajasthan. RJ 13 is our number plate code. You drive a green and yellow auto through the bazaar, pick up sawari, earn money, race other autos, jump ramps, or make a room and drive with friends. It opens in a browser. No download, no login.</p>
+        <figure class="vid">
+          <video controls playsinline preload="none" poster="media/poster.jpg" width="1024" height="576"><source src="media/rj13-demo.mp4" type="video/mp4" /></video>
+          <figcaption>40 seconds from the live game, recorded on a computer. This clip has no sound; the game does.</figcaption>
+        </figure>
+        <div class="cta-card">
+          <div><p class="cta-title">Play it first</p><p>The guide makes more sense after you have driven the auto once. W to go, S to brake, A and D to steer.</p></div>
+          <a class="btn btn-accent" href="https://nishtek.in/rj13/" target="_blank" rel="noopener">Play RJ 13 AUTO →</a>
+        </div>
+        <ul>
+          <li><strong>6 ways to play:</strong> Free Run, Pickup Sawari, Auto Race, Drive with Friends, Stunt Mode and a practice ground.</li>
+          <li><strong>A real city:</strong> streets around the station and Gol Bazaar follow the real map at true size.</li>
+          <li><strong>6 kinds of weather</strong>, day and night, traffic, people, cows and street dogs.</li>
+          <li><strong>Crash damage</strong> you can see, feel and pay to repair.</li>
+        </ul>
+
+        <h2 id="tools">What you need</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tool</th><th>What it did</th><th>Cost</th></tr></thead>
+          <tbody><tr><td><strong>Claude Opus 5.6 in Claude Code</strong></td><td>Planned, coded, tested and published the game.</td><td>Needs a <a href="https://claude.com/pricing" target="_blank" rel="noopener">paid Claude plan</a></td></tr>
+<tr><td><strong>An AI image tool</strong></td><td>For the reference sheets. Nano Banana in the Gemini app works well for this.</td><td>Free to start, with limits</td></tr>
+<tr><td><strong><a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">earshot</a></strong></td><td>Makes the sounds: engine, horn, crash, rain. Claude Code uses it as a skill.</td><td>Free</td></tr>
+<tr><td><strong><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></strong></td><td>Real roads of the city.</td><td>Free, credit required</td></tr>
+<tr><td><strong>GitHub Pages</strong></td><td>Hosts the finished game.</td><td>Free for public projects</td></tr></tbody>
+        </table></div>
+        <p>You also need a computer. A graphics card helps when you test. You do not need Unity, Unreal, Blender or bought 3D models.</p>
+
+        <h3 id="stack">The technology, in plain words</h3>
+        <p>You don't have to learn these. But put the names in your prompt, so Claude doesn't have to guess.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Its job in the game</th></tr></thead>
+          <tbody><tr><td><strong>Three.js</strong></td><td>Draws 3D in the browser. This is what you see.</td></tr>
+<tr><td><strong>React Three Fiber</strong></td><td>Lets Claude build the 3D world from small, separate parts.</td></tr>
+<tr><td><strong>Rapier</strong></td><td>The physics: weight, grip, falling, hitting. This is what you feel.</td></tr>
+<tr><td><strong>Zustand</strong></td><td>Remembers the state: money, fuel, mode, settings.</td></tr>
+<tr><td><strong>Vite</strong></td><td>Packs everything into a small website you can upload.</td></tr>
+<tr><td><strong>PeerJS</strong></td><td>Connects friends' browsers directly for multiplayer.</td></tr></tbody>
+        </table></div>
+
+        <h2 id="timeline">The honest timeline</h2>
+        <p>Most "AI made this game" posts show you the first prompt and the final result. This is what happened in between. Times are rounded, and cover Claude's working time.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Round</th><th>What was built</th><th>Time</th></tr></thead>
+          <tbody><tr><td><strong>1</strong></td><td>One auto on a practice road</td><td>about 30 min</td></tr>
+<tr><td><strong>2</strong></td><td>New name, menu and a full plan</td><td>about 6 min</td></tr>
+<tr><td><strong>3</strong></td><td>Game modes and the connected city</td><td>about 31 min</td></tr>
+<tr><td><strong>4</strong></td><td>Passenger rides, navigation and fares</td><td>about 20 min</td></tr>
+<tr><td><strong>5</strong></td><td>Traffic, people, day and night, fuel</td><td>about 43 min</td></tr>
+<tr><td><strong>6</strong></td><td>Stunt arena, garage and upgrades</td><td>about 37 min</td></tr>
+<tr><td><strong>7</strong></td><td>Saving, smaller download, polish</td><td>about 21 min</td></tr>
+<tr><td><strong>8</strong></td><td>Judge and specialists: the new look</td><td>about 1 hr 35 min</td></tr>
+<tr><td><strong>9</strong></td><td>Real streets, real shop names, Auto Race</td><td>about 1 hr 25 min</td></tr>
+<tr><td><strong>10</strong></td><td>Speed, multiplayer and better people</td><td>about 50 min</td></tr>
+<tr><td><strong>11</strong></td><td>Weather, film look and a new menu</td><td>about 50 min</td></tr>
+<tr><td><strong>12</strong></td><td>Crash damage and repairs</td><td>about 40 min</td></tr></tbody>
+        </table></div>
+        <p>Add the publishing, last checks and waiting, and it comes to about <strong>10 hours</strong>. The game was already live after round 7, on the first day.</p>
+
+        <h2 id="sheets">Step 1: Make your reference sheets</h2>
+        <p>If you write "make an auto-rickshaw", you get an average auto. If you show one from the front, side and back, with its parts and materials, Claude can follow the real shape. So I gave it sheets, not single photos. <strong>21 sheets</strong> in all: 5 at the start, 8 for the city and 8 more later for the new areas.</p>
+        <figure class="ill"><img src="img/sheet-auto.webp" alt="Asset sheet of a green and yellow auto-rickshaw with front, side and rear views, parts, colour options, materials and wireframes" width="1344" height="756" loading="lazy" /><figcaption>The first and most important sheet: four views, the parts, the materials and the colours.</figcaption></figure>
+        <figure class="ill"><img src="img/sheets.webp" alt="Six asset sheets: Sri Ganganagar landmarks, city transit hubs, regional vehicles, Indian city buildings, Indian citizens, and roundabouts" width="1800" height="1518" loading="lazy" /><figcaption>Six of the other sheets: landmarks, transport, vehicles, buildings, people and chowks.</figcaption></figure>
+        <p>Use this to make a sheet for your own game. Make one per subject:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Game asset sheet</span><button type="button" class="copy-btn" data-copy="prompt1">Copy prompt</button></div>
+          <pre id="prompt1" tabindex="0">Create one high-quality 3D asset sheet for a game. Subject: [GREEN AND YELLOW INDIAN AUTO-RICKSHAW].
+
+Layout: 16:9, plain light background, clear sections with short labels.
+Row 1, views: 3/4 view, front, side and rear of the same object, all at the same scale.
+Row 2, parts: 6 close-ups of parts that matter: [cabin frame, front fork and steering, rear axle, seats and dashboard, roof rack, spare parts].
+Row 3, materials and variations: 4 colour options, 5 material samples [painted metal, canvas, rubber, chrome, rust] and one wireframe view.
+
+Rules:
+- The object must keep the same shape, size and colour in every view.
+- Realistic wear: dust, scratches, faded paint.
+- Show everything whole. Nothing cropped.
+- No real logos, brand names, number plates, faces of real people or government emblems.
+- Keep text short and spelled correctly.</pre>
+        </div>
+        <div class="box tip"><p class="box-title">Which sheets to make first</p><ul>
+            <li><strong>The hero:</strong> the vehicle or character the player looks at all the time. Spend the most effort here.</li>
+            <li><strong>Buildings and street objects:</strong> shops, stalls, poles, signs.</li>
+            <li><strong>People and animals:</strong> body shapes, clothes, ages.</li>
+            <li><strong>Other vehicles and roads.</strong></li>
+          </ul></div>
+        <p>Claude does not paste these pictures into the game. It studies them and builds the shapes in code.</p>
+
+        <h2 id="setup">Step 2: Set up Claude Code</h2>
+        <ol class="steps">
+          <li><h3>Open the Claude desktop app</h3><p>Go to the <strong>Code</strong> tab. It can create files, run the game and look at it in a browser on your computer.</p></li>
+          <li><h3>Choose Claude Opus 5.6</h3><p>Pick it from the model menu.</p></li>
+          <li><h3>Start in a new, empty folder</h3><p>Your game stays separate from your other files.</p></li>
+          <li><h3>Check Node.js</h3><p>Claude needs this free program to run the game on your computer. Just ask: "Check if Node.js is installed. If not, tell me how to install it from the official site."</p></li>
+          <li><h3>Attach your sheets</h3><p>Send them in the <strong>same message</strong> as your first prompt.</p></li>
+        </ol>
+
+        <h2 id="phase-1">Step 3: Build one small thing you can play</h2>
+        <p>This is the most important step in the whole guide. My first brief described the full game, but it ended like this: <em>"Start with Phase 1. Build the complete driving prototype before attempting the city."</em></p>
+        <p>Why? If driving one auto on an empty road is not fun, a big city will not save it. This was my exact message, with 5 sheets attached:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact prompt · Phase 1</span><button type="button" class="copy-btn" data-copy="prompt2">Copy prompt</button></div>
+          <pre id="prompt2" class="tall" tabindex="0">PROJECT: TUK TUK - SRI GANGANAGAR
+You are the lead game developer for a 3D Indian city driving simulator called TUK TUK.
+Game vision
+Create a polished, playable 3D auto-rickshaw driving simulator set in Sri Ganganagar, Rajasthan, India.
+The player drives a traditional green and yellow Indian auto-rickshaw through recognizable city locations, picks up passengers, completes rides and earns money.
+Technology
+
+* React + Vite
+* Three.js using React Three Fiber
+* Rapier physics
+* Zustand for game state
+* HTML/CSS for game UI
+
+Development phases
+Phase 1: Driving prototype
+
+* Build a detailed 3D green and yellow auto-rickshaw.
+* Third-person follow camera.
+* Realistic acceleration, braking, steering and reverse.
+* Vehicle suspension and wheel rotation.
+* Keyboard controls: WASD and arrow keys.
+* Mobile touch controls.
+* Collision detection.
+* Speedometer.
+
+Phase 2: Sri Ganganagar city
+Create a stylized but recognizable Indian city environment.
+Include:
+
+* Jawahar Nagar
+* Indira Vatika
+* Meera Chowk
+* Sukhadia Circle
+* Birbal Chowk
+* Gol Bazaar
+* Sri Ganganagar Railway Station
+* Nehru Park
+
+Create recognizable landmark buildings and signage. Use Indian shopfronts, Hindi signs, street vendors, electric poles, trees, traffic and realistic road markings.
+Build a connected road network rather than isolated scenes.
+Phase 3: Gameplay
+
+* Passenger pickup and drop missions.
+* Destination markers.
+* Fare calculation based on distance.
+* Passenger satisfaction.
+* Traffic AI.
+* Pedestrians.
+* Fuel system.
+* Money and upgrades.
+* Mission completion screen.
+
+Phase 4: Polish
+
+* Day/night cycle.
+* Indian ambient sounds.
+* Auto horn.
+* Engine sounds.
+* Traffic sounds.
+* Dust particles.
+* Better lighting and shadows.
+* Pause menu.
+* Main menu.
+* Save game progress.
+
+Visual direction
+Aim for polished casual 3D simulator graphics.
+Use:
+
+* Warm Rajasthan sunlight.
+* Detailed Indian streets.
+* Attractive green/yellow auto-rickshaw.
+* Natural colors and shadows.
+* Smooth animations.
+* Premium game HUD.
+
+Important development rules
+
+1. Always keep the game playable after each phase.
+2. Do not use placeholder cubes for the final auto.
+3. Keep performance optimized.
+4. Use modular components.
+5. Never break existing working features when adding new ones.
+6. Test driving, collisions and camera behavior before moving to the next phase.
+7. Keep the game browser-compatible.
+8. Use original or appropriately licensed assets.
+
+Start with Phase 1. Build the complete driving prototype before attempting the city.
+
+physics should be top notch use /earshot:earshot for sound effects</pre>
+        </div>
+        <figure class="ill"><img src="img/prototype.webp" alt="Simple 3D auto-rickshaw driving at 35 km/h on an empty road with round trees and painted walls" width="1280" height="720" loading="lazy" /><figcaption>After about 30 minutes: one auto, one road, a camera, a speedometer and real driving. Plain, but already fun.</figcaption></figure>
+
+        <h3 id="physics">Why the driving feels real</h3>
+        <p>Many first games move the vehicle like a sliding box. Mine has a small physics model with real units. These are some of its actual numbers:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Part</th><th>What the game calculates</th></tr></thead>
+          <tbody><tr><td><strong>Weight</strong></td><td>430 kg for the auto and driver, and 65 kg more for each passenger. A full auto really is slower.</td></tr>
+<tr><td><strong>3 wheels</strong></td><td>One steering wheel in front and two driving wheels at the back, each with its own grip.</td></tr>
+<tr><td><strong>Suspension</strong></td><td>About 17 cm of movement, so it dips when you brake and leans when you turn.</td></tr>
+<tr><td><strong>Engine and gears</strong></td><td>4 forward gears, and power that changes with engine speed.</td></tr>
+<tr><td><strong>Steering</strong></td><td>Turns less at high speed, so the auto stays on its wheels.</td></tr></tbody>
+        </table></div>
+        <p>The physics runs 120 times every second, no matter how fast your screen is. Use this to ask for the same quality:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Vehicle physics</span><button type="button" class="copy-btn" data-copy="prompt3">Copy prompt</button></div>
+          <pre id="prompt3" tabindex="0">Build the physics for [VEHICLE] as its own module, with no drawing code inside it.
+
+- Use real units: kilograms, metres, seconds, newtons. Look up typical values for this kind of vehicle and tell me which ones you estimated.
+- Model weight and balance, each wheel's grip, suspension, engine power and gears, brakes and air drag.
+- Keep every number in one settings file, so upgrades and tuning never need code changes.
+- Run physics at a fixed rate, separate from the screen's frame rate.
+- Write automatic driving tests that run without a screen: top speed, braking distance, a hard turn at speed, a ramp, a speed breaker, hitting a wall, hitting a light object and reversing.
+- It must never flip, sink into the road or bounce for no reason.
+
+Then let me drive it. I will tell you if it feels too heavy, too slippery or too slow.</pre>
+        </div>
+
+        <h2 id="big-brief">Step 4: Write the big plan</h2>
+        <p>Only after the auto was fun did I send the full plan. It is long, and that is fine. The two lines that matter most are near the top: <strong>"Preserve the existing working game. Do not rebuild the project from scratch."</strong></p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact prompt · The full game plan</span><button type="button" class="copy-btn" data-copy="prompt4">Copy prompt</button></div>
+          <pre id="prompt4" class="tall" tabindex="0">RJ 13 AUTO: SRI GANGANAGAR CITY SIMULATOR
+Major Game Expansion and Product Direction
+You are the lead game developer, technical architect and game designer for RJ 13 AUTO.
+We already have a working 3D auto-rickshaw driving prototype. The player can drive, accelerate, steer and control the auto.
+YOUR FIRST PRIORITY: Preserve the existing working game. Do not rebuild the project from scratch.
+Rename the game to:
+RJ 13 AUTO
+Sri Ganganagar City Simulator
+Tagline: Apni City. Apna Auto. Apni Sawari.
+1. CORE GAME MODES
+Create three fully functional game modes.
+MODE A: FREE RUN
+
+* Explore the entire Sri Ganganagar city.
+* No missions or timers.
+* Free driving.
+* Realistic traffic.
+* Pedestrians and street life.
+* Day/night cycle.
+* Fuel stations.
+* City exploration and landmark discovery.
+* Save player progress.
+
+MODE B: STUNT MODE
+Create a separate stunt experience.
+Features:
+
+* Ramps.
+* Mega jumps.
+* Drift challenges.
+* Speed trials.
+* Air-time scoring.
+* Landing accuracy.
+* Stunt combinations.
+* Checkpoint challenges.
+* Leaderboard and high scores.
+* Unlockable auto skins and upgrades.
+
+Create dedicated stunt areas, without damaging the main city map.
+MODE C: PICKUP SAWARI
+This is the main career gameplay mode.
+The player acts as an auto-rickshaw driver.
+Gameplay:
+
+1. Player goes online.
+2. A passenger request appears.
+3. Display pickup and drop locations.
+4. Display passenger count, distance and estimated fare.
+5. Player accepts or rejects.
+6. Navigation guides the player to pickup.
+7. Passenger gets into the auto.
+8. Navigation guides the player to destination.
+9. Player drops the passenger.
+10. Calculate earnings and show ride completion screen.
+
+Add:
+
+* Random ride requests.
+* Passenger pickup animations.
+* Passenger drop animations.
+* Fare calculations.
+* Passenger satisfaction.
+* Ride history.
+* Daily earnings.
+* Driver rating.
+* Distance travelled.
+* Mission bonuses.
+* Optional tips.
+
+2. CITY: SRI GANGANAGAR, RAJASTHAN
+The main city map must represent Sri Ganganagar.
+Create a connected, explorable city with a believable road network.
+MANDATORY LOCATIONS:
+Residential:
+
+* Riddhi Siddhi Enclave
+* Vinoba Basti
+* Purani Abadi
+* Block Area
+* RIICO Industrial Area
+
+Education:
+
+* Jain College
+* Tantia University
+* Andh Vidyalaya
+
+Hospital:
+
+* Jan Seva Hospital
+
+Chowks and circles:
+
+* Chahal Chowk
+* Shiv Chowk
+* Sukhadia Circle
+* Birbal Chowk
+* Meera Chowk
+* Ambedkar Chowk
+
+Commercial and transport:
+
+* Gol Bazaar
+* Sri Ganganagar Railway Station
+* Bus Adda
+
+Every location must:
+
+* Exist as a named landmark in the game world.
+* Have a recognizable building or environment.
+* Have an accessible road connection.
+* Be available as a pickup and drop destination.
+* Appear in the navigation and destination selection system.
+
+Do not create these locations as floating labels or isolated pins. They must exist in the actual 3D world.
+3. GEOGRAPHICAL ACCURACY
+Build the city using real geographical references.
+Use a configurable city coordinate system.
+Create:
+
+* Main arterial roads.
+* Secondary roads.
+* Residential streets.
+* Market streets.
+* Roundabouts and intersections.
+* Railway and bus station access.
+* Industrial roads.
+
+Keep landmark positions geographically sensible.
+If map data is available, use OpenStreetMap data to establish road geometry and approximate landmark positions.
+Use original game assets and appropriately licensed map data.
+Do not invent exact building dimensions. Use reasonable approximations where real measurements are unavailable.
+Create a central CityMap configuration so landmarks can be repositioned without rewriting gameplay code.
+4. OLA / UBER INSPIRED DRIVER INTERFACE
+Create a modern driver application interface integrated into the game.
+Visual design:
+
+* Modern Indian ride-hailing app.
+* Clean white and dark interface.
+* Green accent color.
+* Clear typography.
+* Rounded cards.
+* Interactive map.
+* Minimal visual clutter.
+* Responsive layout.
+
+Screens:
+A. DRIVER HOME
+
+* Online/offline toggle.
+* Today's earnings.
+* Rides completed.
+* Distance driven.
+* Driver rating.
+* Go Online button.
+
+B. NEW RIDE REQUEST
+
+* Pickup location.
+* Drop location.
+* Passenger count.
+* Pickup distance.
+* Total trip distance.
+* Estimated fare.
+* Estimated journey time.
+* Accept and reject buttons.
+* Request countdown.
+
+C. NAVIGATION
+
+* Interactive city map.
+* Current auto location.
+* Pickup marker.
+* Destination marker.
+* Route polyline.
+* Distance remaining.
+* Estimated arrival time.
+* Turn-by-turn instructions.
+* Recalculate route when player deviates.
+
+D. PASSENGER ONBOARD
+
+* Passenger pickup confirmation.
+* Start ride button.
+* Destination information.
+* Navigation.
+* Fare estimate.
+
+E. RIDE COMPLETED
+
+* Fare earned.
+* Base fare.
+* Distance fare.
+* Time bonus.
+* Tip.
+* Passenger rating.
+* Continue button.
+
+5. GAME ECONOMY
+Create a persistent economy.
+The player starts with:
+
+* One basic auto.
+* ₹500 starting balance.
+* No premium upgrades.
+
+Earn money from:
+
+* Completed rides.
+* Stunt challenges.
+* Ride bonuses.
+* Passenger tips.
+
+Spend money on:
+
+* Better autos.
+* Auto paint and skins.
+* Engine upgrades.
+* Better tyres.
+* Suspension upgrades.
+* Horns.
+* Decorations.
+
+Store progress locally.
+6. WORLD DETAILS
+Make Sri Ganganagar feel like an actual Rajasthan city.
+Add:
+
+* Hindi shop signage.
+* Local markets.
+* Tea stalls.
+* Fruit shops.
+* Vegetable vendors.
+* Petrol pumps.
+* Streetlights.
+* Electricity poles.
+* Traffic signals.
+* Buses.
+* Motorcycles.
+* Cars.
+* Tractors.
+* Cows.
+* Street dogs.
+* Pedestrians.
+* Roadside dhabas.
+* Rajasthan-style architecture.
+* Local advertisements.
+
+Use appropriate environmental audio:
+
+* Auto horn.
+* Engine sound.
+* Traffic.
+* Market ambience.
+* Pedestrian sounds.
+* Railway and bus station ambience.
+
+7. MAP AND NAVIGATION ARCHITECTURE
+Create a reusable map system.
+It must support:
+
+* All mandatory landmarks.
+* Current player position.
+* Pickup location.
+* Drop location.
+* Route calculation.
+* Distance calculation.
+* Estimated travel time.
+* Route recalculation.
+* Destination search.
+
+Use a navigation graph or suitable pathfinding system based on the actual road network.
+The map displayed in the ride-hailing interface must represent the same city coordinate system as the 3D world.
+Do not use an unrelated decorative map.
+8. TECHNICAL REQUIREMENTS
+First inspect the existing project.
+Understand:
+
+* Existing framework.
+* Existing rendering engine.
+* Existing vehicle controller.
+* Existing physics.
+* Existing camera.
+* Existing input controls.
+
+Reuse existing components wherever possible.
+Keep the architecture modular:
+
+* GameManager
+* GameModeManager
+* VehicleController
+* CityManager
+* CityMap
+* LandmarkManager
+* TrafficManager
+* PedestrianManager
+* RideManager
+* PassengerManager
+* NavigationManager
+* EconomyManager
+* SaveManager
+* HUDManager
+
+Use the project's existing technology unless a migration is genuinely necessary.
+Do not replace a functioning physics system just to follow a preferred technology stack.
+9. DEVELOPMENT ORDER
+Implement in this order:
+Phase 1: Rename game and create polished main menu.
+Phase 2: Create mode selection for Free Run, Stunt Mode and Pickup Sawari.
+Phase 3: Expand the city map and implement all mandatory landmarks.
+Phase 4: Create the driver application interface.
+Phase 5: Build the complete passenger request and pickup/drop system.
+Phase 6: Implement navigation and fare calculations.
+Phase 7: Add traffic, pedestrians and environmental details.
+Phase 8: Implement stunts and rewards.
+Phase 9: Save system, optimization and final polish.
+After each phase:
+
+* Run the project.
+* Test all existing controls.
+* Test collisions and camera.
+* Fix runtime errors.
+* Verify that previous functionality still works.
+
+Do not leave fake buttons, non-functional screens or decorative-only features.
+FINAL OBJECTIVE
+Deliver a polished, playable browser-based 3D game called RJ 13 AUTO.
+The player must be able to:
+
+* Explore Sri Ganganagar freely.
+* Complete stunt challenges.
+* Work as an auto-rickshaw driver.
+* Accept passenger requests.
+* Navigate between real city landmarks.
+* Drop passengers.
+* Earn and spend money.
+* Save progress.
+
+Start by auditing the current codebase. Then create an implementation plan and execute Phase 1 without breaking the working driving prototype.</pre>
+        </div>
+        <h3 id="why-works">Why this plan works</h3>
+        <ul>
+          <li><strong>It protects what works.</strong> Claude had to study the project before changing it.</li>
+          <li><strong>It gives an order.</strong> Nine phases, and tests after each one.</li>
+          <li><strong>It bans fakes.</strong> "Do not leave fake buttons, non-functional screens or decorative-only features." Without this line, AI likes to add buttons that do nothing.</li>
+          <li><strong>It describes play, not code.</strong> "Passenger gets into the auto. Navigation guides the player to destination."</li>
+          <li><strong>It asks for one map.</strong> The road you see, the small map and the navigation all read the same data, so they can never disagree.</li>
+        </ul>
+
+        <h2 id="phases">Step 5: Build it phase by phase</h2>
+        <p>After each phase, Claude tested the game and offered the next step. I picked one. That's why most of my messages here are just one line:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>My message</th><th>What I got</th></tr></thead>
+          <tbody><tr><td><strong>"Mode selection, then the city; places without a pin get provisional spots"</strong></td><td>A connected city with 18 named places. Any place can be reached from any other by road.</td></tr>
+<tr><td><strong>"Phases 4 to 6: driver app, pickups, navigation and fares"</strong></td><td>Go online, get a request, pick up the passenger, follow the route, earn.</td></tr>
+<tr><td><strong>"Phase 7: traffic, pedestrians, day and night, and fuel. No garage yet"</strong></td><td>Vehicles that follow signals, people who walk, cows that don't care.</td></tr>
+<tr><td><strong>"Stunt arena, scoring, trials, garage and upgrades"</strong></td><td>Ramps, 8 trials, paint, engines and horns.</td></tr>
+<tr><td><strong>"Save hardening, smaller download and final polish"</strong></td><td>Progress that survives a refresh, and a lighter game.</td></tr></tbody>
+        </table></div>
+        <figure class="ill"><img src="img/ride-request.webp" alt="Game screen with a phone-style card offering a 38 rupee ride for two people from Kedar Chowk to Kotwali Police Station, with Accept and Decline buttons" width="1280" height="720" loading="lazy" /><figcaption>Pickup Sawari. The phone card shows the fare, the passengers, the distance and the route on the real game map.</figcaption></figure>
+        <figure class="ill"><img src="img/race-stunt.webp" alt="Left: autos lined up under a start banner. Right: an auto going over a dirt ramp in the stunt arena" width="1800" height="506" loading="lazy" /><figcaption>Auto Race and Stunt Mode. Both use the same auto and the same physics, so nothing had to be built twice.</figcaption></figure>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Next phase</span><button type="button" class="copy-btn" data-copy="prompt5">Copy prompt</button></div>
+          <pre id="prompt5" tabindex="0">Phase [NUMBER] only: [WHAT TO BUILD, IN ONE LINE]. Do not start the next phase.
+
+Before you start: read the plan and the code you will touch. Tell me in 3 lines what will change.
+
+While building:
+- Reuse what exists. Keep driving, camera and controls exactly as they are.
+- Every button you show must work.
+
+Before you say it is done:
+- Run all the older tests as well as the new ones.
+- Play it in a real browser at computer size and phone size, and look at the screenshots.
+- Check that it still runs smoothly, and compare with the speed before this phase.
+- Tell me what works, what you could not test and what you suggest next. Then wait for me.</pre>
+        </div>
+
+        <h2 id="judge">Step 6: Make it look good with a strict judge</h2>
+        <p>At this point the game worked, but it looked like a toy: flat walls, clay cows, round green trees. If you just ask for "better graphics", everything improves a little and nothing improves a lot. So I tried a method I had read about:</p>
+        <ol>
+          <li>Take the same <strong>13 screenshots</strong> every time: street, auto, driver's seat, shops, road, person, cow, bus, car, bike, landmark and night.</li>
+          <li>A <strong>fresh judge</strong> sees only the pictures. It scores them and lists the flaws, worst first.</li>
+          <li><strong>Seven specialists</strong> fix those flaws. Each owns one area: auto, cockpit, buildings, road, props, vehicles, or people and animals.</li>
+          <li>A <strong>new judge</strong>, who has never seen the old version, scores it again.</li>
+        </ol>
+        <div class="box tip"><p class="box-title">Why a new judge every time?</p><p>Whoever builds something stops seeing its mistakes. That is true for people and for AI. A fresh judge has nothing to defend.</p></div>
+        <p>The first judge was brutal. Some of its comments: people, cows and trees "visibly assembled from capsules, balls and boxes", the driver's hands were "two smooth orange lumps", and tree tops were "a few faceted green lumps with no leaves". It was right.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Realism, out of 10</th><th>Before</th><th>Round 1</th><th>Round 2</th></tr></thead>
+          <tbody><tr><td><strong>Overall</strong></td><td>3.5</td><td>5.5</td><td><strong>6.0</strong></td></tr>
+<tr><td><strong>Driver's seat</strong></td><td>3.5</td><td>6</td><td>6.5</td></tr>
+<tr><td><strong>Buildings and shops</strong></td><td>3.5</td><td>6</td><td>6.5</td></tr>
+<tr><td><strong>Traffic</strong></td><td>2.5</td><td>4.5</td><td>5.5</td></tr>
+<tr><td><strong>People</strong></td><td>2.5</td><td>3.5</td><td>4.5</td></tr>
+<tr><td><strong>Animals</strong></td><td>2</td><td>4.5</td><td>5</td></tr></tbody>
+        </table></div>
+        <figure class="ill"><img src="img/before-after.webp" alt="Before and after pairs of the street view, driver seat, shops and cow, changing from flat cartoon colours to weathered realistic surfaces" width="1600" height="1800" loading="lazy" /><figcaption>Same places, same camera. Left: before the judge. Right: after two rounds.</figcaption></figure>
+        <p>The target was 6, so we stopped at 6. The judge also gave an honest limit: a game drawn only with code may reach about 7 to 7.5. Faces, hands and hair are the hardest. Remember that these are an AI judge's scores. They are good for comparing versions, but they don't prove that people will like it.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Strict judge</span><button type="button" class="copy-btn" data-copy="prompt6">Copy prompt</button></div>
+          <pre id="prompt6" tabindex="0">Do not change anything yet.
+
+1. Write a script that takes the same [13] screenshots of my game every time, from fixed camera positions: [street, hero vehicle front and side, driver's view, shops, road close-up, person, animal, each traffic vehicle, one landmark, night].
+
+2. Start a fresh subagent as a STRICT JUDGE. Give it only the screenshots, not the code and not your opinion. It must return:
+- A realism score out of 10, and a separate score for how good it looks as a stylised game.
+- A score for each area.
+- The flaws in each area, worst first. For each: which screenshot, what is wrong, what the real thing looks like.
+- Mark each one as MISTAKE (broken) or STYLE GAP (too simple).
+- The highest score this kind of game can honestly reach, and why.
+It must not be polite and must not guess what it cannot see.
+
+3. Show me the report. Wait for my go-ahead.</pre>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Specialists and rounds</span><button type="button" class="copy-btn" data-copy="prompt7">Copy prompt</button></div>
+          <pre id="prompt7" tabindex="0">Fix the judge's list with a team, for up to [3] rounds. Stop when realism reaches [6], or when a round improves it by less than 0.5.
+
+- One subagent per area: [hero vehicle, cockpit, buildings, road, props and trees, traffic, people and animals]. Each owns its own files and must not edit anyone else's.
+- Agree on shared things first: light, colour palette, dust level, texture scale. Everything must look like one world.
+- Each specialist fixes the worst flaws first, looks at their own screenshots and repeats.
+- When all are done, combine the work, run every test and compare the speed. If it got slow, fix that before judging.
+- Then use a NEW judge that has not seen earlier rounds or scores.
+- Keep a score table and a before-and-after picture for every round.
+- Keep a backup of the version before this work. Do not touch the live site.</pre>
+        </div>
+        <p><strong>One warning:</strong> a team of agents uses much more of your plan than one normal message. Get the game working first and do this once.</p>
+
+        <h2 id="real-map">Step 7: Put real streets in the game</h2>
+        <p>Then I asked what every Ganganagar person would ask:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Real city</span><button type="button" class="copy-btn" data-copy="prompt8">Copy prompt</button></div>
+          <pre id="prompt8" tabindex="0">what if I want to make the city look realistic like making it match the ganganagar map? and google maps shop data</pre>
+        </div>
+        <p>Claude told me two useful things. First, Google Maps data can't be copied into a game, so we used <strong>OpenStreetMap</strong> for roads, and the <strong>Overture Maps Foundation</strong> for building outlines and shop names. Second, start with <strong>one real area</strong>, not the whole city. We did the station and the bazaar, then moved south to Sukhadia Circle.</p>
+        <figure class="ill"><img src="img/real-map.webp" alt="Left: OpenStreetMap streets and building outlines near Sri Ganganagar station. Right: the same streets on the game map" width="1800" height="640" loading="lazy" /><figcaption>Left: the real street data. Right: the map inside the game. Map data © OpenStreetMap contributors, Overture Maps Foundation.</figcaption></figure>
+        <figure class="ill"><img src="img/bazaar.webp" alt="Six views of the game city with streets, a red market gate, a roundabout and shops with English and Hindi boards" width="1600" height="1350" loading="lazy" /><figcaption>The same area while driving. Street positions are real. How each building looks is imagined.</figcaption></figure>
+        <p><strong>What the map doesn't know:</strong> of my 18 places, only 4 were in OpenStreetMap. The rest got sensible provisional spots, clearly marked in one settings file, so they can be corrected later without touching the game. This is where your local knowledge beats any AI.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Real streets</span><button type="button" class="copy-btn" data-copy="prompt9">Copy prompt</button></div>
+          <pre id="prompt9" tabindex="0">I want part of [CITY] in the game at true size. Start with one area only: [STATION TO MARKET, ABOUT 500 x 500 METRES].
+
+- Get road shapes and names from OpenStreetMap, and building outlines and place names from open data such as Overture Maps. Do not copy anything from Google Maps.
+- Check each source's licence. Show the required credit inside the game, wherever the map is visible.
+- Put all places and roads in one settings file. The 3D city, the small map and the navigation must all read from it.
+- Mark every position you had to guess as "provisional" and give me the list, so I can correct it.
+- Shop boards: plain text names only, no logos. Make it easy to remove a shop if an owner asks.
+- Test that every place can be reached by road from every other place, and drive some of the routes with the real physics.
+- Show me the real map and the game map side by side.</pre>
+        </div>
+
+        <h2 id="multiplayer">Step 8: Add friends and make it faster</h2>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Speed and multiplayer</span><button type="button" class="copy-btn" data-copy="prompt10">Copy prompt</button></div>
+          <pre id="prompt10" tabindex="0">make the game fast and make multiplayer option also make sure charector looks real real physics and everything is checked before publishing</pre>
+        </div>
+        <p>One friend makes a room and shares a 5-letter code or a link. Up to 6 people can drive together and race.</p>
+        <ul>
+          <li><strong>No game server.</strong> A free public service introduces the browsers, then they talk directly to each other.</li>
+          <li><strong>Only small messages travel:</strong> where each auto is, how fast it moves and where it points. Your computer draws the rest.</li>
+          <li><strong>The limits:</strong> some office or college networks block direct connections. And people in a room can see each other's internet address, so share the code only with people you know. The game says this on the join screen.</li>
+        </ul>
+        <figure class="ill"><img src="img/phone.webp" alt="Three phone screens: a friends room with code, the driver app with Go online button, and the stunt arena, each with steering, brake and race buttons" width="1170" height="780" loading="lazy" /><figcaption>Phone size: a friends' room, Pickup Sawari and Stunt Mode, with touch buttons for race and brake.</figcaption></figure>
+        <h3 id="speed">What keeps a big city fast</h3>
+        <ul>
+          <li><strong>Draw copies together.</strong> A hundred windows of the same type are sent to the graphics card as one job.</li>
+          <li><strong>Build only what is near.</strong> Streets load around you and disappear behind you.</li>
+          <li><strong>Use less detail far away.</strong> My first trees alone made the scene very heavy, long before the city existed.</li>
+          <li><strong>Prepare during loading.</strong> The first drive froze for about 23 seconds while the graphics card prepared its materials. Now that happens behind the loading screen and takes less time.</li>
+          <li><strong>Let the game adjust itself.</strong> On a slow device it lowers the picture resolution first.</li>
+        </ul>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Make it fast</span><button type="button" class="copy-btn" data-copy="prompt11">Copy prompt</button></div>
+          <pre id="prompt11" tabindex="0">Make the game faster without making it look worse.
+
+1. Measure first. Record frames per second, the worst freeze, loading time and download size, on High and Low graphics, at computer and phone size. Test the busiest street, at day and at night.
+2. Find the 5 biggest costs. Show me the numbers, not guesses.
+3. Fix them one at a time and measure after each fix. Undo any fix that does not help.
+4. Compare screenshots before and after. If something looks worse, tell me.
+5. Finish with one table: before, after and what you changed. Say which device you measured on and what I should still test on a real phone.</pre>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Multiplayer without a server</span><button type="button" class="copy-btn" data-copy="prompt12">Copy prompt</button></div>
+          <pre id="prompt12" tabindex="0">Add "Play with friends" for up to [6] players. No login and no database.
+
+- One player makes a room and gets a short code and a link. Others join with it.
+- Connect the browsers directly (WebRTC). Use a free public service only to introduce them. Tell me which one, and what happens if it is down.
+- Send small position updates and smooth the movement between them, so nobody jumps around.
+- Everyone gets the same weather, time of day and race start.
+- Handle these cases: a player joins late, loses connection, closes the tab, or the room's maker leaves.
+- Say on the join screen that players connect directly and should share the code only with people they know.
+- Test with three separate browsers at the same time, one at phone size.</pre>
+        </div>
+
+        <h2 id="graphics">Step 9: Give it a film look</h2>
+        <p>For this round I sent Claude a list of 12 graphics techniques. The nice part is that each line says what the technique <em>does for the eye</em>. You can use the same list for any 3D project:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Technique</th><th>What it gives you</th></tr></thead>
+          <tbody><tr><td><strong>Procedural noise</strong></td><td>White paper becomes snow</td></tr>
+<tr><td><strong>Normal maps</strong></td><td>Tyre tracks look pressed in</td></tr>
+<tr><td><strong>Roughness map</strong></td><td>Ice shines, rubber doesn't</td></tr>
+<tr><td><strong>Ambient occlusion</strong></td><td>Soft shade in corners and under things</td></tr>
+<tr><td><strong>HDRI sky</strong></td><td>The evening light comes in</td></tr>
+<tr><td><strong>Soft shadows</strong></td><td>Trees and buildings fall softly on the road</td></tr>
+<tr><td><strong>Planar reflection</strong></td><td>Water and puddles become a mirror</td></tr>
+<tr><td><strong>Subsurface scattering</strong></td><td>Snow glows from inside</td></tr>
+<tr><td><strong>Particles</strong></td><td>Snow, water and dust fly off the wheels</td></tr>
+<tr><td><strong>Volumetric light</strong></td><td>Headlights get a beam</td></tr>
+<tr><td><strong>Motion blur</strong></td><td>Speed feels fast</td></tr>
+<tr><td><strong>Colour grade</strong></td><td>A game becomes a film</td></tr></tbody>
+        </table></div>
+        <figure class="ill"><img src="img/weather.webp" alt="Nine pictures: title screen, main menu, game modes, then snow, rain, fog, dust storm, summer and a night scene with a headlight beam" width="1800" height="1012" loading="lazy" /><figcaption>The new menu on top, then snow, rain, fog, dust storm, summer and night.</figcaption></figure>
+        <p>In the same message I asked for a game-style opening menu and a choice of weather. The weather is not only a picture. From 40 km/h the auto needs about 12 metres to stop on a dry road and about 18 metres on snow.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Weather and film look</span><button type="button" class="copy-btn" data-copy="prompt13">Copy prompt</button></div>
+          <pre id="prompt13" tabindex="0">Add a weather choice to the game: [clear, summer, rain, fog, snow, dust storm], plus time of day.
+
+- Keep clear weather exactly as it looks and drives today.
+- Every weather must change what I see (sky, light, surfaces, air), what I hear and how it drives (grip and braking distance).
+- Use these techniques where they help: procedural noise, normal and roughness maps, ambient occlusion, sky lighting, soft shadows, reflections, particles from the wheels, headlight beams in fog and rain, light motion blur, colour grading.
+- Keep all weather numbers in one file.
+- Heavy effects only on High graphics. Low must stay fast.
+- I must still be able to see the road and read the signs in every weather.
+- Show me one picture of the same street in each weather, and the speed of each.</pre>
+        </div>
+
+        <h2 id="crash">Step 10: Make crashes real</h2>
+        <p>The auto could hit a wall, but it never showed a scratch, and the crash itself felt wrong. My message:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My exact message · Crash physics</span><button type="button" class="copy-btn" data-copy="prompt14">Copy prompt</button></div>
+          <pre id="prompt14" tabindex="0">the collision physics is till not exactly how it is supposed to be like no damage can be seen improve the game physics</pre>
+        </div>
+        <figure class="ill"><img src="img/crash.webp" alt="Auto with a crushed front and broken headlamps, a cracked windscreen from the driver seat, a dented white car and a fallen motorbike" width="1600" height="900" loading="lazy" /><figcaption>The auto's front, the windscreen from inside, a car I hit and a bike that fell.</figcaption></figure>
+        <p>Every hit is saved as one small record: <strong>where, from which direction and how deep</strong>. That single list then decides everything:</p>
+        <ul>
+          <li><strong>What you see:</strong> the metal folds there, paint comes off, glass cracks, lamps break.</li>
+          <li><strong>How it drives:</strong> a bent front pulls to one side, a damaged engine is weak.</li>
+          <li><strong>What it costs:</strong> the repair bill at the garage or petrol pump.</li>
+        </ul>
+        <p>This is a good trick for any game: <strong>keep one true record, and let looks, feel and price all read from it.</strong> They always match, and there is less to break.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Crash damage</span><button type="button" class="copy-btn" data-copy="prompt15">Copy prompt</button></div>
+          <pre id="prompt15" tabindex="0">Crashes in my game do not feel real. Improve them, and keep normal driving exactly as it is now.
+
+- Damage depends on speed, direction, weight and what was hit. A light touch leaves nothing.
+- Save each hit as one record: position, direction and depth. The visible dent, the change in driving and the repair price must all come from that list.
+- Show it: bent metal where the hit was, scratched paint, cracked glass, broken lamps, a few flying pieces, dust and sparks. No blood or injured people.
+- Other vehicles react by weight: a car slides and dents, a bike falls over, a bus hardly moves, a pole does not.
+- The vehicle must stop and crumple. It must not bounce back like a ball, flip for no reason or go through walls.
+- Add repairs, and a setting for "looks only".
+- Test front, side, back and corner hits at 10, 25 and 45 km/h. Show me pictures from outside and from the driver's seat.
+- Also drive a long normal route and prove that it leaves no false damage.</pre>
+        </div>
+
+        <h2 id="problems">What went wrong</h2>
+        <p>Real problems from my build. Save this list, because you will meet some of them too.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Problem</th><th>Reason</th><th>Fix</th></tr></thead>
+          <tbody><tr><td><strong>A small road cone flipped the whole auto</strong></td><td>The wheels tried to climb it like a road</td><td>Wheels ignore light objects, and the body pushes them away</td></tr>
+<tr><td><strong>A cow stopped the auto like a concrete wall</strong></td><td>The cow had no weight, it was just "solid"</td><td>It weighs 380 kg now. It gets pushed, moos and walks away</td></tr>
+<tr><td><strong>The auto flipped after a hard crash</strong></td><td>The bent front wheel read the wall as a road</td><td>Walls no longer count as road</td></tr>
+<tr><td><strong>Vehicles stuck facing each other</strong></td><td>Both waited for the other to go first</td><td>Clear rules for who goes, and stuck pairs are removed when you can't see them</td></tr>
+<tr><td><strong>A race said "6th of 2"</strong></td><td>It counted computer drivers in a friends' room</td><td>Found by testing with three browsers at once</td></tr>
+<tr><td><strong>Every test passed, but crashes still felt wrong</strong></td><td>The tests checked numbers, not feelings</td><td>I played it and said so</td></tr></tbody>
+        </table></div>
+        <div class="box tip"><p class="box-title">The biggest lesson</p><p>By the end there were 177 automatic tests, and they caught many bugs. But no test told me that a crash without a dent feels fake. Only playing did. <strong>Claude checks if it works. You check if it is fun.</strong></p></div>
+        <p>When something feels wrong, this message gets much better results than "it's not working":</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Report a problem</span><button type="button" class="copy-btn" data-copy="prompt16">Copy prompt</button></div>
+          <pre id="prompt16" tabindex="0">I played it on [DEVICE, BROWSER], graphics on [HIGH / MEDIUM / LOW].
+Where: [mode, place in the city]
+What I did: [...]
+What happened: [...]
+What should happen in real life: [...]
+How often: [always / sometimes]
+Screenshot or recording attached.
+
+First repeat the problem yourself and tell me the cause. Then fix the cause, not only this one case. Add a test so it cannot come back. Run all the other tests. Do not change anything else.</pre>
+        </div>
+
+        <h2 id="publish">Step 11: Publish it</h2>
+        <p>The finished game is just a folder of files, about <strong>7 MB</strong>. No server runs behind it. I host it on GitHub Pages, which is free for public projects and allows sites up to 1 GB.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Publish the game</span><button type="button" class="copy-btn" data-copy="prompt17">Copy prompt</button></div>
+          <pre id="prompt17" tabindex="0">Publish the game on my GitHub Pages at [yourname.github.io/game-name].
+
+Before you publish:
+- Run every test. Build the final version and play every mode in that build, at computer and phone size.
+- Upload only the finished files. Check that no private paths, names, emails or keys are inside.
+- Check that the credits for maps, fonts and sounds are visible.
+- Keep a copy of the current live version, so we can go back.
+- Show me the list of changes and wait for my yes.
+
+After you publish:
+- Compare the live files with the tested ones.
+- Play the live game again: drive, crash, save, refresh the page, and test one multiplayer room.
+- Tell me what you checked and what you could not.</pre>
+        </div>
+        <p>Before you share your link, check these yourself:</p>
+        <ul class="checklist">
+          <li>Play for 10 minutes without stopping</li>
+          <li>Open it on a real phone, on mobile data</li>
+          <li>Listen with the sound on. Claude can measure a sound, but it can't enjoy one</li>
+          <li>Refresh the page and see if your progress is still there</li>
+          <li>Give it to one friend, say nothing, and watch where they get stuck</li>
+        </ul>
+
+        <h2 id="master-template">Master template for your own game</h2>
+        <p>This is everything above in one prompt, plus the lessons I learned late. Fill in the <code>[brackets]</code>, attach your sheets and send it. It asks Claude to stop after Phase 1. Don't remove that part.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Any 3D browser game</span><button type="button" class="copy-btn" data-copy="prompt18">Copy prompt</button></div>
+          <pre id="prompt18" class="tall" tabindex="0">PROJECT: [GAME NAME]
+You are the lead game developer for a 3D browser game.
+
+VISION
+The player [DRIVES / RUNS / FLIES / BUILDS WHAT] in [PLACE, CITY, TIME]. The goal is to [GOAL]. It should feel [3 MOOD WORDS]. Not [WHAT TO AVOID].
+The one thing that must feel great: [DRIVING / JUMPING / THROWING / COOKING].
+
+REFERENCES
+Study my attached sheets for shape, proportion, material and wear: [1 = ..., 2 = ..., 3 = ...].
+Build original 3D models from them. Do not paste the pictures in. No real logos, brands or emblems.
+
+TECHNOLOGY
+React and Vite, Three.js with React Three Fiber, Rapier physics, Zustand for state, HTML and CSS for the interface. It must run in a normal browser with no login and no server.
+
+PHASES
+1. Prototype: the main character or vehicle, one small area, camera, controls, collisions and sound.
+2. World: [PLACES]. One connected map, not separate scenes.
+3. Main gameplay: [WHAT THE PLAYER DOES, STEP BY STEP].
+4. Life: [people, animals, traffic, weather, day and night].
+5. Rewards: [money, upgrades, scores]. Save progress in the browser.
+6. Extra modes: [race, stunts, multiplayer].
+7. Polish: menu, speed, sound, credits.
+
+HOW THE CODE MUST BE BUILT
+- Physics and rules stay separate from drawing, so they can be tested without a screen.
+- One source of truth: the 3D world, the small map, collisions and navigation read the same map file.
+- All tuning numbers live in settings files.
+- Physics runs at a fixed rate.
+- Repeated objects are drawn together, and far objects use less detail.
+- Saves have a version number, and old saves must keep working.
+
+RULES
+1. The game must be playable after every phase.
+2. Never break existing features when adding new ones.
+3. No fake buttons and no decorative-only screens.
+4. Things have real weight. A cone flies, a bike falls, a wall does not move.
+5. Keyboard and touch controls from the first phase.
+6. Only original or properly licensed models, fonts, sounds and map data. Keep a list of sources.
+7. Mark anything you guessed as provisional and tell me.
+
+AFTER EACH PHASE
+- Run all tests, old and new.
+- Play it in a real browser at computer and phone size, and look at the screenshots.
+- Measure the speed and compare it with the last phase.
+- Fix what you find.
+- Tell me what works, what you could not test and what you suggest next. Then STOP and wait for me.
+
+Start with Phase 1 only. Do not begin the world until I have played the prototype and said yes.</pre>
+        </div>
+
+        <h2 id="ideas">10 games you can build next</h2>
+        <p>Each one has a ready prompt with the important rules included. I haven't built these, so treat them as starting points. All of them begin small on purpose.</p>
+        <div class="ideas">
+          <details class="idea"><summary><span class="num">1</span><span><b>Kachra Gaadi hero</b><small>Drive the morning garbage van. Tidy streets, tight lanes, one famous tune.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Kachra Gaadi hero</span><button type="button" class="copy-btn" data-copy="prompt19">Copy prompt</button></div>
+          <pre id="prompt19" tabindex="0">Build "Kachra Gaadi", a 3D game where I drive a small municipal garbage van through narrow Indian lanes at 7 am. I stop at each house, people bring out wet and dry waste, and I sort it with two buttons before the timer ends. Streets I finish become visibly clean. Points for correct sorting, smooth driving and not blocking other vehicles. Make an original cheerful tune for the van. Start with one lane of 10 houses.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">2</span><span><b>Dabba delivery</b><small>A cycle, 12 tiffins and a train to catch.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Dabba delivery</span><button type="button" class="copy-btn" data-copy="prompt20">Copy prompt</button></div>
+          <pre id="prompt20" tabindex="0">Build "Dabba Dash", a 3D cycling game about delivering tiffins in a busy Indian city. I balance a cycle stacked with tiffins, weave through traffic and reach the station before the train leaves. The stack sways with real physics, so sharp turns can drop a dabba. Each tiffin has a colour code for its building. Start with one road, one station and three tiffins.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">3</span><span><b>Patang fight</b><small>For Makar Sankranti: rooftop kite battles with real wind.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Patang fight</span><button type="button" class="copy-btn" data-copy="prompt21">Copy prompt</button></div>
+          <pre id="prompt21" tabindex="0">Build "Kai Po Che Rooftops", a 3D kite-fighting game on old-city rooftops. I control the string by dragging: pull to climb, release to drift, saw left and right to cut another kite. Wind changes with height. Three computer kites with different styles, then a champion. Show the string tension clearly. Add safe-play notes: cotton string only, stay away from birds and wires. Start with one rooftop and one rival.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">4</span><span><b>Highway dhaba</b><small>Cook, serve and grow a truck-stop dhaba.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Highway dhaba</span><button type="button" class="copy-btn" data-copy="prompt22">Copy prompt</button></div>
+          <pre id="prompt22" tabindex="0">Build "Raat ka Dhaba", a cosy 3D game about running a highway dhaba at night. Trucks pull in, drivers sit on charpais and order. I pick up rotis from the tandoor, fill the dal, serve and collect money. Patience runs down slowly. Money buys more charpais, lights and a better tandoor. Warm bulbs, distant headlights, light mist. Start with one table and two dishes.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">5</span><span><b>Gully cricket</b><small>One lane, one tennis ball, house rules.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Gully cricket</span><button type="button" class="copy-btn" data-copy="prompt23">Copy prompt</button></div>
+          <pre id="prompt23" tabindex="0">Build "Gully Cricket", a 3D batting game in a narrow residential lane. A tennis ball, bricks for stumps, and real gully rules: hitting a parked car is out, over the roof is six and out, one tip one hand. I choose direction and timing with one tap or swipe. The ball follows real bounce and spin. Six computer fielders react. Start with batting only, one bowler and one lane.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">6</span><span><b>Railway pointsman</b><small>Set the tracks, keep every train safe and on time.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Railway pointsman</span><button type="button" class="copy-btn" data-copy="prompt24">Copy prompt</button></div>
+          <pre id="prompt24" tabindex="0">Build "Junction", a 3D puzzle game where I run a small-town railway junction. Trains arrive on a timetable and I set the points and signals so each reaches its platform without waiting too long. A mistake stops the trains with a warning, never a crash scene. Levels get busier, with a goods train, an express and fog. Start with two tracks, one platform and two trains.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">7</span><span><b>Desert jeep safari</b><small>Dunes, a compass and a sunset to reach.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Desert jeep safari</span><button type="button" class="copy-btn" data-copy="prompt25">Copy prompt</button></div>
+          <pre id="prompt25" tabindex="0">Build "Thar Trail", a 3D jeep driving game in sand dunes. Tyres sink and slip on loose sand, tracks stay visible behind me and speed matters on slopes. I find five photo points using a compass and landmarks, not arrows. Time of day moves towards sunset. Wild animals keep their distance and I lose points for going near. Start with one dune field and one photo point.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">8</span><span><b>Canal boat race</b><small>Water physics and two friends in one room.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Canal boat race</span><button type="button" class="copy-btn" data-copy="prompt26">Copy prompt</button></div>
+          <pre id="prompt26" tabindex="0">Build "Nahar Race", a 3D wooden boat racing game on a village canal. I row with left and right strokes, rhythm gives speed and bad timing makes the boat turn. Water reacts to each oar. Race two computer boats first. When that works well, add a room code so up to four friends can race, connected directly between browsers. Start with a 200 metre straight canal and one boat.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">9</span><span><b>My own street</b><small>Your mohalla as a small driving level.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>My own street</span><button type="button" class="copy-btn" data-copy="prompt27">Copy prompt</button></div>
+          <pre id="prompt27" tabindex="0">Build a small 3D driving game set in [MY STREET OR MARKET, CITY]. Use OpenStreetMap for road shapes and names, at true size, for an area of about 300 by 300 metres. I will send photos of building styles for reference. Put a scooter in it, light traffic and people walking. Mark every position you guessed as provisional so I can correct it. Do not copy anything from Google Maps, and show the OpenStreetMap credit in the game. Start with the roads and the scooter only.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+          <details class="idea"><summary><span class="num">10</span><span><b>Learn traffic rules</b><small>A driving game teachers and parents can use.</small></span></summary>
+            <div class="prompt-box">
+          <div class="prompt-head"><span>Learn traffic rules</span><button type="button" class="copy-btn" data-copy="prompt28">Copy prompt</button></div>
+          <pre id="prompt28" tabindex="0">Build "Learner Licence", a 3D driving game that teaches Indian road rules to beginners. Short lessons of 2 minutes: signals, zebra crossings, roundabouts, overtaking, parking and giving way to an ambulance. The game notices what I actually did and explains one mistake at a time in simple Hindi or English. No punishment screens, just try again. List the official source for every rule and tell me which ones an expert should check. Start with the signal lesson.
+
+Rules for the build:
+- Runs in the browser: React, Vite, Three.js with React Three Fiber, Rapier physics. No game engine to install.
+- Build one small playable version first: one vehicle or character, one short area, camera, controls and collisions. Stop there and let me play it before adding more.
+- Keep it playable after every phase. Never break what already works.
+- Keyboard and touch controls. Test at desktop and phone size, and lower the graphics automatically if it runs slowly.
+- Original models and signs. No real logos, brands, film characters or copied game art.
+- Use only sounds and fonts with a licence that allows it, and list every source.
+- Save progress in the browser. No login and no server.
+- No fake buttons. If a feature is not ready, do not show it.
+- After each phase: play it yourself in a real browser, fix errors, then tell me what works and what you could not test.</pre>
+        </div></details>
+        </div>
+        <div class="box tip"><p class="box-title">How to find your own idea</p><p>Pick a job, a street or a festival you know better than anyone else. Then find the one action that is fun to repeat: turning, balancing, catching, pouring. My game works because I know how an auto feels in Ganganagar. Yours should have something only you know.</p></div>
+
+        <h2 id="care">Before you share it</h2>
+        <ul>
+          <li><strong>Respect the map licence.</strong> OpenStreetMap is free, but its credit must be visible in the game.</li>
+          <li><strong>Use shop names carefully.</strong> Plain text only, no logos. If an owner objects, remove the name.</li>
+          <li><strong>Check sounds and fonts.</strong> Ask Claude for a list of every source and its licence.</li>
+          <li><strong>Be honest about realism.</strong> In my game the streets around the station are real, but the building fronts are imagined.</li>
+          <li><strong>Say that AI built it.</strong> People like the story more when it's true.</li>
+        </ul>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="faq">
+          <details><summary>Do I need to know coding?</summary><p>No. I did not write any of the code. You need to describe what you want, play the game yourself and say clearly what feels wrong.</p></details>
+          <details><summary>Do I need Unity, Unreal or Blender?</summary><p>No. This game is made with web technology and runs in a normal browser. The autos, buildings, people and textures are generated by code. For a big commercial game, a proper engine is still the better choice.</p></details>
+          <details><summary>How long did it take?</summary><p>About 10 hours of Claude working, spread over three days. The first drivable version took about 30 minutes.</p></details>
+          <details><summary>Is Claude Code free?</summary><p>No. At the time of writing it needs a paid Claude plan or an API account. A project this long uses a lot of your plan's limit, so build in phases.</p></details>
+          <details><summary>Can I put my own city in the game?</summary><p>Yes. OpenStreetMap gives you real roads for most places, and you must show its credit. Small chowks and shops are often missing, so you will have to correct those yourself.</p></details>
+          <details><summary>Why not use Google Maps shop data?</summary><p>Google's terms do not let you copy its map content into your own project. I used open data from OpenStreetMap and the Overture Maps Foundation instead.</p></details>
+          <details><summary>Does multiplayer need a server?</summary><p>Mine does not store anything on a server. A free public service introduces the players by room code, then their browsers talk directly. On some strict networks the connection can fail.</p></details>
+          <details><summary>Will it work on phones?</summary><p>It has touch controls and lowers its graphics on slower devices. I tested phone screen sizes on a computer. Always try your own game on a real, cheaper phone too.</p></details>
+          <details><summary>Can I copy your prompts?</summary><p>Yes. Change the vehicle, the city and the story, and make it yours. Please do not copy real logos, brands or someone else's artwork.</p></details>
+        </div>
+
+        <h2 id="final">Your turn</h2>
+        <p>One small thing that is fun. One clear plan. One phase at a time. A strict judge. And you, playing it and saying what feels wrong. That's the whole method.</p>
+        <p>Follow me on <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener">YouTube</a> for more simple AI guides. You can also read how I built <a href="/blog/3d-inland-letter-claude-opus-5-6/">Chitthi, the 3D post office</a>. <em>Apni City. Apna Auto. Apni Sawari.</em></p>
+        <div class="cta-card">
+          <div><p class="cta-title">Built a game?</p><p>Share it on Instagram and tag @nishkambhatia.</p></div>
+          <a class="btn btn-accent" href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Follow on Instagram →</a>
+        </div>
+        <p class="disclosure">Plans, licences and limits checked on 27 December 2026: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code setup</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap copyright</a>, <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps attribution</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub Pages limits</a>. They can change.</p>
+      </div>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol id="toc"></ol>
+      <a class="btn btn-primary" href="#master-template">Copy the template →</a>
+    </aside>
+  </main>
+
+<section class="more-posts wrap">
+    <h2>More from the blog</h2>
+    <p class="muted"><a href="/blog/">See all guides →</a></p>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-say">
+          <h2>Let's make AI <span class="hl">useful</span>, together.</h2>
+          <p>Brand collaborations, tool launches and tutorials for 615K+ followers.</p>
+        </div>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><a href="mailto:akanksha.nishtek@gmail.com?subject=Brand%20collaboration%20%E2%80%94%20Nishkam%20Bhatia">akanksha.nishtek@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>India</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4z"/></svg><a href="https://nishtek.in/nishkam-media-kit/" target="_blank" rel="noopener">Media kit ↗</a></li>
+        </ul>
+        <div class="footer-social">
+          <p>Let's connect</p>
+          <nav aria-label="Social">
+            <a class="social" href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a>
+            <a class="social" href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+            <a class="social" href="https://www.facebook.com/nishtekai" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h2.6l.4-3H14V9.2c0-.9.3-1.5 1.6-1.5H17V5.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9V11H8.5v3H11v7"/></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-row">
+        <p>© <span id="year">2026</span> Nishkam Bhatia · Nishtek AI</p>
+        <p class="credit">Vibecoded by <a href="https://www.instagram.com/nishkambhatia/" target="_blank" rel="noopener noreferrer">@nishkambhatia</a></p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('nb_theme', next); } catch (e) {}
+    });
+
+    // Copy prompt
+    document.querySelectorAll('.copy-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = document.getElementById(b.dataset.copy).textContent;
+        function ok() { b.textContent = 'Copied ✓'; b.classList.add('done'); setTimeout(function () { b.textContent = 'Copy prompt'; b.classList.remove('done'); }, 2000); }
+        try { gtag('event', 'prompt_copy', { post: '3d-city-game-with-claude' }); } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+        function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+      });
+    });
+
+    // Table of contents + active section + reading progress
+    (function () {
+      var heads = Array.prototype.slice.call(document.querySelectorAll('.prose h2[id]'));
+      var toc = document.getElementById('toc');
+      toc.innerHTML = heads.map(function (h) { return '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>'; }).join('');
+      var links = toc.querySelectorAll('a');
+      var bar = document.getElementById('progress');
+      function onScroll() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - doc.clientHeight;
+        bar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+        var idx = 0;
+        heads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 120) idx = i; });
+        links.forEach(function (l, i) { l.classList.toggle('active', i === idx); });
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
