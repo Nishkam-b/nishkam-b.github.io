@@ -13,7 +13,7 @@
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide) | Nishtek</title>
-  <meta name="description" content="How I made RJ 13 AUTO, a 3D auto-rickshaw game set in Sri Ganganagar that runs in the browser. My real prompts, all the phases, the judge loop, real map data, multiplayer, crash damage, a master template and 10 game ideas." />
+  <meta name="description" content="How I made RJ 13 AUTO, a 3D auto-rickshaw game set in Sri Ganganagar that runs in the browser. My real prompts, all the phases, the judge loop, real map data, multiplayer, crash damage, supercars, a master template and 10 game ideas." />
   <meta name="keywords" content="make a 3D game with AI, Claude Opus 5.6 game, Claude Code tutorial, vibe coding game India, Three.js game prompt, RJ 13 AUTO, auto rickshaw game" />
   <meta name="author" content="Nishkam Bhatia" />
   <link rel="canonical" href="https://nishtek.in/blog/3d-city-game-with-claude/" />
@@ -26,7 +26,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Nishtek AI" />
   <meta property="article:published_time" content="2026-12-27" />
-  <meta property="article:modified_time" content="2026-12-27" />
+  <meta property="article:modified_time" content="2026-12-28" />
   <meta property="article:author" content="Nishkam Bhatia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide)" />
@@ -73,10 +73,10 @@
     {
       "@type": "BlogPosting",
       "headline": "How I Built a 3D City Driving Game with Claude Opus 5.6, No Coding (Full Guide)",
-      "description": "How I made RJ 13 AUTO, a 3D auto-rickshaw game set in Sri Ganganagar that runs in the browser. My real prompts, all the phases, the judge loop, real map data, multiplayer, crash damage, a master template and 10 game ideas.",
+      "description": "How I made RJ 13 AUTO, a 3D auto-rickshaw game set in Sri Ganganagar that runs in the browser. My real prompts, all the phases, the judge loop, real map data, multiplayer, crash damage, supercars, a master template and 10 game ideas.",
       "image": "https://nishtek.in/blog/3d-city-game-with-claude/img/cover.jpg",
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "mainEntityOfPage": "https://nishtek.in/blog/3d-city-game-with-claude/",
       "author": {
         "@type": "Person",
@@ -135,7 +135,7 @@
           "name": "How long did it take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "About 10 hours of Claude working, spread over three days. The first drivable version took about 30 minutes."
+            "text": "About 14 hours of Claude working, spread over four days. The first drivable version took about 30 minutes."
           }
         },
         {
@@ -223,10 +223,10 @@
       <header>
         <span class="tag">Vibe Coding</span>
         <h1>How I Built a 3D City Driving Game with Claude Opus 5.6</h1>
-        <p class="dek">It started as one auto on an empty road. Three days later it had a real bazaar, passengers, races, friends, snow and dented metal. Here is every step, my real prompts, the mistakes, and templates you can copy for your own game.</p>
+        <p class="dek">It started as one auto on an empty road. Four days later it had a real bazaar, passengers, races, friends, snow, dented metal, a cassette player and four supercars. Here is every step, my real prompts, the mistakes, and templates you can copy for your own game.</p>
         <div class="byline">
           <img src="/assets/portrait-light.webp" alt="Nishkam Bhatia" width="40" height="40" />
-          <div><b>Nishkam Bhatia</b><time datetime="2026-12-27">27 Dec 2026</time> · 17 min read</div>
+          <div><b>Nishkam Bhatia</b><time datetime="2026-12-27">27 Dec 2026</time> · Updated <time datetime="2026-12-28">28 Dec 2026</time> · 20 min read</div>
         </div>
       </header>
 
@@ -242,10 +242,10 @@
             <li>Ask Claude for <a href="#phase-1">one small thing you can play</a>: one auto, one road. Mine took about <strong>30 minutes</strong>.</li>
             <li>Write <a href="#big-brief">one big plan</a> and build it <a href="#phases">phase by phase</a>. Never everything at once.</li>
             <li>Use <a href="#judge">a strict AI judge and a team of specialists</a> to make it look better.</li>
-            <li>Add <a href="#real-map">real streets</a>, <a href="#multiplayer">friends</a>, <a href="#graphics">weather</a> and <a href="#crash">crash physics</a> in separate rounds.</li>
+            <li>Add <a href="#real-map">real streets</a>, <a href="#multiplayer">friends</a>, <a href="#graphics">weather</a> and <a href="#crash">crash physics</a> in separate rounds. Then the fun parts: <a href="#music">music</a>, <a href="#looks">picture styles</a> and <a href="#supercars">supercars</a>.</li>
             <li>Play every version yourself before you <a href="#publish">publish it</a>.</li>
           </ol>
-          <p>In total: about <strong>10 hours</strong> of Claude working, over three days. I wrote zero lines of code.</p>
+          <p>In total: about <strong>14 hours</strong> of Claude working, over four days. I wrote zero lines of code.</p>
         </div>
 
         <h2 id="result">What I made</h2>
@@ -259,10 +259,13 @@
           <a class="btn btn-accent" href="https://nishtek.in/rj13/" target="_blank" rel="noopener">Play RJ 13 AUTO →</a>
         </div>
         <ul>
-          <li><strong>6 ways to play:</strong> Free Run, Pickup Sawari, Auto Race, Drive with Friends, Stunt Mode and a practice ground.</li>
+          <li><strong>7 ways to play:</strong> Free Run, Pickup Sawari, Auto Race, Drive with Friends, Stunt Mode, a practice ground and the Supercar Track.</li>
           <li><strong>A real city:</strong> streets around the station and Gol Bazaar follow the real map at true size.</li>
           <li><strong>6 kinds of weather</strong>, day and night, traffic, people, cows and street dogs.</li>
-          <li><strong>Crash damage</strong> you can see, feel and pay to repair.</li>
+          <li><strong>Crash damage</strong> you can see and feel. Press R once and everything is fixed.</li>
+          <li><strong>4 supercars</strong> with their own engine, grip and gears, on an old airstrip.</li>
+          <li><strong>4 picture styles:</strong> Realistic, Cartoon, 1995 console and Clay.</li>
+          <li><strong>A cassette player</strong> in the auto that plays a real playlist.</li>
         </ul>
 
         <h2 id="tools">What you need</h2>
@@ -303,9 +306,12 @@
 <tr><td><strong>9</strong></td><td>Real streets, real shop names, Auto Race</td><td>about 1 hr 25 min</td></tr>
 <tr><td><strong>10</strong></td><td>Speed, multiplayer and better people</td><td>about 50 min</td></tr>
 <tr><td><strong>11</strong></td><td>Weather, film look and a new menu</td><td>about 50 min</td></tr>
-<tr><td><strong>12</strong></td><td>Crash damage and repairs</td><td>about 40 min</td></tr></tbody>
+<tr><td><strong>12</strong></td><td>Crash damage and repairs</td><td>about 40 min</td></tr>
+<tr><td><strong>13</strong></td><td>Cassette player, song list, passengers who ask for songs</td><td>about 1 hr</td></tr>
+<tr><td><strong>14</strong></td><td>Four picture styles, four supercars, real physics for traffic</td><td>about 2 hr 20 min</td></tr>
+<tr><td><strong>15</strong></td><td>No damage meter, one key repairs everything</td><td>about 15 min</td></tr></tbody>
         </table></div>
-        <p>Add the publishing, last checks and waiting, and it comes to about <strong>10 hours</strong>. The game was already live after round 7, on the first day.</p>
+        <p>Add the publishing, last checks and waiting, and it comes to about <strong>14 hours</strong>. The game was already live after round 7, on the first day.</p>
 
         <h2 id="sheets">Step 1: Make your reference sheets</h2>
         <p>If you write "make an auto-rickshaw", you get an average auto. If you show one from the front, side and back, with its parts and materials, Claude can follow the real shape. So I gave it sheets, not single photos. <strong>21 sheets</strong> in all: 5 at the start, 8 for the city and 8 more later for the new areas.</p>
@@ -1010,21 +1016,104 @@ It must not be polite and must not guess what it cannot see.
         <ul>
           <li><strong>What you see:</strong> the metal folds there, paint comes off, glass cracks, lamps break.</li>
           <li><strong>How it drives:</strong> a bent front pulls to one side, a damaged engine is weak.</li>
-          <li><strong>What it costs:</strong> the repair bill at the garage or petrol pump.</li>
+          <li><strong>What gets repaired:</strong> empty the list, and the auto is new again.</li>
         </ul>
-        <p>This is a good trick for any game: <strong>keep one true record, and let looks, feel and price all read from it.</strong> They always match, and there is less to break.</p>
+        <p>This is a good trick for any game: <strong>keep one true record, and let looks, feel and repair all read from it.</strong> They always match, and there is less to break.</p>
         <div class="prompt-box">
           <div class="prompt-head"><span>Template · Crash damage</span><button type="button" class="copy-btn" data-copy="prompt15">Copy prompt</button></div>
           <pre id="prompt15" tabindex="0">Crashes in my game do not feel real. Improve them, and keep normal driving exactly as it is now.
 
 - Damage depends on speed, direction, weight and what was hit. A light touch leaves nothing.
-- Save each hit as one record: position, direction and depth. The visible dent, the change in driving and the repair price must all come from that list.
+- Save each hit as one record: position, direction and depth. The visible dent and the change in driving must both come from that list.
 - Show it: bent metal where the hit was, scratched paint, cracked glass, broken lamps, a few flying pieces, dust and sparks. No blood or injured people.
 - Other vehicles react by weight: a car slides and dents, a bike falls over, a bus hardly moves, a pole does not.
 - The vehicle must stop and crumple. It must not bounce back like a ball, flip for no reason or go through walls.
-- Add repairs, and a setting for "looks only".
+- One key repairs everything at once, for free, anywhere. It also moves the vehicle to the nearest free spot, so it is never left stuck in a wall.
+- No damage meter on the screen. The bent metal is the meter. Add a setting for "looks only".
 - Test front, side, back and corner hits at 10, 25 and 45 km/h. Show me pictures from outside and from the driver's seat.
 - Also drive a long normal route and prove that it leaves no false damage.</pre>
+        </div>
+        <h3 id="repair">Then I removed half of it</h3>
+        <p>My first version had a damage meter in percent and a repair bill. It worked. But I hit a wall at night, the screen said "Damage 100%", and I was stuck. That is work, not fun. So I sent this:</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>My message · One key repair</span><button type="button" class="copy-btn" data-copy="prompt-repair">Copy prompt</button></div>
+          <pre id="prompt-repair" tabindex="0">dont need damage meter dont need to see if it is damge or not show damage effect but fix it by pressing r once and make sure to make it well done</pre>
+        </div>
+        <figure class="ill"><img src="img/repair.webp" alt="Left: the back of the auto badly crushed, with torn paint and a bent bumper. Right: the same auto as new after pressing R" width="1520" height="380" loading="lazy" /><figcaption>The same auto before and after one press of R.</figcaption></figure>
+        <p>Now R clears every dent, puts the auto back on its wheels and moves it a little if it is jammed. Claude tested this against a wall, in a corner, in a narrow lane and beside a pillar. <strong>Removing a feature can make a game better.</strong> If you can see the damage, you don't need a number for it.</p>
+
+        <h2 id="music">Step 11: Put music in it</h2>
+        <p>An auto without music is not a real auto. I asked for a cassette player on the dashboard that plays my own playlist. You see the cassette go in and turn, and pick songs from a glass-style list.</p>
+        <p>These small things made it feel alive:</p>
+        <ul>
+          <li><strong>The camera changes the volume.</strong> Music is louder from the driver's seat and softer from outside.</li>
+          <li><strong>Passengers ask for songs</strong> and nod their heads.</li>
+          <li><strong>Cabin lights</strong> glow at night while the music plays.</li>
+          <li><strong>Two mute buttons,</strong> one for the auto's sounds and one for the music.</li>
+        </ul>
+        <div class="box tip"><p class="box-title">Do this the legal way</p><p>Don't put song files in your game. Mine plays the playlist through YouTube's own player, which stays visible in a small box. That's why it needs internet, and some songs may not play.</p></div>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Music player inside the vehicle</span><button type="button" class="copy-btn" data-copy="prompt-music">Copy prompt</button></div>
+          <pre id="prompt-music" tabindex="0">Add a [CASSETTE PLAYER / CAR RADIO] to my [VEHICLE]. It plays this playlist: [YOUTUBE PLAYLIST LINK].
+
+- Use YouTube's official player and follow its rules. Do not download or copy any song.
+- Model the player on the dashboard. Show it working: tape in, reels turning, buttons moving.
+- Let me see the song list, choose a song, pause, go next and go back.
+- Music is louder from the driver's seat and softer from outside cameras.
+- Separate mute buttons for game sounds and music. Remember my choice.
+- If there is no internet or a song is blocked, say so and move on. The game must keep working.</pre>
+        </div>
+
+        <h2 id="looks">Step 12: One city, four picture styles</h2>
+        <p>The same game can look like a film, a comic, an old console or a clay model. You change it in the settings while you play.</p>
+        <figure class="ill"><img src="img/looks.webp" alt="The same auto on the same street in four styles: realistic, cartoon with dark outlines, blocky 1995 console, and brown clay" width="1600" height="900" loading="lazy" /><figcaption>Realistic, Cartoon, 1995 console and Clay. Same street, same auto.</figcaption></figure>
+        <p>The 3D models stay the same. Only the <em>materials</em> and the final picture change. So one new style changes the whole city, and driving is not touched.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Picture styles</span><button type="button" class="copy-btn" data-copy="prompt-looks">Copy prompt</button></div>
+          <pre id="prompt-looks" tabindex="0">Add picture styles to my game: [REALISTIC, CARTOON, 1995 CONSOLE, CLAY].
+
+- Keep the realistic style exactly as it is today. It stays the default.
+- Do not make new models. Change materials, light and the final picture only.
+- Cartoon: flat bands of light and dark outlines. 1995 console: low resolution, few colours, slightly shaky corners. Clay: one material for everything and fewer pictures a second.
+- I can switch while playing, without a reload.
+- Driving must be exactly the same in every style.
+- Keep every style number in one file, and tell me in simple words which ones I can change.
+- Show me the same street in each style, with its speed.</pre>
+        </div>
+
+        <h2 id="supercars">Step 13: Add supercars with real physics</h2>
+        <p>This was the hardest test of the physics. The game has four cars I invented, with no real brands or logos. They feel different because their numbers are different, not because of a "fast" button. These are results from the game's own tests:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Car</th><th>0 to 100 km/h</th><th>Top speed</th></tr></thead>
+          <tbody><tr><td><strong>Bijli</strong></td><td>6.1 seconds</td><td>252 km/h</td></tr>
+<tr><td><strong>Rann GT</strong></td><td>4.8 seconds</td><td>305 km/h</td></tr>
+<tr><td><strong>Aandhi R</strong></td><td>4.2 seconds</td><td>328 km/h</td></tr>
+<tr><td><strong>Garud V12</strong></td><td>3.4 seconds</td><td>357 km/h</td></tr></tbody>
+        </table></div>
+        <figure class="ill"><img src="img/supercars.webp" alt="Left: a red car with white stripes drifting with tyre smoke on an airstrip. Right: an orange car in the air after a ramp" width="1800" height="506" loading="lazy" /><figcaption>Rann GT in a drift, and Garud V12 after a ramp at 157 km/h.</figcaption></figure>
+        <p>A city road is too small for 300 km/h, so they have their own place: an old airstrip with ramps, a wet patch, gravel and three computer drivers. Those three use <strong>the same physics as you</strong>, so they can't cheat. Traffic in the city got real engines, tyres and brakes too, in a lighter version.</p>
+        <p>The biggest risk was breaking the auto. Before this work, Claude recorded one full auto drive, number by number. After every change a test drives it again, and <strong>the result must match exactly</strong>. Do this before any big change to something that already feels good.</p>
+        <div class="prompt-box">
+          <div class="prompt-head"><span>Template · Add a second kind of vehicle</span><button type="button" class="copy-btn" data-copy="prompt-cars">Copy prompt</button></div>
+          <pre id="prompt-cars" tabindex="0">Add [SUPERCARS / TRUCKS / BIKES] to my game. My first vehicle already feels right, so protect it.
+
+BEFORE YOU START
+- Record a full drive of my current vehicle: position, speed and lean at every step. Add a test that fails if it ever changes.
+
+THE NEW VEHICLES
+- Make [4] of them, invented by you. No real names, badges or copied designs.
+- They must differ in numbers: weight and balance, engine curve, gears, driven wheels, tyres, brakes and air.
+- Tyres lose grip in a natural way, so I can drift, spin the wheels and lock the brakes.
+- Asphalt, gravel, dirt and wet road have different grip.
+- Weight moves when I brake, turn and jump.
+
+THE PLACE
+- Give them a space that fits their speed: [AIRSTRIP / HIGHWAY / DESERT].
+- Computer drivers use the same physics as me. No hidden speed help.
+
+CHECK
+- Measure 0 to 100, 100 to 0, top speed and a jump for each one. Show me the table.
+- Tell me honestly what is still simplified.</pre>
         </div>
 
         <h2 id="problems">What went wrong</h2>
@@ -1036,9 +1125,11 @@ It must not be polite and must not guess what it cannot see.
 <tr><td><strong>The auto flipped after a hard crash</strong></td><td>The bent front wheel read the wall as a road</td><td>Walls no longer count as road</td></tr>
 <tr><td><strong>Vehicles stuck facing each other</strong></td><td>Both waited for the other to go first</td><td>Clear rules for who goes, and stuck pairs are removed when you can't see them</td></tr>
 <tr><td><strong>A race said "6th of 2"</strong></td><td>It counted computer drivers in a friends' room</td><td>Found by testing with three browsers at once</td></tr>
-<tr><td><strong>Every test passed, but crashes still felt wrong</strong></td><td>The tests checked numbers, not feelings</td><td>I played it and said so</td></tr></tbody>
+<tr><td><strong>Every test passed, but crashes still felt wrong</strong></td><td>The tests checked numbers, not feelings</td><td>I played it and said so</td></tr>
+<tr><td><strong>The game was fun until "Damage 100%"</strong></td><td>Repair cost money and needed a trip to the garage</td><td>No meter, no bill. One key fixes everything</td></tr>
+<tr><td><strong>New features made the picture slower to draw</strong></td><td>Every small object was sent to the graphics card on its own</td><td>Similar things are joined and sent together. The limit is about 100 groups per picture</td></tr></tbody>
         </table></div>
-        <div class="box tip"><p class="box-title">The biggest lesson</p><p>By the end there were 177 automatic tests, and they caught many bugs. But no test told me that a crash without a dent feels fake. Only playing did. <strong>Claude checks if it works. You check if it is fun.</strong></p></div>
+        <div class="box tip"><p class="box-title">The biggest lesson</p><p>By the end there were 261 automatic tests, and they caught many bugs. But no test told me that a crash without a dent feels fake. Only playing did. <strong>Claude checks if it works. You check if it is fun.</strong></p></div>
         <p>When something feels wrong, this message gets much better results than "it's not working":</p>
         <div class="prompt-box">
           <div class="prompt-head"><span>Template · Report a problem</span><button type="button" class="copy-btn" data-copy="prompt16">Copy prompt</button></div>
@@ -1053,8 +1144,8 @@ Screenshot or recording attached.
 First repeat the problem yourself and tell me the cause. Then fix the cause, not only this one case. Add a test so it cannot come back. Run all the other tests. Do not change anything else.</pre>
         </div>
 
-        <h2 id="publish">Step 11: Publish it</h2>
-        <p>The finished game is just a folder of files, about <strong>7 MB</strong>. No server runs behind it. I host it on GitHub Pages, which is free for public projects and allows sites up to 1 GB.</p>
+        <h2 id="publish">Step 14: Publish it</h2>
+        <p>The finished game is just a folder of files, about <strong>8 MB</strong>. No server runs behind it. I host it on GitHub Pages, which is free for public projects and allows sites up to 1 GB.</p>
         <div class="prompt-box">
           <div class="prompt-head"><span>Template · Publish the game</span><button type="button" class="copy-btn" data-copy="prompt17">Copy prompt</button></div>
           <pre id="prompt17" tabindex="0">Publish the game on my GitHub Pages at [yourname.github.io/game-name].
@@ -1313,7 +1404,7 @@ Rules for the build:
         <div class="faq">
           <details><summary>Do I need to know coding?</summary><p>No. I did not write any of the code. You need to describe what you want, play the game yourself and say clearly what feels wrong.</p></details>
           <details><summary>Do I need Unity, Unreal or Blender?</summary><p>No. This game is made with web technology and runs in a normal browser. The autos, buildings, people and textures are generated by code. For a big commercial game, a proper engine is still the better choice.</p></details>
-          <details><summary>How long did it take?</summary><p>About 10 hours of Claude working, spread over three days. The first drivable version took about 30 minutes.</p></details>
+          <details><summary>How long did it take?</summary><p>About 14 hours of Claude working, spread over four days. The first drivable version took about 30 minutes.</p></details>
           <details><summary>Is Claude Code free?</summary><p>No. At the time of writing it needs a paid Claude plan or an API account. A project this long uses a lot of your plan's limit, so build in phases.</p></details>
           <details><summary>Can I put my own city in the game?</summary><p>Yes. OpenStreetMap gives you real roads for most places, and you must show its credit. Small chowks and shops are often missing, so you will have to correct those yourself.</p></details>
           <details><summary>Why not use Google Maps shop data?</summary><p>Google's terms do not let you copy its map content into your own project. I used open data from OpenStreetMap and the Overture Maps Foundation instead.</p></details>

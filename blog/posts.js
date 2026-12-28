@@ -3,10 +3,10 @@ window.NISHTEK_POSTS = [
   {
     slug: '3d-city-game-with-claude',
     title: 'How I Built a 3D City Driving Game with Claude Opus 5.6',
-    excerpt: 'From one auto on an empty road to a full city with rides, races, friends, weather and crash damage. My real prompts, every phase, the mistakes, a master template and 10 game ideas.',
+    excerpt: 'From one auto on an empty road to a full city with rides, races, friends, weather, crash damage and supercars. My real prompts, every phase, the mistakes, a master template and 10 game ideas.',
     category: 'Vibe Coding',
     date: '2026-12-27',
-    readTime: '17 min read',
+    readTime: '20 min read',
     image: '/blog/3d-city-game-with-claude/img/cover.jpg'
   },
   {
