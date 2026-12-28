@@ -249,5 +249,17 @@ window.PROJECTS = [
     description: 'Split big videos into parts on your own Windows PC. Choose the cuts on a film strip, copy one line and paste it in PowerShell. It also compresses, trims, joins and converts. Uses FFmpeg, a free one-time install. Nothing is uploaded.',
     chips: ['Video Splitter', 'Windows', 'No Upload'],
     date: 'Dec 2026'
+  },
+  {
+    title: '3D Word Library by Nishtek – 3D graphics words in plain English',
+    name: '3D Word Library',
+    url: 'https://nishtek.in/3d-word-library/',
+    image: 'assets/projects/3d-word-library.webp',
+    icon: 'spark',
+    color: '#1f5bff',
+    categories: ['Creators', 'Education', 'Design'],
+    description: 'Learn 297 3D words in plain English, shown on 3D people and cars. Drag a line to see each effect without and with, then copy the exact words into your AI tool. For videos, games and websites.',
+    chips: ['3D Prompts', 'Live 3D Demos', 'No Login'],
+    date: 'Dec 2026'
   }
 ];
