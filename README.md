@@ -22,6 +22,6 @@ Every AI tool, website and prompt shared on [@nishkambhatia](https://www.instagr
 1. Upload a screenshot to `assets/projects/` (e.g. `my-tool.png`).
 2. In `assets/projects.js`, copy the last block and paste it at the **bottom** of the list. Fill in title, url, image, description and tags.
 
-Projects appear in list order and are numbered automatically (#01, #02…). The first one is shown wide; the rest sit in a two-column grid, and a card left alone in its row is shown wide too.
+The page numbers projects in list order and shows the newest first. The large pieces at the top come from `window.SHOWCASE` at the end of the same file; their pictures live in `assets/work/`.
 
 Hosted with GitHub Pages — no build step.

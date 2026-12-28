@@ -33,7 +33,7 @@
   <script>
     try { var t = localStorage.getItem('nb_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261210b" />
+  <link rel="stylesheet" href="styles.css?v=20261228b" />
 </head>
 <body>
   <a class="skip" href="#vault">Skip to the vault</a>
@@ -105,41 +105,32 @@
       </div>
     </section>
 
-    <!-- Vibe coded projects: Nishkam's AI tool library -->
-    <section id="projects" class="lab" aria-labelledby="projectsTitle">
-      <div class="wrap">
-        <div class="lab-hero">
-          <div class="lab-intro">
-            <p class="lab-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Vibe coded · Nishkam's AI Tool Library</p>
-            <h2 id="projectsTitle">Things I've built <span class="ico ico-lime" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span> with <span class="hl">AI.</span></h2>
-            <p class="lab-lead">Free, practical tools built to solve everyday problems. No unnecessary subscriptions.</p>
-            <ul class="lab-stats">
-              <li><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span><b><span id="labCount">0</span> Tools</b><small>Launched</small></span></li>
-              <li><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>100% Free</b><small>Use in your browser</small></span></li>
-              <li><span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span><span><b>Built with AI</b><small>Vibe coded</small></span></li>
-            </ul>
+    <!-- Work: selected pieces, then the full index -->
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="work-show">
+        <div class="wrap">
+          <div class="ws-head">
+            <h2 id="projectsTitle">Zero coding background. <span><b id="labCount">26</b> products live.</span></h2>
+            <p>I have the idea, AI writes the code, and I test it until it feels right. Everything here is free to use.</p>
           </div>
-          <a class="lab-device" id="labDevice" href="#projectList" aria-label="Featured tool">
-            <svg class="doodle doodle-bulb" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 14c-11 0-19 8-19 18 0 7 4 11 7 15 2 2 3 5 3 8h18c0-3 1-6 3-8 3-4 7-8 7-15 0-10-8-18-19-18Z" class="fill-lime"/><path d="M31 61h18M33 67h14M37 55V42l3 3 3-3v13"/><path d="M40 4v4M14 14l3 3M66 14l-3 3M6 34h4M70 34h4"/></svg>
-            <span class="browser">
-              <span class="browser-bar"><i></i><i></i><i></i><span class="browser-url">nishtek.in</span></span>
-              <span class="browser-screen"><img id="labShot" alt="" /></span>
-            </span>
-            <svg class="doodle doodle-spark" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6c1.5 11 7.5 17 18 18-10.5 1-16.5 7-18 18-1.5-11-7.5-17-18-18 10.5-1 16.5-7 18-18Z" class="fill-orange"/><path d="M50 42c.6 4 2.6 6 6 6.5-3.4.5-5.4 2.5-6 6.5-.6-4-2.6-6-6-6.5 3.4-.5 5.4-2.5 6-6.5Z"/></svg>
-          </a>
+          <div id="showcase" class="ws-grid"></div>
         </div>
+      </div>
 
-        <div class="lab-controls">
-          <label class="lab-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <span class="sr-only">Search my tools</span>
-            <input id="labSearch" type="search" placeholder="Search tools… what do you need?" autocomplete="off" />
-          </label>
-          <div id="labCats" class="lab-cats" role="group" aria-label="Filter tools by category"></div>
+      <div class="work-index">
+        <div class="wrap">
+          <div class="wi-head">
+            <h3>Everything I've built</h3>
+            <label class="wi-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only">Search my projects</span>
+              <input id="labSearch" type="search" placeholder="Search" autocomplete="off" />
+            </label>
+          </div>
+          <div id="labCats" class="wi-cats" role="group" aria-label="Filter projects by category"></div>
+          <ol id="projectList" class="wi-list"></ol>
+          <p id="labEmpty" class="wi-empty" role="status" hidden>Nothing for that yet. <a href="#work">Tell me what to build next</a>.</p>
         </div>
-
-        <div id="projectList" class="lab-grid"></div>
-        <p id="labEmpty" class="lab-empty" hidden>No tool for that yet — <a href="#work">tell me what to build next</a>.</p>
       </div>
     </section>
 
@@ -277,7 +268,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/vault.js?v=20261124a"></script>
-  <script src="assets/projects.js?v=20261228a"></script>
-  <script src="app.js?v=20261223a"></script>
+  <script src="assets/projects.js?v=20261228b"></script>
+  <script src="app.js?v=20261228b"></script>
 </body>
 </html>

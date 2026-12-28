@@ -1,12 +1,9 @@
-// Vibe coded projects — tools built with AI.
+// Everything built with AI, oldest first. The page shows the newest first and numbers them.
 // To add a new one: copy a block below, paste it at the BOTTOM of the list,
 // and drop its screenshot in assets/projects/.
-//   name        short name on the card
-//   icon        one of: audio, pdf, photo, idcard, resume, captions, clips, fonts, record, avatar, invoice, prompt, cover, deal, split, letter, spark (the little app icon)
-//   color       app icon colour
-//   categories  any of: Productivity, Education, Design, Careers, Creators, Utilities
-//   chips       2-3 short tags shown on the card
-//   featured    true = shown on the laptop + "Featured" badge (only one)
+//   name         short name in the list
+//   description  its first sentence is the line shown in the list; all of it is searchable
+//   categories   any of: Games, Creators, Design, Education, Productivity, Careers, Utilities
 window.PROJECTS = [
   {
     title: 'Nishtek PDF',
@@ -18,7 +15,6 @@ window.PROJECTS = [
     categories: ['Productivity', 'Utilities'],
     description: 'A free PDF editor that runs in your browser. Edit, sign, highlight, merge and convert your files.',
     chips: ['PDF Editor', 'Merge', 'No Upload'],
-    featured: true,
     date: 'Nov 2026'
   },
   {
@@ -179,6 +175,26 @@ window.PROJECTS = [
     date: 'Dec 2026'
   },
   {
+    title: 'Nimantran – Free photo and video invitations',
+    name: 'Nimantran',
+    url: 'https://nishtek.in/nimantran/',
+    image: 'assets/projects/nimantran.webp',
+    categories: ['Design', 'Creators'],
+    description: 'Make photo and video invitations for weddings, birthdays and more in minutes. No watermark.',
+    chips: ['Invitations', 'Photo + Video', 'No Watermark'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'SoundKit by Nishtek – Free sound effects',
+    name: 'SoundKit',
+    url: 'https://nishtek.in/soundkit/',
+    image: 'assets/projects/soundkit.webp',
+    categories: ['Creators'],
+    description: '102 free sound effects for reels, memes and videos, with an Indian twist. Free for commercial use.',
+    chips: ['Sound Effects', 'CC0', 'No Login'],
+    date: 'Dec 2026'
+  },
+  {
     title: 'Likhawat by Nishtek – Free handwriting to font maker',
     name: 'Likhawat',
     url: 'https://nishtek.in/likhawat/',
@@ -215,6 +231,16 @@ window.PROJECTS = [
     date: 'Dec 2026'
   },
   {
+    title: 'ShareKaro – Free file sharing between phone and laptop',
+    name: 'ShareKaro',
+    url: 'https://nishtek.in/sharekaro/',
+    image: 'assets/projects/sharekaro.webp',
+    categories: ['Utilities', 'Productivity'],
+    description: 'Send files between your phone and laptop by scanning a QR code. They go directly from device to device.',
+    chips: ['File Sharing', 'QR Code', 'No App'],
+    date: 'Dec 2026'
+  },
+  {
     title: 'Nishtek Audio Studio – Free open-source AI voice enhancer',
     name: 'Audio Studio',
     url: 'https://nishtek.in/audio-studio/',
@@ -227,6 +253,16 @@ window.PROJECTS = [
     date: 'Dec 2026'
   },
   {
+    title: 'Vidya Labs – Free AI courses in one place',
+    name: 'Vidya Labs',
+    url: 'https://nishtek.in/vidya-labs/',
+    image: 'assets/projects/vidya-labs.webp',
+    categories: ['Education', 'Careers'],
+    description: '103 free AI courses and guides from Google, Microsoft, MIT and more, organised in one place.',
+    chips: ['AI Courses', 'Learning Paths', 'No Login'],
+    date: 'Dec 2026'
+  },
+  {
     title: 'Chitthi',
     name: 'Chitthi',
     url: 'https://nishtek.in/chitthi/',
@@ -236,6 +272,16 @@ window.PROJECTS = [
     categories: ['Creators', 'Design'],
     description: 'Type an inland letter on an old typewriter in a 3D post office from the 1980s. Stamp it, post it and send it to a friend as a link. Works in Hindi and English, no login.',
     chips: ['3D Experience', 'Hindi + English', 'No Login'],
+    date: 'Dec 2026'
+  },
+  {
+    title: 'RJ 13 AUTO – Sri Ganganagar City Simulator',
+    name: 'RJ 13 AUTO',
+    url: 'https://nishtek.in/rj13/',
+    image: 'assets/projects/rj13.webp',
+    categories: ['Games'],
+    description: 'A 3D driving game set in Sri Ganganagar. Drive an auto, pick up sawari, race and play with friends in your browser.',
+    chips: ['3D Game', 'Multiplayer', 'No Download'],
     date: 'Dec 2026'
   },
   {
@@ -261,5 +307,50 @@ window.PROJECTS = [
     description: 'Learn 297 3D words in plain English, shown on 3D people and cars. Drag a line to see each effect without and with, then copy the exact words into your AI tool. For videos, games and websites.',
     chips: ['3D Prompts', 'Live 3D Demos', 'No Login'],
     date: 'Dec 2026'
+  }
+];
+
+// The big "selected work" pieces at the top of the section, in order.
+//   image       large picture in assets/work/     video  optional short silent loop (first piece only)
+//   story       optional link to the write-up on the blog
+window.SHOWCASE = [
+  {
+    name: 'RJ 13 AUTO',
+    url: 'https://nishtek.in/rj13/',
+    video: 'assets/work/rj13-loop.mp4',
+    image: 'assets/work/rj13-poster.webp',
+    line: 'A 3D driving game set in my city, Sri Ganganagar. Pick up sawari, race other autos, or drive with friends.',
+    facts: [['3 days', 'to build'], ['6', 'ways to play'], ['0', 'lines of code by me']],
+    open: 'Play the game',
+    story: '/blog/3d-city-game-with-claude/'
+  },
+  {
+    name: 'Chitthi',
+    url: 'https://nishtek.in/chitthi/',
+    image: 'assets/work/chitthi.webp',
+    line: 'Type an inland letter in a 1980s post office, stamp it and send it to a friend as a link.',
+    open: 'Write a chitthi',
+    story: '/blog/3d-inland-letter-claude-opus-5-6/'
+  },
+  {
+    name: 'Nimantran',
+    url: 'https://nishtek.in/nimantran/',
+    image: 'assets/work/nimantran.webp',
+    line: 'Photo and video invitations, made in minutes.',
+    open: 'Make an invitation'
+  },
+  {
+    name: 'Vidya Labs',
+    url: 'https://nishtek.in/vidya-labs/',
+    image: 'assets/work/vidya-labs.webp',
+    line: '103 free AI courses and guides, in one place.',
+    open: 'Start learning'
+  },
+  {
+    name: '3D Word Library',
+    url: 'https://nishtek.in/3d-word-library/',
+    image: 'assets/work/3d-word-library.webp',
+    line: '297 3D words in plain English, shown on 3D people and cars.',
+    open: 'Open the library'
   }
 ];
