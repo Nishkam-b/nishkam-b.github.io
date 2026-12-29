@@ -47,6 +47,8 @@
     .copy-btn { border: 0; border-radius: 999px; padding: 8px 16px; font: 600 14px var(--display); background: var(--ink); color: var(--bg); cursor: pointer; flex: none; }
     .copy-btn.done { background: var(--accent); color: var(--accent-ink); }
     .prompt-box pre { margin: 0; padding: 18px; max-height: 460px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 14px; line-height: 1.6; }
+    .prose .btn-accent, .toc .btn-accent { background: #3f7a0c; color: #fff; }
+    .toc .btn-accent { margin-top: 10px; }
     .steps .checklist { margin-top: .6em; }
     .selfies { margin: 1.2em 0 0; }
     .selfie-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -66,7 +68,7 @@
       "description": "How I made a 60-second Bollywood action movie from 7 selfies using Meta Muse Video 2 on WhatsApp. How to get Muse in India, setup steps and the exact copy-paste prompt.",
       "image": "https://nishtek.in/blog/meta-muse-video-2/img/cover.png",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-29",
       "mainEntityOfPage": "https://nishtek.in/blog/meta-muse-video-2/",
       "author": {
         "@type": "Person",
@@ -135,6 +137,14 @@
             "@type": "Answer",
             "text": "Yes. Write the dialogue in Roman Hindi with who says it and it generates the voices with lip sync."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make AI videos without showing my face?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. StoryShort is made for this. You type an idea and it creates the script, visuals, voiceover and captions."
+          }
         }
       ]
     }
@@ -176,7 +186,7 @@
         <p class="dek">I sent 7 selfies and one prompt to Muse on WhatsApp. About 10 minutes later I had a full one-minute fight scene, with camera angles, rain, Hindi dialogue and my own face in every shot. Here's the exact prompt and how you can make yours.</p>
         <div class="byline">
           <img src="/assets/portrait-light.webp" alt="Nishkam Bhatia" width="40" height="40" />
-          <div><b>Nishkam Bhatia</b><time datetime="2026-12-18">18 Dec 2026</time> · 10 min read</div>
+          <div><b>Nishkam Bhatia</b><time datetime="2026-12-18">18 Dec 2026</time> · 12 min read</div>
         </div>
       </header>
 
@@ -185,6 +195,7 @@
       </figure>
 
       <div class="prose">
+        <p class="disclosure">This guide contains my StoryShort affiliate link. If you sign up through it, I may earn a commission at no extra cost to you. The Muse video here was made only with Muse.</p>
         <div class="box tldr">
           <p class="box-title">Quick answer</p>
           <ol>
@@ -193,6 +204,7 @@
             <li>Paste the <a href="#prompt">master prompt below</a> in the same message.</li>
             <li>Wait around 10 minutes. Muse plans the scenes, makes the clips and joins them into one video.</li>
           </ol>
+          <p><strong>No Muse yet, or don't want to show your face?</strong> Use <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="quick-answer">StoryShort</a> instead: type one line and it makes the full video. <a href="#storyshort">See how</a>.</p>
         </div>
 
         <h2 id="what-happened">What happened when I tried it</h2>
@@ -231,6 +243,10 @@
           </table>
         </div>
         <p>You need to be <strong>18 or older</strong>. Meta is rolling features out in stages, so if you don't see Muse in your WhatsApp yet, update the app and check again in a day or two.</p>
+        <div class="box tip">
+          <p class="box-title">Muse not showing on your phone?</p>
+          <p>You can still make an AI video today. <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="muse-not-available">StoryShort</a> runs in your browser and signing up is free. <a href="#storyshort">Here's how it works</a>.</p>
+        </div>
 
         <h3 id="price">How much does it cost?</h3>
         <p>Muse is <strong>free</strong> for most everyday use. If you use it a lot, there are two paid plans in India for higher limits: <strong>Power at ₹1,799</strong> and <strong>Maximum at ₹8,999</strong> (prices at the time of writing; check the app for the latest). I made my video without needing to buy anything first.</p>
@@ -527,6 +543,8 @@ Prioritise facial identity, believable action choreography, natural Hindi dialog
 The final result should look like an actual scene from a big-budget Bollywood action thriller starring me.</pre>
         </div>
 
+        <p>Want the same kind of story without using your own face? <a href="#storyshort">Use my shorter version</a> in <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="after-master-prompt">StoryShort</a>.</p>
+
         <h2 id="why-works">Why this prompt works so well</h2>
         <ul>
           <li><strong>It gives the AI a job title.</strong> "Director, cinematographer, fight choreographer…" pushes it to think in shots and scenes, not just "make a video".</li>
@@ -554,6 +572,69 @@ The final result should look like an actual scene from a big-budget Bollywood ac
             <li>For a couple or friends video, send photos of each person and name them in the prompt ("Person A in red shirt, Person B in blue").</li>
           </ul>
         </div>
+
+        <h2 id="storyshort">Another way: make AI videos with StoryShort</h2>
+        <p>Muse is my pick when <strong>you</strong> are the hero. But if you want story videos without showing your face, or you want to post regularly without writing a long prompt every time, look at <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="section-intro">StoryShort</a>. You type what the video is about, and it writes the script, plans the scenes, makes the visuals, adds the voiceover and puts captions on every word.</p>
+
+        <figure class="ill">
+          <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="illustration"><img src="img/storyshort-flow.svg" alt="How StoryShort works: type your idea, it writes the script and scenes, you edit by asking, then it posts to your channels" width="900" height="360" loading="lazy" /></a>
+          <figcaption>The StoryShort workflow (my illustration). Tap it to open StoryShort.</figcaption>
+        </figure>
+
+        <h3>How to make your first video</h3>
+        <ol class="steps">
+          <li>
+            <h3>Create your account</h3>
+            <p><a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="step-1">Open StoryShort</a> and click <strong>Get Started</strong>. Signing up is free.</p>
+          </li>
+          <li>
+            <h3>Type your idea</h3>
+            <p>One or two lines are enough. Copy my action movie idea below, or pick a video that's already doing well and make your own version of that topic.</p>
+          </li>
+          <li>
+            <h3>Let it build the video</h3>
+            <p>It decides how each character looks first, so the same face and clothes carry through the scenes. Then it makes the images, clips and voiceover.</p>
+          </li>
+          <li>
+            <h3>Fix things by asking</h3>
+            <p>Don't like one shot? Tell the AI Editor in plain words, and it redoes only that part.</p>
+          </li>
+          <li>
+            <h3>Download or schedule it</h3>
+            <p>Save the video, or set up a series that posts to YouTube, Instagram and TikTok on a schedule.</p>
+          </li>
+        </ol>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>Short action movie idea · StoryShort</span>
+            <button type="button" class="copy-btn" data-copy="ssPrompt">Copy prompt</button>
+          </div>
+          <pre id="ssPrompt">A 60-second vertical action short film. Night, heavy rain, a neon-lit Mumbai street. A calm man in a black shirt walks towards five gangsters who are blocking the road. They warn him to turn back. He refuses, a fast and realistic fight follows, and he walks away as the last man standing. Moody lighting, slow motion on the big hits, deep background music. Keep the hero's face and clothes the same in every scene. End on a close-up with one powerful final line.</pre>
+        </div>
+
+        <div class="cta-card">
+          <div>
+            <p class="cta-title">Copied it? Paste it in StoryShort</p>
+            <p>Turn that one paragraph into a finished video. Free to sign up.</p>
+          </div>
+          <a class="btn btn-accent" href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="after-storyshort-prompt">Make my video →</a>
+        </div>
+
+        <h3>Muse or StoryShort: which one should you use?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>You want to…</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td>Star in the video with your own face</td><td><strong>Muse</strong></td></tr>
+              <tr><td>Get Hindi dialogue with lip sync</td><td><strong>Muse</strong> (StoryShort's site doesn't mention Hindi, so check its voice list first)</td></tr>
+              <tr><td>Make videos without showing your face</td><td><strong><a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="table-faceless">StoryShort</a></strong></td></tr>
+              <tr><td>Post a series on a schedule</td><td><strong><a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="table-schedule">StoryShort</a></strong></td></tr>
+              <tr><td>Spend nothing</td><td><strong>Muse</strong>, it's free for everyday use</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>StoryShort price:</strong> paid plans start at <strong>$39/month</strong> (Starter, around 16 one-minute videos) at the time of writing, and yearly billing is cheaper. Sign up free, look around, and pay only if you plan to post often. <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="price">Check the latest plans</a>.</p>
 
         <h2 id="rules">Use it responsibly</h2>
         <ul>
@@ -586,13 +667,25 @@ The final result should look like an actual scene from a big-budget Bollywood ac
           </details>
           <details>
             <summary>I don't see Muse in my WhatsApp. What should I do?</summary>
-            <p>Update WhatsApp and check again after a day or two, Meta is rolling it out in stages. Make sure you're 18+. iPhone users can also try the Muse app directly.</p>
+            <p>Update WhatsApp and check again after a day or two, Meta is rolling it out in stages. Make sure you're 18+. iPhone users can also try the Muse app directly. If you don't want to wait, <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="faq-no-muse">try StoryShort</a> in your browser.</p>
+          </details>
+          <details>
+            <summary>Can I make AI videos without showing my face?</summary>
+            <p>Yes. <a href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="faq-faceless">StoryShort</a> is made for this. You type an idea and it creates the script, visuals, voiceover and captions. <a href="#storyshort">See the steps</a>.</p>
           </details>
         </div>
 
         <h2 id="final">Final word</h2>
         <p>A year ago, a scene like this needed a crew, a location, a stunt team and days of editing. Today it's a few selfies and one WhatsApp message. Copy the prompt, make your own movie and tag me, I'd love to see what you make.</p>
         <p>Follow me on <a href="https://www.instagram.com/nishkambhatia" target="_blank" rel="noopener">Instagram</a> and <a href="https://www.youtube.com/@nishtek" target="_blank" rel="noopener">YouTube</a> for more simple AI guides like this. <em>Picture abhi baaki hai.</em></p>
+
+        <div class="cta-card">
+          <div>
+            <p class="cta-title">Want videos without being on camera?</p>
+            <p>Type one idea and StoryShort makes the script, visuals, voice and captions.</p>
+          </div>
+          <a class="btn btn-accent" href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="final-card">Sign up free →</a>
+        </div>
 
         <div class="cta-card">
           <div>
@@ -608,6 +701,7 @@ The final result should look like an actual scene from a big-budget Bollywood ac
       <p class="toc-title">On this page</p>
       <ol id="toc"></ol>
       <a class="btn btn-primary" href="#prompt">Copy the prompt →</a>
+      <a class="btn btn-accent" href="https://storyshort.ai/?via=nishkam" target="_blank" rel="sponsored noopener" data-pos="sidebar">Try StoryShort →</a>
     </aside>
   </main>
 
@@ -661,6 +755,13 @@ The final result should look like an actual scene from a big-budget Bollywood ac
         try { gtag('event', 'prompt_copy', { post: 'meta-muse-video-2' }); } catch (e) {}
         if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
         function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+      });
+    });
+
+    // Affiliate click tracking in Google Analytics
+    document.querySelectorAll('a[href*="storyshort.ai"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { gtag('event', 'affiliate_click', { partner: 'storyshort', position: a.dataset.pos, link_text: a.textContent.trim() }); } catch (e) {}
       });
     });
 

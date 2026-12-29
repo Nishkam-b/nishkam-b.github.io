@@ -42,7 +42,7 @@ window.NISHTEK_POSTS = [
     excerpt: '7 selfies and one prompt on WhatsApp gave me a full one-minute fight scene with my own face and Hindi dialogue. How to get Muse in India, setup steps and the exact copy-paste prompt.',
     category: 'AI Video',
     date: '2026-12-18',
-    readTime: '10 min read',
+    readTime: '12 min read',
     image: '/blog/meta-muse-video-2/img/cover.png'
   },
   {
