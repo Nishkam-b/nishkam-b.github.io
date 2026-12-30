@@ -1,0 +1,22 @@
+{
+  "id": "/planner27/",
+  "name": "2027 Planner & Life OS",
+  "short_name": "Planner 27",
+  "description": "Plan your day in one line. Tasks, habits, water, workouts, goals, focus and a journal, all stored on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07090E",
+  "theme_color": "#07090E",
+  "lang": "en",
+  "categories": ["productivity", "lifestyle", "health"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screen-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Today: schedule, training, water and habits" },
+    { "src": "screen-phone.png", "sizes": "540x1080", "type": "image/png", "form_factor": "narrow", "label": "Your day on a phone" }
+  ]
+}
