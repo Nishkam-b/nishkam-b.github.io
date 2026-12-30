@@ -307,6 +307,18 @@ window.PROJECTS = [
     description: 'Learn 297 3D words in plain English, shown on 3D people and cars. Drag a line to see each effect without and with, then copy the exact words into your AI tool. For videos, games and websites.',
     chips: ['3D Prompts', 'Live 3D Demos', 'No Login'],
     date: 'Dec 2026'
+  },
+  {
+    title: '2027 Planner & Life OS by Nishtek – Free planner app for phone and PC',
+    name: '2027 Planner',
+    url: 'https://nishtek.in/planner27/',
+    image: 'assets/projects/planner27.webp',
+    icon: 'spark',
+    color: '#10b981',
+    categories: ['Productivity', 'Utilities'],
+    description: 'Plan your whole day by typing one line. Track habits, water, workouts, yoga, bhangra, goals and focus time in one place. Install it free on Windows or Android. It works offline and your data stays on your device.',
+    chips: ['Daily Planner', 'Installs on Phone & PC', 'Works Offline'],
+    date: 'Dec 2026'
   }
 ];
 
