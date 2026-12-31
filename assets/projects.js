@@ -319,6 +319,18 @@ window.PROJECTS = [
     description: 'Plan your whole day by typing one line. Track habits, water, workouts, yoga, bhangra, goals and focus time in one place. Install it free on Windows or Android. It works offline and your data stays on your device.',
     chips: ['Daily Planner', 'Installs on Phone & PC', 'Works Offline'],
     date: 'Dec 2026'
+  },
+  {
+    title: 'Stickman Studio by Nishtek – Free Claude AI stickman animation kit',
+    name: 'Stickman Studio',
+    url: 'https://nishtek.in/stickman-studio/',
+    image: 'assets/projects/stickman-studio.webp',
+    icon: 'spark',
+    color: '#a3bd00',
+    categories: ['Creators', 'Design'],
+    description: 'Make stickman story videos with Claude AI, from idea to script, voiceover timing, storyboard and animation. Download the free skill, master prompt, character guide and cheat sheet. No sign-up.',
+    chips: ['Claude Skill', 'Free Download', 'No Login'],
+    date: 'Dec 2026'
   }
 ];
 
