@@ -267,6 +267,67 @@
   $('labSearch').addEventListener('input', (e) => { lab.q = e.target.value; renderLab(); });
   renderLab();
 
+  /* ---------- Top YouTube videos: slides play in place, one at a time ---------- */
+  const videos = window.VIDEOS || [];
+  const track = $('vidTrack');
+  if (track && videos.length) {
+    const poster = (v) => `<button type="button" class="vid-play" aria-label="Play: ${esc(v.title)}">
+          <img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false" />
+          <span class="vid-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+          <span class="vid-len">${esc(v.length)}</span>
+        </button>`;
+    track.innerHTML = videos.map((v) => `<li class="vid">
+        <div class="vid-screen">${poster(v)}</div>
+        <h3>${esc(v.title)}</h3>
+        <p class="vid-meta">${esc(v.views)} views · ${ext(`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`, '', 'Watch on YouTube')}</p>
+      </li>`).join('') + `<li class="vid-all">${ext('https://www.youtube.com/@nishtek/videos', '', 'See every video on YouTube <span class="btn-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>')}</li>`;
+
+    const slides = [...track.querySelectorAll('.vid')];
+    const screen = (i) => slides[i].querySelector('.vid-screen');
+    let current = 0;
+    let playing = -1;
+    const stop = () => {
+      if (playing < 0) return;
+      screen(playing).innerHTML = poster(videos[playing]);
+      playing = -1;
+    };
+    const play = (i) => {
+      stop();
+      playing = i;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videos[i].id)}?autoplay=1&playsinline=1&rel=0`;
+      f.title = videos[i].title;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without a referrer
+      screen(i).replaceChildren(f);
+      f.focus();
+    };
+    const left = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+    const go = (i) => track.scrollTo({ left: left(i), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const update = () => {
+      const x = track.scrollLeft;
+      current = slides.reduce((best, s, i) => (Math.abs(left(i) - x) < Math.abs(left(best) - x) ? i : best), 0);
+      $('vidCount').textContent = `${current + 1} of ${slides.length}`;
+      $('vidPrev').disabled = current === 0;
+      $('vidNext').disabled = current === slides.length - 1;
+      // Stop a video once it has been slid out of view
+      if (playing >= 0 && !document.fullscreenElement && Math.abs(left(playing) - x) > slides[playing].offsetWidth * 0.6) stop();
+    };
+    track.addEventListener('click', (e) => {
+      const b = e.target.closest('.vid-play');
+      if (!b) return;
+      const i = slides.indexOf(b.closest('.vid'));
+      play(i);
+      go(i);
+    });
+    $('vidPrev').addEventListener('click', () => { stop(); go(Math.max(0, current - 1)); });
+    $('vidNext').addEventListener('click', () => { stop(); go(Math.min(slides.length - 1, current + 1)); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   $('year').textContent = new Date().getFullYear();
   render();
 })();

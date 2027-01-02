@@ -10,12 +10,17 @@ Every AI tool, website and prompt shared on [@nishkambhatia](https://www.instagr
 | `styles.css` | All styling (light and dark themes) |
 | `app.js` | Search, filters, prompt editor, Google Sheet sync |
 | `assets/vault.js` | The resource list (websites, prompts, tutorials) |
+| `assets/videos.js` | YouTube videos in the home page slider |
 | `assets/portrait-*.webp` | Photos for light and dark mode |
 
 ## Adding resources
 
 - **Quickest:** add a row to the public Google Sheet (title, description, URL). The site picks it up automatically on load.
 - **Permanent:** add an object to `assets/vault.js`, following the shape of the existing entries.
+
+## Changing the YouTube slider
+
+Edit `assets/videos.js`. Each line is one video: the ID from its YouTube link, a title, views and length. They show in list order.
 
 ## Adding a vibe coded project
 
